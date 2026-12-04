@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM Mentoria Lift FACE 4D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ef; --card:#fffdf8; --ink:#2e2018; --muted:#8a7a68;
+    --gold:#b98a2f; --gold-soft:#f0e3c8; --line:#e7dcc8;
+    --green:#2e7d4f; --amber:#b97a1e; --red:#b3402e; --blue:#38618c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--cream); color:var(--ink); font-family:'Inter',system-ui,sans-serif; padding:22px 16px 60px;}
+  .wrap{max-width:1080px; margin:0 auto;}
+  header{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px; margin-bottom:6px;}
+  h1{font-family:'Playfair Display',serif; font-size:1.7rem; font-weight:700;}
+  h1 span{color:var(--gold);}
+  .sub{color:var(--muted); font-size:.85rem; margin-top:2px;}
+  .live{display:flex; align-items:center; gap:7px; font-size:.78rem; color:var(--muted);}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--green); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,125,79,.35);}70%{box-shadow:0 0 0 8px rgba(46,125,79,0);}100%{box-shadow:0 0 0 0 rgba(46,125,79,0);}}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:18px 0;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px;}
+  .card .n{font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--ink);}
+  .card .l{font-size:.78rem; color:var(--muted); margin-top:2px; text-transform:uppercase; letter-spacing:.04em;}
+  .toolbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:8px 0 16px;}
+  .toolbar input[type=search]{flex:1 1 220px; padding:11px 14px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.95rem;}
+  .toolbar select{padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.9rem;}
+  .btn{padding:11px 16px; border-radius:10px; border:1px solid var(--gold); background:var(--gold); color:#fff; font-weight:600; font-size:.9rem; cursor:pointer;}
+  .btn.ghost{background:transparent; color:var(--gold);}
+  .lead{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px;}
+  .lead.new{border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-soft);}
+  .lead-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:baseline;}
+  .lead-name{font-weight:700; font-size:1.05rem;}
+  .lead-meta{color:var(--muted); font-size:.82rem;}
+  .badges{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;}
+  .badge{font-size:.72rem; font-weight:600; padding:4px 10px; border-radius:999px; background:var(--gold-soft); color:#7a5a14;}
+  .badge.stage3{background:#dcefe2; color:var(--green);}
+  .badge.stage2{background:#fdf0d5; color:var(--amber);}
+  .badge.st-novo{background:#e8eef5; color:var(--blue);}
+  .badge.st-contatado{background:#fdf0d5; color:var(--amber);}
+  .badge.st-agendado{background:#dcefe2; color:var(--green);}
+  .badge.st-compareceu{background:#dcefe2; color:var(--green);}
+  .badge.st-nao-compareceu{background:#f7e0da; color:var(--red);}
+  .badge.st-perdido{background:#eee; color:#777;}
+  .lead-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px 18px; font-size:.9rem; margin:6px 0 10px;}
+  .lead-grid b{color:var(--muted); font-weight:500; font-size:.78rem; display:block; text-transform:uppercase; letter-spacing:.03em;}
+  .lead-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px;}
+  .wa{display:inline-flex; align-items:center; gap:6px; background:#25d366; color:#fff; text-decoration:none; font-weight:600; font-size:.85rem; padding:9px 14px; border-radius:9px;}
+  .lead-actions select{padding:9px 10px; border:1px solid var(--line); border-radius:9px; background:#fff; font-size:.85rem;}
+  .notes{width:100%; margin-top:10px; border:1px solid var(--line); border-radius:9px; padding:9px 12px; font-family:inherit; font-size:.88rem; background:#fff; resize:vertical; min-height:38px;}
+  .del{background:none; border:none; color:var(--red); font-size:.8rem; cursor:pointer; margin-left:auto;}
+  .empty{text-align:center; color:var(--muted); padding:44px 10px; font-size:.95rem;}
+  .foot{color:var(--muted); font-size:.75rem; text-align:center; margin-top:26px;}
+  @media(max-width:560px){ h1{font-size:1.35rem;} .card .n{font-size:1.55rem;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>CRM <span>Mentoria Lift FACE 4D</span></h1>
+      <div class="sub">Leads da página de agendamento, atualizados em tempo real</div>
+    </div>
+    <div class="live"><span class="dot"></span><span id="liveTxt">ao vivo</span></div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="n" id="cToday">–</div><div class="l">Leads hoje</div></div>
+    <div class="card"><div class="n" id="cTotal">–</div><div class="l">Total de leads</div></div>
+    <div class="card"><div class="n" id="cStage2">–</div><div class="l">Chegaram na etapa 2</div></div>
+    <div class="card"><div class="n" id="cStage3">–</div><div class="l">Agendamentos confirmados</div></div>
+    <div class="card"><div class="n" id="cWaiting">–</div><div class="l">Aguardando contato</div></div>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Buscar por nome, cidade, profissão...">
+    <select id="fStage">
+      <option value="">Todas as etapas</option>
+      <option value="1">Só etapa 1 (cadastro)</option>
+      <option value="2">Etapa 2 (escolheu horário)</option>
+      <option value="3">Confirmados</option>
+    </select>
+    <select id="fStatus">
+      <option value="">Todos os status</option>
+      <option value="novo">Novo</option>
+      <option value="contatado">Contatado</option>
+      <option value="agendado">Agendado</option>
+      <option value="compareceu">Compareceu</option>
+      <option value="nao_compareceu">Não compareceu</option>
+      <option value="perdido">Perdido</option>
+    </select>
+    <button class="btn ghost" id="btnCsv">Exportar CSV</button>
+  </div>
+
+  <div id="list"><div class="empty">Carregando leads...</div></div>
+
+  <div class="foot">CRM Mentoria Lift FACE 4D · os dados ficam na planilha “CRM Mentoria Lift FACE 4D” do Google Sheets</div>
+</div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbywqhUZO13WcKLdUZSnF_XKdf_ywBOQ2fNCvwxjouocvhNTyhX6uyOalK0mD-2L_8T1fQ/exec';
+var TOKEN = 'lift4d-crm-x7k2';
+var leads = [];
+var seenIds = {};
+var firstLoad = true;
+
+var STATUS_LABEL = { novo:'Novo', contatado:'Contatado', agendado:'Agendado', compareceu:'Compareceu', nao_compareceu:'Não compareceu', perdido:'Perdido' };
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function digits(s){ return String(s || '').replace(/\D/g, ''); }
+
+function todayStr(){
+  var d = new Date();
+  var dd = String(d.getDate()).padStart(2,'0'), mm = String(d.getMonth()+1).padStart(2,'0');
+  return dd + '/' + mm + '/' + d.getFullYear();
+}
+
+function render(){
+  var q = document.getElementById('q').value.toLowerCase();
+  var fs = document.getElementById('fStage').value;
+  var fst = document.getElementById('fStatus').value;
+  var t = todayStr();
+  var cToday = 0, c2 = 0, c3 = 0, cWait = 0;
+  leads.forEach(function(l){
+    if (String(l.criado_em || '').indexOf(t) === 0) cToday++;
+    if (Number(l.etapa) >= 2) c2++;
+    if (Number(l.etapa) >= 3) c3++;
+    if ((l.status || 'novo') === 'novo') cWait++;
+  });
+  document.getElementById('cToday').textContent = cToday;
+  document.getElementById('cTotal').textContent = leads.length;
+  document.getElementById('cStage2').textContent = c2;
+  document.getElementById('cStage3').textContent = c3;
+  document.getElementById('cWaiting').textContent = cWait;
+
+  var sorted = leads.slice().reverse();
+  var html = '';
+  var shown = 0;
+  sorted.forEach(function(l){
+    var hay = (l.nome + ' ' + l.cidade_uf + ' ' + l.profissao + ' ' + l.whatsapp).toLowerCase();
+    if (q && hay.indexOf(q) === -1) return;
+    if (fs && String(l.etapa || 1) !== fs) return;
+    if (fst && (l.status || 'novo') !== fst) return;
+    shown++;
+    var etapa = Number(l.etapa) || 1;
+    var stageBadge = etapa >= 3 ? '<span class="badge stage3">Confirmado' + (l.dia ? ' · ' + esc(l.dia) + (l.horario ? ' às ' + esc(l.horario) : '') : '') + '</span>'
+      : etapa === 2 ? '<span class="badge stage2">Chegou na etapa 2</span>'
+      : '<span class="badge">Só etapa 1 (cadastro)</span>';
+    var st = l.status || 'novo';
+    var isNew = !firstLoad && !seenIds[l.id];
+    html += '<div class="lead' + (isNew ? ' new' : '') + '" data-id="' + esc(l.id) + '">'
+      + '<div class="lead-top"><div class="lead-name">' + esc(l.nome || 'Sem nome') + '</div><div class="lead-meta">' + esc(l.criado_em || '') + '</div></div>'
+      + '<div class="badges">' + stageBadge + '<span class="badge st-' + esc(st) + '">' + esc(STATUS_LABEL[st] || st) + '</span></div>'
+      + '<div class="lead-grid">'
+      + '<div><b>WhatsApp</b>' + esc(l.whatsapp || '—') + '</div>'
+      + '<div><b>E-mail</b>' + esc(l.email || '—') + '</div>'
+      + '<div><b>Profissão</b>' + esc(l.profissao || '—') + '</div>'
+      + '<div><b>Cidade/UF</b>' + esc(l.cidade_uf || '—') + '</div>'
+      + (l.objetivo ? '<div><b>Objetivo</b>' + esc(l.objetivo) + '</div>' : '')
+      + '</div>'
+      + '<div class="lead-actions">'
+      + (digits(l.whatsapp) ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/55' + digits(l.whatsapp).replace(/^55/, '') + '">WhatsApp</a>' : '')
+      + '<select class="statusSel">'
+      + Object.keys(STATUS_LABEL).map(function(k){ return '<option value="' + k + '"' + (k === st ? ' selected' : '') + '>' + STATUS_LABEL[k] + '</option>'; }).join('')
+      + '</select>'
+      + '<button class="del">excluir</button>'
+      + '</div>'
+      + '<textarea class="notes" placeholder="Anotações sobre este lead...">' + esc(l.anotacoes || '') + '</textarea>'
+      + '</div>';
+  });
+  document.getElementById('list').innerHTML = html || '<div class="empty">Nenhum lead por aqui ainda. Assim que alguém se cadastrar na página, aparece aqui automaticamente.</div>';
+  leads.forEach(function(l){ seenIds[l.id] = true; });
+  firstLoad = false;
+  bindActions();
+}
+
+function post(body){
+  body.token = TOKEN;
+  return fetch(API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+}
+
+function bindActions(){
+  document.querySelectorAll('.lead').forEach(function(el){
+    var id = el.getAttribute('data-id');
+    el.querySelector('.statusSel').addEventListener('change', function(ev){
+      post({ action: 'status', id: id, status: ev.target.value }).then(function(){ setTimeout(load, 1200); });
+    });
+    var notes = el.querySelector('.notes');
+    notes.addEventListener('change', function(){
+      post({ action: 'notes', id: id, anotacoes: notes.value });
+    });
+    el.querySelector('.del').addEventListener('click', function(){
+      if (confirm('Excluir este lead?')) post({ action: 'delete', id: id }).then(function(){ setTimeout(load, 1200); });
+    });
+  });
+}
+
+function load(){
+  fetch(API + '?token=' + TOKEN)
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (j && j.ok) { leads = j.leads || []; render(); document.getElementById('liveTxt').textContent = 'ao vivo · atualizado agora'; }
+    })
+    .catch(function(){ document.getElementById('liveTxt').textContent = 'reconectando...'; });
+}
+
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('fStage').addEventListener('change', render);
+document.getElementById('fStatus').addEventListener('change', render);
+document.getElementById('btnCsv').addEventListener('click', function(){
+  var head = ['criado_em','nome','whatsapp','email','profissao','cidade_uf','objetivo','etapa','dia','horario','status','anotacoes'];
+  var lines = [head.join(';')];
+  leads.forEach(function(l){ lines.push(head.map(function(h){ return '"' + String(l[h] == null ? '' : l[h]).replace(/"/g, '""') + '"'; }).join(';')); });
+  var blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'leads-lift-face-4d.csv';
+  a.click();
+});
+
+load();
+setInterval(load, 5000);
+</script>
+</body>
+</html>
