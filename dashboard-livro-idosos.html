@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,">
+<title>Dashboard Livro Idosos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#e8ebee;--surface:#ffffff;--surface-alt:#dde3e8;--surface-dark:#0c1826;--text:#0d141b;--dim:#5c6873;--border:#c3ccd4;--border-strong:#0d141b;--accent:#0f2e4d;--accent-2:#c75b12;--accent-soft:#dbe6f0;--amber:#c75b12;--amber-soft:#fdf0e3;--teal:#17567a;--teal-soft:#ddeaf2;--hero-bg:#0b1828;--hero-text:#f2f6f9;--bad:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#070a0e;--surface:#111820;--surface-alt:#1c2733;--surface-dark:#0c1826;--text:#e9eef2;--dim:#8d9aa7;--border:#2a3642;--border-strong:#e9eef2;--accent:#5b9bd5;--accent-2:#e67e22;--accent-soft:#1a2f44;--amber:#e67e22;--amber-soft:#2b1d0f;--teal:#4aa3d8;--teal-soft:#142a3a;--hero-bg:#0e2238;--hero-text:#ffffff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";display:block;height:6px;background:var(--surface-dark)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}@media(min-width:640px){.wrap{padding:0 24px 64px}}
+.top{padding-top:26px;border-bottom:3px solid var(--text);padding-bottom:20px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:Archivo,sans-serif;font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--surface-dark);padding:7px 10px;border-radius:4px}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--accent-2);display:block}
+h1{font-family:Archivo,sans-serif;font-size:42px;line-height:.92;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin:14px 0 10px;max-width:640px}@media(min-width:640px){h1{font-size:58px}}
+.sub{font-size:13.5px;color:var(--dim);line-height:1.55;margin:0;font-weight:500;letter-spacing:.01em}
+.header-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:flex-start}
+.status{display:inline-flex;align-items:center;gap:7px;background:var(--surface-dark);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:8px 11px;border-radius:4px;border:1px solid var(--surface-dark)}
+.status i{width:8px;height:8px;background:#2ecc71;border-radius:2px;display:block;flex-shrink:0}
+.updated{font-size:12px;color:var(--dim);margin-top:9px;line-height:1.5;text-align:right;font-weight:600}
+.info{margin-top:18px;border:1px solid var(--border);border-left:5px solid var(--accent-2);background:var(--surface);border-radius:6px;padding:15px 16px;font-size:13px;line-height:1.65;color:var(--dim)}
+.info strong{color:var(--text);font-family:Archivo,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:12.5px}
+.info a{color:var(--accent);font-weight:700}
+.filters{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.pill-group{display:flex;flex-wrap:wrap;background:var(--surface-dark);border:1px solid var(--surface-dark);border-radius:6px;padding:4px;gap:3px}
+.pill-group button{border:0;background:transparent;font-family:Archivo,sans-serif;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:9px 13px;border-radius:4px;cursor:pointer;color:#aebbc7;min-height:38px}
+.pill-group button.active{background:#fff;color:#0b1828}
+.search{flex:1;min-width:200px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:11px 14px;font-size:13px;font-weight:600;outline:none}
+.search:focus{border-color:var(--accent)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}@media(min-width:900px){.kpis{grid-template-columns:1.25fr 1.1fr 1fr 1fr 1fr;gap:12px}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--text);border-radius:6px;padding:18px 16px}
+.kpi.hero{background:var(--hero-bg);border-color:var(--hero-bg);border-top-color:var(--accent-2);color:var(--hero-text)}
+.kpi.cpa-card{background:var(--surface-dark);border-color:var(--surface-dark);border-top:4px solid var(--accent-2);color:#fff}
+.kpi.cpa-card label{color:#f0b27a;opacity:1}
+.kpi.cpa-card .value{color:#fff}
+.kpi.cpa-card .sub2{color:#cbd6e0;opacity:1}
+.kpi label{font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.85;display:block;font-family:Archivo,sans-serif}
+.kpi .value{font-family:Archivo,sans-serif;font-size:30px;font-weight:900;line-height:1;margin-top:10px;letter-spacing:-.02em}@media(min-width:640px){.kpi .value{font-size:36px}}
+.kpi.hero .value{font-size:32px}@media(min-width:640px){.kpi.hero .value{font-size:38px}}
+.kpi .sub2{font-size:12px;opacity:.88;margin-top:8px;line-height:1.45;font-weight:600}
+.extra{margin-top:10px;background:var(--surface-dark);color:#d6dee6;border:1px solid var(--surface-dark);border-radius:6px;padding:13px 16px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:12.5px}
+.extra b{font-family:Archivo,sans-serif;color:#fff;font-size:13px}.extra span{color:#aebbc7;font-weight:600;text-transform:uppercase;letter-spacing:.03em;font-size:11.5px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:18px;margin-top:12px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.card h2,.sec-title{font-family:Archivo,sans-serif;font-size:18px;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;margin:0;line-height:1.1}
+.sec-title{display:flex;align-items:center;gap:10px}
+.sec-title::before{content:"";width:4px;height:20px;background:var(--accent-2);display:block;flex-shrink:0}
+.legend{display:flex;gap:14px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:6px}.dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.bars{display:flex;align-items:end;gap:6px;height:176px;margin-top:20px;border-bottom:2px solid var(--text);padding:0 2px;background:linear-gradient(to top,var(--surface-alt) 1px,transparent 1px);background-size:100% 44px}
+.bar-group{flex:1;display:flex;align-items:end;gap:2px;height:100%;min-width:0}.bar{flex:1;border-radius:2px 2px 0 0;min-height:2px}
+.bar-labels{display:flex;gap:6px;margin-top:8px}.bar-labels span{flex:1;text-align:center;font-size:10px;font-weight:700;color:var(--dim);white-space:nowrap;overflow:hidden}
+.period-grid{display:grid;gap:10px;margin-top:12px}@media(min-width:768px){.period-grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1024px){.period-grid{grid-template-columns:repeat(5,1fr)}}
+.period-card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--surface-dark);border-radius:6px;padding:16px}
+.period-card .roas{font-family:Archivo,sans-serif;font-size:26px;font-weight:900;margin-top:8px;letter-spacing:-.02em}
+.rowline{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}.rowline:last-child{border:0}.rowline span:first-child{color:var(--dim);font-weight:500}.rowline span:last-child{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.creatives{display:grid;gap:10px;margin-top:12px}@media(min-width:768px){.creatives{grid-template-columns:repeat(3,1fr)}}
+.creative{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--surface-dark);border-radius:6px;padding:18px;position:relative}
+.creative:first-child{border-top-color:var(--accent-2)}
+.rank{position:absolute;top:0;right:16px;background:var(--surface-dark);color:#fff;font-family:Archivo,sans-serif;font-weight:900;font-size:13px;padding:7px 10px;border-radius:0 0 4px 4px;letter-spacing:.04em}
+.creative h3{font-family:Archivo,sans-serif;font-size:15px;font-weight:800;margin:2px 36px 5px 0;line-height:1.25;text-transform:uppercase;letter-spacing:.01em}
+.creative .camp{font-size:12px;color:var(--dim);line-height:1.45;font-weight:500}
+.preview-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:var(--accent-2);color:#fff;font-family:Archivo,sans-serif;font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:11px 14px;border-radius:4px;text-decoration:none;width:100%;justify-content:center;border:1px solid var(--accent-2)}
+.preview-link:hover{background:var(--surface-dark);border-color:var(--surface-dark)}
+.preview-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.big{font-family:Archivo,sans-serif;font-size:30px;font-weight:900;margin:14px 0 2px;letter-spacing:-.02em}
+.badge{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--border)}
+.badge.off{background:var(--surface-alt);color:var(--dim)}.badge.linked{background:var(--accent-2);color:#fff;border-color:var(--accent-2)}
+.table-wrap{margin-top:0;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--surface-dark);text-align:left;padding:11px 10px;border-bottom:2px solid var(--surface-dark)}td{padding:11px 10px;border-bottom:1px solid var(--border);vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cname{font-weight:700;line-height:1.35}.cid{font-size:11px;color:var(--dim);margin-top:3px;font-weight:500}
+tr.highlight td{background:var(--accent-soft)}
+.gap td{text-align:center;color:var(--dim);font-size:13px;background:var(--surface-alt);line-height:1.5;padding:14px;font-weight:600}
+.note{font-size:12.5px;color:var(--dim);line-height:1.6;margin-top:10px}
+.viewbar{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--surface-dark);border-radius:6px;overflow:hidden;background:var(--surface)}
+.viewbar button{border:0;background:var(--surface);color:var(--dim);font-family:Archivo,sans-serif;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.viewbar button.active{background:var(--surface-dark);color:#fff}
+.viewbar button.active .vsub{color:#f0b27a}
+.viewbar .vsub{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:11px;letter-spacing:0;text-transform:none;color:var(--dim);margin-top:2px}
+.viewbar button span{text-align:left;line-height:1.2}
+.daily-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center;justify-content:space-between}
+.daily-pills{display:flex;flex-wrap:wrap;gap:6px}
+.daily-pills button{border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-family:Archivo,sans-serif;font-weight:800;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;padding:9px 11px;border-radius:4px;cursor:pointer;min-height:38px}
+.daily-pills button.active{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
+.sort-btn{border:1.5px solid var(--surface-dark);background:var(--surface-dark);color:#fff;font-family:Archivo,sans-serif;font-weight:800;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;padding:9px 12px;border-radius:4px;cursor:pointer;min-height:38px}
+.daily-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}@media(min-width:800px){.daily-summary{grid-template-columns:repeat(4,1fr)}}
+.dsum{background:var(--surface-alt);border:1px solid var(--border);border-top:3px solid var(--surface-dark);border-radius:6px;padding:14px}
+.dsum label{font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-family:Archivo,sans-serif;display:block}
+.dsum .dv{font-family:Archivo,sans-serif;font-size:22px;font-weight:900;margin-top:6px;letter-spacing:-.02em;line-height:1}
+.dsum .ds{font-size:12px;color:var(--dim);margin-top:6px;line-height:1.45;font-weight:600}
+.daily-best{margin-top:10px;background:var(--hero-bg);color:var(--hero-text);border-radius:6px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;line-height:1.5}
+.daily-best b{color:#fff;font-family:Archivo,sans-serif}
+.daily-best span{color:#cbd6e0}
+.profit-pos{color:#15803d;font-weight:800}.profit-neg{color:var(--bad);font-weight:800}
+.roas-badge{display:inline-block;font-size:11px;font-weight:900;padding:4px 7px;border-radius:3px;letter-spacing:.03em}
+.roas-good{background:#dcfce7;color:#166534}.roas-mid{background:var(--amber-soft);color:#9a4a0a}.roas-bad{background:#fee2e2;color:#991b1b}.roas-none{background:var(--surface-alt);color:var(--dim)}
+.cal-bar{margin-top:12px;background:var(--surface);border:1.5px solid var(--surface-dark);border-left:6px solid var(--accent-2);border-radius:6px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.cal-bar label{font-family:Archivo,sans-serif;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;display:block}
+.cal-bar .cal-hint{font-size:12px;color:var(--dim);font-weight:600;margin-top:3px;line-height:1.45}
+.cal-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cal-input{border:1.5px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:4px;padding:10px 12px;font-family:Archivo,sans-serif;font-size:15px;font-weight:800;min-height:44px;color-scheme:light dark;cursor:pointer}
+.cal-input:focus{outline:2px solid var(--accent-2);outline-offset:1px}
+.cal-btn{border:1.5px solid var(--surface-dark);background:var(--surface-dark);color:#fff;font-family:Archivo,sans-serif;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:10px 13px;border-radius:4px;cursor:pointer;min-height:44px}
+.cal-btn.secondary{background:var(--surface);color:var(--text);border-color:var(--border)}
+.cal-btn.accent{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{width:44px;height:44px;border:1.5px solid var(--surface-dark);background:var(--surface);color:var(--text);border-radius:4px;font-size:18px;font-weight:900;cursor:pointer;line-height:1}
+.cal-nav button:hover{background:var(--surface-dark);color:#fff}
+.day-panel{margin-top:14px;border:2px solid var(--surface-dark);border-radius:6px;overflow:hidden;display:none}
+.day-panel.show{display:block}
+.day-panel-head{background:var(--hero-bg);color:var(--hero-text);padding:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start}
+.day-panel-head .dow{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#f0b27a;font-family:Archivo,sans-serif}
+.day-panel-head h3{font-family:Archivo,sans-serif;font-size:24px;font-weight:900;text-transform:uppercase;margin:4px 0 0;line-height:1;letter-spacing:-.01em}
+.day-panel-head .dsub{font-size:12.5px;color:#cbd6e0;font-weight:600;margin-top:6px;line-height:1.5}
+.day-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface)}@media(min-width:760px){.day-grid{grid-template-columns:repeat(3,1fr)}}
+.day-cell{padding:16px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.day-cell label{font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-family:Archivo,sans-serif;display:block}
+.day-cell .dv2{font-family:Archivo,sans-serif;font-size:26px;font-weight:900;margin-top:6px;letter-spacing:-.02em;line-height:1}
+.day-cell .ds2{font-size:12px;color:var(--dim);margin-top:6px;font-weight:600;line-height:1.45}
+.day-gap{padding:18px;background:var(--surface-alt);font-size:13.5px;line-height:1.65;color:var(--dim)}
+.day-gap strong{color:var(--text);font-family:Archivo,sans-serif;text-transform:uppercase;font-size:13px}
+.verified-dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.verified-dots button{border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:11.5px;font-weight:700;padding:7px 9px;border-radius:4px;cursor:pointer}
+.verified-dots button:hover{border-color:var(--accent-2);color:var(--accent-2)}
+@media(prefers-color-scheme:dark){.roas-good{background:#14532d;color:#bbf7d0}.roas-mid{background:#431407;color:#fed7aa}.roas-bad{background:#450a0a;color:#fecaca}.profit-pos{color:#4ade80}}
+footer{margin-top:28px;border-top:2px solid var(--text);padding-top:16px;text-align:left;font-size:12px;color:var(--dim);line-height:1.6;font-weight:500}
+@media(max-width:700px){thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:10px;background:var(--surface)}td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:16px}td:first-child{display:block}td::before{content:attr(data-label);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}td:first-child::before{content:none}tr.highlight td{background:transparent}.bars{height:132px}.updated{text-align:left}h1{font-size:36px}.kpis{grid-template-columns:1fr 1fr}.kpi.hero,.kpi.cpa-card{grid-column:1 / -1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="header-row">
+<div>
+<div class="eyebrow">BM Igor Conterato · Meta Ads</div>
+<h1>Vendas do Livro — Idosos</h1>
+<p class="sub">Conta 03 - Igor Conterato - Anunciante · 548237073449434<br>56 campanhas com “[LIVRO IDOSOS]” no nome · 563 anúncios</p>
+</div>
+<div>
+<span class="status"><i></i> Dados coletados no Gerenciador</span>
+<p class="updated">Atualizado em 04/12/2026 às 10:16<br>Coleta via navegador · 10:05–10:16</p>
+</div>
+</div>
+<div class="info"><strong>Desde o início:</strong> primeira entrega em 10/01/2026. Total principal usado aqui: <strong>R$ 131.962,87</strong> (inclui hoje, 04/12, ainda parcial). <a href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=548237073449434&amp;business_id=126585232568655&amp;selected_campaign_ids=120255071806210184" target="_blank" rel="noopener">Abrir no Gerenciador de Anúncios →</a></div>
+<div class="filters">
+<div class="pill-group" role="group" aria-label="Período">
+<button class="active" data-range="all" type="button">Desde o início</button>
+<button data-range="28d" type="button">28 dias</button>
+<button data-range="7d" type="button">7 dias</button>
+<button data-range="1d" type="button">Um dia · Ontem</button>
+</div>
+<input class="search" id="campSearch" type="search" placeholder="Buscar campanha pelo nome ou ID…" aria-label="Buscar campanha">
+</div>
+<p class="note" id="periodLabel" style="margin-top:8px">Período selecionado: Desde o início · 10/01/2026 a 04/12/2026</p>
+<div class="cal-bar" id="calBarTop">
+<div><label for="calPickerTop">📅 Escolher um dia no calendário</label><div class="cal-hint">Toque na data, escolha o dia e veja só as métricas daquele dia.<br>Dias verificados: 10/01 a 24/01 e 19/11 a 04/12/2026.</div></div>
+<div class="cal-controls">
+<div class="cal-nav"><button type="button" id="calPrevTop" aria-label="Dia anterior">‹</button><button type="button" id="calNextTop" aria-label="Próximo dia">›</button></div>
+<input class="cal-input" type="date" id="calPickerTop" min="2026-01-10" max="2026-12-04" value="2026-12-04" aria-label="Escolher o dia">
+<button type="button" class="cal-btn accent" id="calGoTop">Ver esse dia</button>
+<button type="button" class="cal-btn secondary" id="calClearTop" style="display:none">Limpar dia</button>
+</div>
+</div>
+<div class="viewbar" role="group" aria-label="Modo de visualização">
+<button type="button" id="viewOverviewBtn" class="active"><span>Visão geral<small class="vsub">Resumo, campanhas e criativos</small></span></button>
+<button type="button" id="viewDailyBtn"><span>Dia a dia · Calendário<small class="vsub">Escolha um dia no calendário e veja as métricas dele</small></span></button>
+</div>
+</header>
+
+<section class="kpis overview-block" aria-label="Resumo">
+<div class="kpi hero"><label id="kReceitaLabel">Receita · desde o início</label><div class="value" id="kReceita">R$ 276.690,30</div><div class="sub2" id="kRoas">ROAS 2,10 · Gasto R$ 131.962,87</div></div>
+<div class="kpi cpa-card"><label>Custo por compra</label><div class="value" id="kCpaMain">R$ 83,31</div><div class="sub2" id="kCpaSub">Gasto ÷ compras · R$ 131.962,87 ÷ 1.584 compras</div></div>
+<div class="kpi"><label>Compras</label><div class="value" id="kCompras">1.584</div><div class="sub2" id="kCpa">Ticket médio R$ 174,68 por compra</div></div>
+<div class="kpi"><label>Gasto no período</label><div class="value" id="kGasto">R$ 131.962,87</div><div class="sub2" id="kCpm">CPM R$ 20,36 · CPC link R$ 2,52</div></div>
+<div class="kpi"><label>CTR link</label><div class="value" id="kCtr">0,81%</div><div class="sub2" id="kClicks">52.173 cliques no link · 6.455.817 impressões</div></div>
+</section>
+<div class="extra overview-block" id="extraLine">
+<span>Custo por compra <b>R$ 83,31</b></span><span>Alcance <b>439.767</b></span><span>Frequência <b>14,72</b></span><span>Impressões <b>6.455.817</b></span><span>Cliques totais <b>74.738</b></span><span>CTR total <b>1,15%</b></span><span>CPC total <b>R$ 1,77</b></span>
+</div>
+
+<section class="card overview-block" aria-label="Evolução diária">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center"><h2>Gasto × receita por dia — últimos 16 dias verificados</h2><div class="legend"><span><i class="dot" style="background:var(--teal)"></i> Receita</span><span><i class="dot" style="background:var(--amber)"></i> Gasto</span></div></div>
+<div class="bars" id="chartBars" aria-hidden="true"></div><div class="bar-labels" id="chartLabels"></div>
+<p class="note">Gráfico com os últimos 16 dias verificados (19/11 a 04/12/2026). A tabela completa dos dias verificados está em “Dia a dia”, abaixo.</p>
+</section>
+
+<section style="margin-top:22px" class="overview-block">
+<h2 class="sec-title">O livro em janelas</h2>
+<div class="period-grid" id="periodGrid"></div>
+</section>
+
+<section style="margin-top:26px" class="overview-block" aria-label="Top 3 criativos">
+<h2 class="sec-title">Top 3 criativos que mais vendem · desde o início</h2>
+<div class="creatives">
+<article class="creative"><span class="rank">#1</span><h3>ADX - SUBIDO - IM - 02</h3><p class="camp">Campanha “[LIVRO IDOSOS]”<br>ID 120242288079340184</p><div class="big">122 compras</div><p class="note" style="margin:0"><strong style="color:var(--text)">Custo por compra R$ 60,54</strong> · ROAS 3,04</p><div style="margin-top:8px"><div class="rowline"><span>Custo por compra</span><span><strong>R$ 60,54</strong></span></div></div><div style="margin-top:12px"><div class="rowline"><span>Receita</span><span>R$ 22.468,00</span></div><div class="rowline"><span>Gasto</span><span>R$ 7.386,28</span></div><div class="rowline"><span>Impressões</span><span>499.476</span></div><div class="rowline"><span>CPM</span><span>R$ 14,79</span></div><div class="rowline"><span>Cliques no link</span><span>3.826 · CPC R$ 1,93 · CTR 0,77%</span></div><div class="rowline"><span>Cliques totais</span><span>5.402 · CTR 1,08% · CPC R$ 1,37</span></div></div><a class="preview-link" href="https://fb.me/adspreview/facebook/23UGTKqelxleRDi" target="_blank" rel="noopener">Ver prévia do criativo ↗</a></article>
+<article class="creative"><span class="rank">#2</span><h3>ADX - SUBIDO - IM - 04</h3><p class="camp">Campanha “Livro - [ LIVRO IDOSOS] - Dudu [Base]”<br>ID 120248702407780184</p><div class="big">116 compras</div><p class="note" style="margin:0"><strong style="color:var(--text)">Custo por compra R$ 87,26</strong> · ROAS 1,94</p><div style="margin-top:8px"><div class="rowline"><span>Custo por compra</span><span><strong>R$ 87,26</strong></span></div></div><div style="margin-top:12px"><div class="rowline"><span>Receita</span><span>R$ 19.630,20</span></div><div class="rowline"><span>Gasto</span><span>R$ 10.122,38</span></div><div class="rowline"><span>Impressões</span><span>615.382</span></div><div class="rowline"><span>CPM</span><span>R$ 16,45</span></div><div class="rowline"><span>Cliques no link</span><span>4.168 · CPC R$ 2,43 · CTR 0,68%</span></div><div class="rowline"><span>Cliques totais</span><span>6.017 · CTR 0,98% · CPC R$ 1,68</span></div></div><a class="preview-link" href="https://fb.me/adspreview/facebook/1XbBFkTb7nMkdOl" target="_blank" rel="noopener">Ver prévia do criativo ↗</a></article>
+<article class="creative"><span class="rank">#3</span><h3>ADX - SUBIDO - IM - 02</h3><p class="camp">Campanha “Livro - [ LIVRO IDOSOS] - Dudu [Base]”<br>ID 120248702407780184</p><div class="big">115 compras</div><p class="note" style="margin:0"><strong style="color:var(--text)">Custo por compra R$ 62,58</strong> · ROAS 3,17</p><div style="margin-top:8px"><div class="rowline"><span>Custo por compra</span><span><strong>R$ 62,58</strong></span></div></div><div style="margin-top:12px"><div class="rowline"><span>Receita</span><span>R$ 22.790,30</span></div><div class="rowline"><span>Gasto</span><span>R$ 7.196,58</span></div><div class="rowline"><span>Impressões</span><span>378.068</span></div><div class="rowline"><span>CPM</span><span>R$ 19,04</span></div><div class="rowline"><span>Cliques no link</span><span>2.613 · CPC R$ 2,75 · CTR 0,69%</span></div><div class="rowline"><span>Cliques totais</span><span>3.720 · CTR 0,98% · CPC R$ 1,93</span></div></div><a class="preview-link" href="https://fb.me/adspreview/facebook/2f4menLNSKhHi5q" target="_blank" rel="noopener">Ver prévia do criativo ↗</a></article>
+</div>
+</section>
+
+<section style="margin-top:26px" class="overview-block">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><h2 class="sec-title">Campanhas · desde o início (56)</h2><span style="font-size:13px;color:var(--dim)" id="campCount">56 campanhas · ordenadas por gasto</span></div>
+<div class="card" style="padding:0;overflow:hidden"><div class="table-wrap"><table><thead><tr><th>Campanha</th><th>Status</th><th class="num">Gasto</th><th class="num">Compras</th><th class="num">Custo por compra</th><th class="num">Receita</th><th class="num">ROAS</th></tr></thead><tbody id="campBody"></tbody></table></div></div>
+<p class="note">A campanha destacada é a do link que você enviou: ID 120255071806210184, ativa, R$ 64,41 gastos, 0 compras, 3.115 impressões, CPM R$ 20,68.</p>
+</section>
+
+<section class="card" id="dia-a-dia" aria-label="Métricas dia a dia">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start">
+<div>
+<h2>Dia a dia · escolha o dia no calendário</h2>
+<p class="note" style="margin-top:6px;max-width:640px">Use o calendário abaixo para escolher o dia que você quer ver — gasto, receita, compras, custo por compra, ROAS e resultado daquele dia aparecem na hora. Ou use os recortes (últimos 15, últimos 7…) para comparar vários dias.</p>
+</div>
+<span class="badge" id="dailyCountBadge">31 dias verificados</span>
+</div>
+
+<div class="cal-bar" style="margin-top:16px">
+<div><label for="calPickerDaily">📅 Calendário — ver um dia específico</label><div class="cal-hint">Escolha qualquer data entre 10/01/2026 e 04/12/2026.<br>Se o dia estiver nos 31 dias verificados, as métricas aparecem abaixo na hora.</div></div>
+<div class="cal-controls">
+<div class="cal-nav"><button type="button" id="calPrevDaily" aria-label="Dia anterior">‹</button><button type="button" id="calNextDaily" aria-label="Próximo dia">›</button></div>
+<input class="cal-input" type="date" id="calPickerDaily" min="2026-01-10" max="2026-12-04" value="2026-12-04" aria-label="Escolher o dia no calendário">
+<button type="button" class="cal-btn secondary" id="calTodayBtn">Hoje · 04/12</button>
+<button type="button" class="cal-btn secondary" id="calYesterdayBtn">Ontem · 03/12</button>
+</div>
+</div>
+
+<div class="day-panel" id="singleDayPanel" aria-live="polite">
+<div class="day-panel-head"><div><div class="dow" id="singleDow">—</div><h3 id="singleDateTitle">—</h3><div class="dsub" id="singleDateSub">—</div></div><span class="badge" id="singleBadge" style="background:var(--accent-2);color:#fff;border-color:var(--accent-2)">Dia selecionado</span></div>
+<div id="singleDayBody"></div>
+</div>
+
+<div class="daily-controls">
+<div class="daily-pills" role="group" aria-label="Recorte dos dias">
+<button type="button" class="active" data-daily-range="all">Todos verificados · 31</button>
+<button type="button" data-daily-range="last">Últimos 16 dias</button>
+<button type="button" data-daily-range="last7">Últimos 7 dias</button>
+<button type="button" data-daily-range="first">Primeiros 15 dias</button>
+<button type="button" data-daily-range="single" id="dailySinglePill" style="display:none">Dia escolhido no calendário</button>
+</div>
+<button type="button" class="sort-btn" id="dailySortBtn">Ordem: mais recente ↓</button>
+</div>
+
+<div class="daily-summary" id="dailySummary" aria-label="Totais dos dias exibidos"></div>
+<div class="daily-best" id="dailyBest"></div>
+
+<div style="margin-top:18px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center"><h3 style="font-family:Archivo,sans-serif;font-size:14px;font-weight:900;text-transform:uppercase;margin:0">Gasto × receita dos dias exibidos</h3><div class="legend"><span><i class="dot" style="background:var(--teal)"></i> Receita</span><span><i class="dot" style="background:var(--amber)"></i> Gasto</span></div></div>
+<div class="bars" id="dailyChartBars" aria-hidden="true" style="height:148px"></div><div class="bar-labels" id="dailyChartLabels"></div>
+</div>
+
+<p class="note">Série diária completa disponível no CSV exportado no Gerenciador (Relatório sem título nov-3-2023 a dez-3-2026.csv, expira em 30 dias) — dias do meio ainda não carregados neste dashboard.</p>
+<p class="note">São mostrados só os dias verificados: os primeiros 15 dias (10/01 a 24/01/2026) e os últimos 16 dias (19/11 a 04/12/2026). Os 298 dias do meio (25/01 a 18/11/2026) não foram inventados nem estimados. Hoje (04/12) é parcial.</p>
+<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Data</th><th class="num">Gasto</th><th class="num">Receita</th><th class="num">Compras</th><th class="num">Custo por compra</th><th class="num">ROAS</th><th class="num">Resultado</th></tr></thead><tbody id="dailyBody"></tbody></table></div>
+<p class="note" id="dailyFootNote"></p>
+</section>
+
+<footer>Fonte: Meta Ads · Gerenciador de Anúncios · conta 548237073449434 (BM Igor Conterato) · somente campanhas com “[LIVRO IDOSOS]” no nome.<br>Dados coletados via navegador em 04/12/2026, 10:05–10:16. Hoje (04/12) é parcial.</footer>
+</div>
+<script>
+var fmtBRL=function(v){return v==null?'—':'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});};
+var fmtNum=function(v){return v.toLocaleString('pt-BR');};
+var fmtPct=function(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';};
+var fmtRoas=function(v){return v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});};
+var TOTALS={
+all:{label:'Desde o início · 10/01/2026 a 04/12/2026',gasto:131962.87,compras:1584,receita:276690.30,roas:2.10,cpa:83.31,alcance:439767,freq:14.72,imp:6455817,cpm:20.36,cl:52173,cpcL:2.52,ctrL:0.81,ct:74738,ctrT:1.15,cpcT:1.77},
+'28d':{label:'Últimos 28 dias · 6 nov a 3 dez 2026',gasto:11785.13,compras:99,receita:17623.70,roas:1.50,cpa:119.04,alcance:77899,freq:4.74,imp:360999,cpm:32.14,cl:3619,cpcL:3.21,ctrL:1.00,ct:5055,ctrT:1.40,cpcT:2.30},
+'7d':{label:'Últimos 7 dias · 27 nov a 3 dez 2026',gasto:2958.67,compras:22,receita:3593.40,roas:1.21,cpa:134.49,alcance:37265,freq:2.60,imp:77840,cpm:32.20,cl:767,cpcL:3.27,ctrL:0.99,ct:1162,ctrT:1.49,cpcT:2.16},
+'1d':{label:'Um dia · Ontem, 03/12/2026',gasto:634.70,compras:6,receita:929.40,roas:1.46,cpa:105.78,alcance:10887,freq:1.58,imp:17253,cpm:29.80,cl:182,cpcL:2.82,ctrL:1.05,ct:268,ctrT:1.55,cpcT:1.92}
+};
+var TODAY={label:'Hoje · 04/12/2026 (parcial)',gasto:300.88,compras:2,receita:309.80,roas:1.03,cpa:150.44,alcance:10381,freq:null,imp:16381,cpm:27.18,cl:159,cpcL:2.80,ctrL:0.97,ct:226,ctrT:1.38,cpcT:1.97};
+function cpaOf(gasto,compras){return compras>0?gasto/compras:null;}
+function renderKPI(key){var d=TOTALS[key];if(!d)return;var cpa=cpaOf(d.gasto,d.compras);var ticket=d.compras>0?d.receita/d.compras:null;var _cl=document.getElementById('kCtr');if(_cl&&_cl.previousElementSibling)_cl.previousElementSibling.textContent='CTR link';var _rl=document.getElementById('kReceitaLabel');if(_rl)_rl.textContent=key==='all'?'Receita · desde o início':key==='28d'?'Receita · últimos 28 dias':key==='7d'?'Receita · últimos 7 dias':'Receita · ontem';document.getElementById('periodLabel').textContent='Período selecionado: '+d.label;document.getElementById('kReceita').textContent=fmtBRL(d.receita);document.getElementById('kRoas').textContent='ROAS '+fmtRoas(d.roas)+' · Gasto '+fmtBRL(d.gasto);var mainCpa=document.getElementById('kCpaMain');if(mainCpa)mainCpa.textContent=fmtBRL(cpa);var subCpa=document.getElementById('kCpaSub');if(subCpa)subCpa.textContent='Gasto ÷ compras · '+fmtBRL(d.gasto)+' ÷ '+fmtNum(d.compras)+' compras';document.getElementById('kCompras').textContent=fmtNum(d.compras);var ticketEl=document.getElementById('kCpa');if(ticketEl)ticketEl.textContent='Ticket médio '+fmtBRL(ticket)+' por compra';document.getElementById('kGasto').textContent=fmtBRL(d.gasto);document.getElementById('kCpm').textContent='CPM '+fmtBRL(d.cpm)+' · CPC link '+fmtBRL(d.cpcL);document.getElementById('kCtr').textContent=fmtPct(d.ctrL);document.getElementById('kClicks').textContent=fmtNum(d.cl)+' cliques no link · '+fmtNum(d.imp)+' impressões';document.getElementById('extraLine').innerHTML='<span>Custo por compra <b>'+fmtBRL(cpa)+'</b></span><span>Alcance <b>'+fmtNum(d.alcance)+'</b></span>'+(d.freq?'<span>Frequência <b>'+d.freq.toLocaleString('pt-BR',{minimumFractionDigits:2})+'</b></span>':'')+'<span>Impressões <b>'+fmtNum(d.imp)+'</b></span><span>Cliques totais <b>'+fmtNum(d.ct)+'</b></span><span>CTR total <b>'+fmtPct(d.ctrT)+'</b></span><span>CPC total <b>'+fmtBRL(d.cpcT)+'</b></span>';}
+function clearDayStateOnly(){selectedIso=null;var cc=document.getElementById('calClearTop');if(cc)cc.style.display='none';var sp=document.getElementById('dailySinglePill');if(sp)sp.style.display='none';var panel=document.getElementById('singleDayPanel');if(panel)panel.classList.remove('show');document.querySelectorAll('[data-daily-range]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-daily-range')==='all');});if(typeof dailyState!=='undefined')dailyState.range='all';}
+document.querySelectorAll('.pill-group button').forEach(function(btn){btn.addEventListener('click',function(){var wasDay=!!selectedIso;document.querySelectorAll('.pill-group button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');if(wasDay){clearDayStateOnly();renderDaily();}renderKPI(btn.getAttribute('data-range'));});});
+function periodCard(title,d){var pc=cpaOf(d.gasto,d.compras);return '<div class="period-card"><div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)">'+title+'</div><div class="roas">ROAS '+fmtRoas(d.roas)+'</div><div style="margin-top:8px"><div class="rowline"><span>Receita</span><span>'+fmtBRL(d.receita)+'</span></div><div class="rowline"><span>Gasto</span><span>'+fmtBRL(d.gasto)+'</span></div><div class="rowline"><span>Compras</span><span>'+fmtNum(d.compras)+'</span></div><div class="rowline"><span><strong style="color:var(--text)">Custo por compra</strong></span><span><strong>'+fmtBRL(pc)+'</strong></span></div><div class="rowline"><span>CTR link</span><span>'+fmtPct(d.ctrL)+'</span></div><div class="rowline"><span>Alcance</span><span>'+fmtNum(d.alcance)+'</span></div></div></div>';}
+document.getElementById('periodGrid').innerHTML=periodCard('Desde o início',TOTALS.all)+periodCard('Últimos 28 dias',TOTALS['28d'])+periodCard('Últimos 7 dias',TOTALS['7d'])+periodCard('Ontem · 03/12',TOTALS['1d'])+periodCard('Hoje · 04/12 parcial',TODAY);
+var CAMPS=[
+["[LIVRO IDOSOS]","120242288079340184","Desativado",43390.00,578,100365.40,2.31,75.07],
+["Livro - [ LIVRO IDOSOS] - Dudu [Base]","120248702407780184","Desativado",25193.30,333,61016.50,2.42,75.66],
+["[LIVRO IDOSOS] - Dudu","120249814672660184","Desativado",3600.50,51,8526.00,2.37,70.60],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Novos depoimentos e etc","120252759628170184","Desativado",3600.50,59,9351.20,2.60,61.03],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — novos 01","120253311698070184","Desativado",3600.50,51,8079.60,2.24,70.60],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Novos depoimentos e etc","120253367883000184","Desativado",3600.50,46,7888.50,2.19,78.27],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Novos","120252850313490184","Desativado",3600.50,38,6254.70,1.74,94.75],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike]","120252032033470184","Desativado",3600.48,39,6511.50,1.81,92.32],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — novos","120252201555230184","Desativado",3600.45,52,9856.30,2.74,69.24],
+["[LIVRO IDOSOS] - Dudu","120247458631440184","Desativado",3600.16,49,8457.60,2.35,73.47],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — teste pós eleições","120253975044780184","Desativado",3529.37,41,7060.40,2.00,86.08],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — novos videos","120254414345160184","Desativado",3038.91,30,4849.10,1.60,101.30],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Banner — Remessa 02","120254471063350184","Ativo",2870.05,30,5033.00,1.75,95.67],
+["BIDCAP [LIVRO IDOSOS] - [CPR MÁX = 60] - 40/60","120246293034420184","Desativado",2515.23,26,4353.70,1.73,96.74],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Banner — Melhores antigos — 01","120254560103210184","Ativo",2506.56,26,5089.10,2.03,96.41],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — novos videos — 01","120254416296010184","Desativado",1720.03,16,3190.30,1.85,107.50],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Novos depoimentos e etc — EDIT","120254005208210184","Desativado",1664.25,16,2773.30,1.67,104.02],
+["[LIVRO IDOSOS] - OUTUBRO 01","120254073571140184","Desativado",1587.79,16,2749.10,1.73,99.24],
+["Livro - [ LIVRO IDOSOS] - Dudu — [lookalike]","120249382505590184","Desativado",1107.76,10,1843.90,1.66,110.78],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Novos","120253367986780184","Desativado",1077.55,6,929.40,0.86,179.59],
+["Livro - [ LIVRO IDOSOS] - Dudu [Base] — novos videos","120252741751790184","Desativado",839.20,5,1007.30,1.20,167.84],
+["[LIVRO IDOSOS] - Dudu — [Lookalike compradores GERAL] - OS MELHORES — [CPA 70]","120253786527780184","Desativado",818.78,6,929.40,1.14,136.46],
+["[LIVRO IDOSOS] - Dudu","120253733841040184","Desativado",793.47,6,969.40,1.22,132.25],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — novos videos — [Dilmar e Breno]","120254678069530184","Desativado",608.70,3,750.70,1.23,202.90],
+["Livro - [ LIVRO IDOSOS] - Dudu [Base] — novos","120252194935980184","Desativado",580.17,2,309.80,0.53,290.08],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Banner — Melhores antigos","120254560086300184","Desativado",564.90,4,619.60,1.10,141.23],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Banner","120254416971390184","Desativado",547.81,3,464.70,0.85,182.60],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — novos videos — os melhores [Pagina nova]","120254967075870184","Ativo",496.51,3,524.70,1.06,165.50],
+["Livro - [ LIVRO IDOSOS] - Dudu — Pagina nova","120251282931930184","Desativado",479.84,2,447.40,0.93,239.92],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Melhores outubro [Pagina nova]","120254967320210184","Ativo",473.53,6,1119.30,2.36,78.92],
+["[LIVRO IDOSOS] - [CPR MÁX = 60] - 40/60","120246340717080184","Desativado",442.69,1,399.00,0.90,442.69],
+["Livro - [ LIVRO IDOSOS] - Dudu [Base] — caixinha de pergunta","120253853550320184","Desativado",426.59,3,464.70,1.09,142.20],
+["Livro - [ LIVRO IDOSOS] - Dudu [Base] — novos banner foto livro","120253853661400184","Desativado",411.39,4,619.60,1.51,102.85],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Novos depoimentos e etc — EDIT","120254917619430184","Desativado",382.33,2,251.90,0.66,191.17],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — novos 03","120254919367010184","Desativado",376.55,4,613.20,1.63,94.14],
+["Livro - [ LIVRO IDOSOS] - Dudu [Base] — video novo conterato","120253853438650184","Desativado",369.94,0,null,null,null],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — novos 01 — Cópia","120253882101010184","Desativado",367.89,3,464.70,1.26,122.63],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Novos depoimentos","120252850138390184","Desativado",352.50,2,347.70,0.99,176.25],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — novos 01 — Cópia","120253882094820184","Desativado",306.58,1,154.90,0.51,306.58],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — novos — Cópia","120253733813970184","Desativado",301.66,0,null,null,null],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Novos depoimentos e etc — Cópia","120253733803380184","Desativado",283.65,2,504.70,1.78,141.82],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Novos — Cópia","120253733781200184","Desativado",282.88,2,464.70,1.64,141.44],
+["[LIVRO IDOSOS] - Dudu — [Lookalike compradores GERAL] - OS MELHORES","120253786419490184","Desativado",246.15,1,154.90,0.63,246.15],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Novos depoimentos e etc — CPA 70","120253820001100184","Desativado",225.54,2,309.80,1.37,112.77],
+["[LIVRO IDOSOS] - OUTUBRO 02","120254073704970184","Desativado",194.47,0,null,null,null],
+["[LIVRO IDOSOS] - OUTUBRO [VIDEO KROM]","120254073631010184","Desativado",155.82,0,null,null,null],
+["[LIVRO IDOSOS] - [CPR MÁX = 60] - 40/60 — TESTE","120246025913710184","Desativado",155.38,0,null,null,null],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — novos 03 — pagina nova","120254966982160184","Desativado",152.51,1,154.90,1.02,152.51],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Novos depoimentos e etc — EDIT","120254917602230184","Desativado",150.52,0,null,null,null],
+["[LIVRO IDOSOS] Edit","120248811586520184","Desativado",146.61,0,null,null,null],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — novos 01 — EDIT","120254917611330184","Desativado",143.60,0,null,null,null],
+["[LIVRO IDOSOS] - Dudu — [Lookalike compradores GERAL] - OS MELHORES — ROAS 1,000","120253786580660184","Desativado",134.42,0,null,null,null],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — Banner — nova remessa 01","120254470962780184","Desativado",118.09,0,null,null,null],
+["[LIVRO IDOSOS] — edit","120248811301120184","Desativado",76.98,1,154.90,2.01,76.98],
+["[LIVRO IDOSOS] - Dudu — edit [lookalike] — [Pagina curta] os melhores","120255071806210184","Ativo",64.41,0,null,null,null]
+];
+function renderCamps(filter){var q=(filter||'').toLowerCase();var rows=CAMPS.filter(function(c){return !q||c[0].toLowerCase().indexOf(q)>-1||c[1].indexOf(q)>-1;});document.getElementById('campCount').textContent=rows.length+' de 56 campanhas · ordenadas por gasto';document.getElementById('campBody').innerHTML=rows.map(function(c){var linked=c[1]==='120255071806210184';return '<tr class="'+(linked?'highlight':'')+'"><td><div class="cname">'+c[0]+(linked?' <span class="badge linked">Campanha do seu link</span>':'')+'</div><div class="cid">ID '+c[1]+(linked?' · 3.115 impressões · CPM R$ 20,68':'')+'</div></td><td data-label="Status"><span class="badge '+(c[2]==='Ativo'?'':'off')+'">'+c[2]+'</span></td><td class="num" data-label="Gasto">'+fmtBRL(c[3])+'</td><td class="num" data-label="Compras">'+c[4]+'</td><td class="num" data-label="Custo por compra"><strong>'+fmtBRL(c[7])+'</strong></td><td class="num" data-label="Receita">'+fmtBRL(c[5])+'</td><td class="num" data-label="ROAS">'+fmtRoas(c[6])+'</td></tr>';}).join('')||'<tr><td colspan="7">Nenhuma campanha encontrada.</td></tr>';}
+renderCamps('');
+document.getElementById('campSearch').addEventListener('input',function(e){renderCamps(e.target.value);});
+var DAILY_FIRST=[["10/01/2026",7.67,0,null],["11/01/2026",55.77,5,1222.20],["12/01/2026",135.15,7,1084.30],["13/01/2026",144.00,3,524.70],["14/01/2026",165.42,5,774.50],["15/01/2026",148.37,6,989.40],["16/01/2026",160.18,4,619.60],["17/01/2026",153.73,7,1084.30],["18/01/2026",192.31,5,812.40],["19/01/2026",219.77,6,1518.90],["20/01/2026",294.46,10,1549.00],["21/01/2026",318.08,7,1164.30],["22/01/2026",380.26,11,2023.60],["23/01/2026",379.34,9,1642.30],["24/01/2026",388.35,1,154.90]];
+var DAILY_LAST=[["19/11/2026",347.16,6,989.40],["20/11/2026",306.66,1,154.90],["21/11/2026",333.02,4,814.50],["22/11/2026",317.64,5,774.50],["23/11/2026",196.24,2,451.90],["24/11/2026",101.67,1,154.90],["25/11/2026",537.21,1,154.90],["26/11/2026",182.57,2,309.80],["27/11/2026",403.65,4,621.70],["28/11/2026",501.29,1,149.90],["29/11/2026",0,0,null],["30/11/2026",290.00,3,458.30],["01/12/2026",614.96,3,464.70],["02/12/2026",514.07,5,969.40],["03/12/2026",634.70,6,929.40],["04/12/2026",300.88,2,309.80]];
+function dailyRow(d){var cpa=d[2]>0?d[1]/d[2]:null;var roas=(d[3]!=null&&d[1]>0)?d[3]/d[1]:null;var result=(d[3]!=null)?d[3]-d[1]:-d[1];var roasHtml=roas==null?'<span class="roas-badge roas-none">—</span>':'<span class="roas-badge '+(roas>=2?'roas-good':roas>=1?'roas-mid':'roas-bad')+'">'+fmtRoas(roas)+'</span>';var isToday=d[0]==='04/12/2026';return '<tr><td data-label="Data"><strong>'+d[0]+'</strong>'+(isToday?' <span class="badge" style="margin-left:6px">Hoje · parcial</span>':'')+(d[1]===0?' <span class="badge off" style="margin-left:6px">Sem gasto</span>':'')+'</td><td class="num" data-label="Gasto">'+fmtBRL(d[1])+'</td><td class="num" data-label="Receita">'+fmtBRL(d[3])+'</td><td class="num" data-label="Compras">'+d[2]+'</td><td class="num" data-label="Custo por compra"><strong>'+fmtBRL(cpa)+'</strong></td><td class="num" data-label="ROAS">'+roasHtml+'</td><td class="num" data-label="Resultado"><span class="'+(result>=0?'profit-pos':'profit-neg')+'">'+fmtBRL(result)+'</span></td></tr>';}
+var DAILY_ALL=DAILY_FIRST.concat(DAILY_LAST);
+var dailyState={range:'all',desc:true};
+var selectedIso=null;
+function brToIso(br){var p=br.split('/');return p[2]+'-'+p[1]+'-'+p[0];}
+function isoToBr(iso){if(!iso)return '';var p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+function findDailyByIso(iso){var br=isoToBr(iso);for(var i=0;i<DAILY_ALL.length;i++){if(DAILY_ALL[i][0]===br)return DAILY_ALL[i];}return null;}
+function dailyFiltered(){var rows;if(dailyState.range==='single'){var found=findDailyByIso(selectedIso);rows=found?[found]:[];}else if(dailyState.range==='first')rows=DAILY_FIRST.slice();else if(dailyState.range==='last')rows=DAILY_LAST.slice();else if(dailyState.range==='last7')rows=DAILY_LAST.slice(-7);else rows=DAILY_ALL.slice();if(dailyState.desc)rows.reverse();return rows;}
+function renderDaily(){
+ var rows=dailyFiltered();
+ var chrono=rows.slice();if(dailyState.desc)chrono.reverse();
+ var tGasto=0,tReceita=0,tCompras=0;rows.forEach(function(d){tGasto+=d[1];tReceita+=(d[3]||0);tCompras+=d[2];});
+ var tRoas=tGasto>0?tReceita/tGasto:null;var tCpa=tCompras>0?tGasto/tCompras:null;var avgGasto=rows.length?tGasto/rows.length:0;var avgReceita=rows.length?tReceita/rows.length:0;
+ var best=null,bestRoas=null;DAILY_ALL.forEach(function(d){if(!best||(d[3]||0)>(best[3]||0))best=d;var r=(d[3]!=null&&d[1]>0)?d[3]/d[1]:null;if(r!=null&&(!bestRoas||r>bestRoas.r))bestRoas={d:d,r:r};});
+ // rows actually filtered best
+ var fBest=null;rows.forEach(function(d){if(!fBest||(d[3]||0)>(fBest[3]||0))fBest=d;});
+ document.getElementById('dailyCountBadge').textContent=rows.length+' dias exibidos · de 31 verificados';
+ document.getElementById('dailySummary').innerHTML=
+  '<div class="dsum"><label>Gasto · dias exibidos</label><div class="dv">'+fmtBRL(tGasto)+'</div><div class="ds">Média de '+fmtBRL(avgGasto)+' por dia</div></div>'+
+  '<div class="dsum"><label>Receita · dias exibidos</label><div class="dv">'+fmtBRL(tReceita)+'</div><div class="ds">Média de '+fmtBRL(avgReceita)+' por dia</div></div>'+
+  '<div class="dsum"><label>Compras · dias exibidos</label><div class="dv">'+fmtNum(tCompras)+'</div><div class="ds">Custo por compra '+fmtBRL(tCpa)+'</div></div>'+
+  '<div class="dsum"><label>ROAS · dias exibidos</label><div class="dv">'+fmtRoas(tRoas)+'</div><div class="ds">Resultado '+(fmtBRL(tReceita-tGasto))+' no recorte</div></div>';
+ document.getElementById('dailyBest').innerHTML='<span>Melhor dia do recorte: <b>'+(fBest?fBest[0]:'—')+'</b> · Receita <b>'+(fBest?fmtBRL(fBest[3]):'—')+'</b> · '+(fBest?fBest[2]:0)+' compras · Gasto '+(fBest?fmtBRL(fBest[1]):'—')+'</span>'+(bestRoas?'<span>Melhor ROAS verificado: <b>'+bestRoas.d[0]+'</b> · ROAS <b>'+fmtRoas(bestRoas.r)+'</b></span>':'');
+ // table with gap row when showing all
+ if(dailyState.range==='single'){
+   if(rows.length){document.getElementById('dailyBody').innerHTML=rows.map(dailyRow).join('');}
+   else{document.getElementById('dailyBody').innerHTML='<tr class="gap"><td colspan="7">'+isoToBr(selectedIso)+' ainda não está carregado neste dashboard — esse dia está no meio da série (25/01 a 18/11/2026), disponível no CSV exportado no Gerenciador. Nenhum número foi inventado para ele. Escolha um dia entre 10/01–24/01 ou 19/11–03/12 para ver as métricas.</td></tr>';}
+ }else if(dailyState.range==='all'){
+   var firstPart=(dailyState.desc?DAILY_LAST.slice().reverse():DAILY_FIRST);
+   var secondPart=(dailyState.desc?DAILY_FIRST.slice().reverse():DAILY_LAST);
+   document.getElementById('dailyBody').innerHTML=firstPart.map(dailyRow).join('')+'<tr class="gap"><td colspan="7">25/01/2026 a 18/11/2026 · 298 dias do meio ainda não carregados neste dashboard — ver nota do CSV acima.</td></tr>'+secondPart.map(dailyRow).join('');
+ }else{
+   document.getElementById('dailyBody').innerHTML=rows.map(dailyRow).join('');
+ }
+ document.getElementById('dailyFootNote').textContent='Mostrando '+rows.length+' dia(s) · Gasto '+fmtBRL(tGasto)+' · Receita '+fmtBRL(tReceita)+' · '+tCompras+' compras neste recorte. Toque em “Visão geral” no topo para voltar ao resumo.';
+ // daily chart (chronological)
+ var maxDV=1;chrono.forEach(function(d){maxDV=Math.max(maxDV,d[1],d[3]||0);});
+ var db=document.getElementById('dailyChartBars');var dl=document.getElementById('dailyChartLabels');db.innerHTML='';dl.innerHTML='';
+ chrono.forEach(function(d){var g=document.createElement('div');g.className='bar-group';var rh=Math.max(2,(d[3]||0)/maxDV*100);var gh=Math.max(2,d[1]/maxDV*100);g.innerHTML='<div class="bar" style="height:'+rh+'%;background:var(--teal)" title="'+d[0]+' · Receita '+fmtBRL(d[3])+'"></div><div class="bar" style="height:'+gh+'%;background:var(--amber)" title="'+d[0]+' · Gasto '+fmtBRL(d[1])+'"></div>';db.appendChild(g);var s=document.createElement('span');s.textContent=d[0].slice(0,5);dl.appendChild(s);});
+ document.getElementById('dailySortBtn').textContent=dailyState.desc?'Ordem: mais recente ↓':'Ordem: mais antigo ↑';
+}
+document.querySelectorAll('[data-daily-range]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-daily-range]').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');dailyState.range=btn.getAttribute('data-daily-range');if(dailyState.range!=='single'){document.getElementById('singleDayPanel').classList.remove('show');}else if(selectedIso){renderSinglePanel();}renderDaily();});});
+document.getElementById('dailySortBtn').addEventListener('click',function(){dailyState.desc=!dailyState.desc;renderDaily();});
+function renderSinglePanel(){
+ var panel=document.getElementById('singleDayPanel');
+ if(!selectedIso){panel.classList.remove('show');return;}
+ panel.classList.add('show');
+ var d=new Date(selectedIso+'T12:00:00');
+ var dow=d.toLocaleDateString('pt-BR',{weekday:'long'});
+ var long=d.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('singleDow').textContent=dow;
+ document.getElementById('singleDateTitle').textContent=isoToBr(selectedIso)+' · '+long;
+ var entry=findDailyByIso(selectedIso);
+ var badge=document.getElementById('singleBadge');
+ var body=document.getElementById('singleDayBody');
+ if(selectedIso==='2026-12-04'){badge.textContent='Hoje · parcial';document.getElementById('singleDateSub').textContent='Hoje ainda está em andamento — números parciais coletados em 04/12/2026.';}
+ else if(entry&&entry[1]===0){badge.textContent='Sem gasto no dia';document.getElementById('singleDateSub').textContent='Dia verificado no Gerenciador, sem gasto registrado.';}
+ else if(entry){badge.textContent='Dia verificado';document.getElementById('singleDateSub').textContent='Métricas desse dia, coletadas no Gerenciador de Anúncios.';}
+ else{badge.textContent='Dia ainda não carregado';document.getElementById('singleDateSub').textContent='Esse dia está na faixa do meio da série, ainda não carregada neste dashboard.';}
+ if(!entry){
+   // Sem dados carregados: KPIs do topo também mudam para o dia escolhido (sem ficar travados no período anterior)
+   document.getElementById('periodLabel').textContent='Dia escolhido no calendário: '+isoToBr(selectedIso)+' · sem métricas carregadas';
+   var _rl0=document.getElementById('kReceitaLabel');if(_rl0)_rl0.textContent='Receita · dia escolhido';
+   document.getElementById('kReceita').textContent='—';
+   document.getElementById('kRoas').textContent='Sem dados carregados para este dia';
+   document.getElementById('kCompras').textContent='—';
+   var _tk0=document.getElementById('kCpa');if(_tk0)_tk0.textContent='Ticket médio — por compra';
+   var _mn0=document.getElementById('kCpaMain');if(_mn0)_mn0.textContent='—';
+   var _sb0=document.getElementById('kCpaSub');if(_sb0)_sb0.textContent='Dia '+isoToBr(selectedIso)+' · sem compras carregadas neste dashboard';
+   document.getElementById('kGasto').textContent='—';
+   document.getElementById('kCpm').textContent='Sem dados carregados para este dia';
+   var _ctr0=document.getElementById('kCtr');_ctr0.textContent='—';if(_ctr0.previousElementSibling)_ctr0.previousElementSibling.textContent='ROAS · dia escolhido';
+   document.getElementById('kClicks').textContent='Dia '+isoToBr(selectedIso)+' · ver detalhes em Dia a dia';
+   document.getElementById('extraLine').innerHTML='<span>Custo por compra <b>—</b></span><span>Dia <b>'+isoToBr(selectedIso)+'</b></span><span>Status <b>Sem dados carregados</b></span>';
+   // find nearest verified before/after
+   var before=null,after=null;
+   DAILY_ALL.forEach(function(x){var xi=brToIso(x[0]);if(xi<selectedIso)before=x;if(xi>selectedIso&&!after)after=x;});
+   var btns='';
+   if(before)btns+='<button type="button" data-jump="'+brToIso(before[0])+'">← '+before[0]+' · último verificado antes</button>';
+   if(after)btns+='<button type="button" data-jump="'+brToIso(after[0])+'">'+after[0]+' · próximo verificado →</button>';
+   body.innerHTML='<div class="day-gap"><strong>Sem métricas carregadas para '+isoToBr(selectedIso)+'</strong><br>Os dias de 25/01 a 18/11/2026 (298 dias) não foram inventados nem estimados — eles estão no CSV exportado no Gerenciador (expira em 30 dias). Para ver um dia com números, escolha uma data entre <b>10/01 e 24/01/2026</b> ou entre <b>19/11 e 04/12/2026</b>.<div class="verified-dots">'+btns+'</div></div>';
+   body.querySelectorAll('[data-jump]').forEach(function(b){b.addEventListener('click',function(){selectDay(b.getAttribute('data-jump'),false);});});
+   return;
+ }
+ var gasto=entry[1],compras=entry[2],receita=entry[3];
+ var cpa=compras>0?gasto/compras:null;var roas=(receita!=null&&gasto>0)?receita/gasto:null;var resultado=(receita!=null)?receita-gasto:-gasto;
+ body.innerHTML='<div class="day-grid">'+
+ '<div class="day-cell"><label>Gasto no dia</label><div class="dv2">'+fmtBRL(gasto)+'</div><div class="ds2">'+(gasto===0?'Sem gasto registrado':'Investimento em mídia')+'</div></div>'+
+ '<div class="day-cell"><label>Receita no dia</label><div class="dv2">'+fmtBRL(receita)+'</div><div class="ds2">Vendas atribuídas do dia</div></div>'+
+ '<div class="day-cell"><label>Compras</label><div class="dv2">'+fmtNum(compras)+'</div><div class="ds2">Custo por compra '+fmtBRL(cpa)+'</div></div>'+
+ '<div class="day-cell"><label>ROAS do dia</label><div class="dv2">'+fmtRoas(roas)+'</div><div class="ds2">'+(roas==null?'Sem receita no dia':roas>=2?'Dia forte — acima de 2,00':roas>=1?'Dia positivo — acima de 1,00':'Dia abaixo de 1,00')+'</div></div>'+
+ '<div class="day-cell"><label>Custo por compra</label><div class="dv2">'+fmtBRL(cpa)+'</div><div class="ds2">'+(compras===0?'Sem compras no dia':compras+' compra(s) no dia')+'</div></div>'+
+ '<div class="day-cell"><label>Resultado · receita − gasto</label><div class="dv2"><span class="'+(resultado>=0?'profit-pos':'profit-neg')+'">'+fmtBRL(resultado)+'</span></div><div class="ds2">Resultado bruto do dia (antes de outros custos)</div></div>'+
+ '</div>';
+ // also update top KPIs to this day for quick glance — custo por compra recalculado do dia (gasto ÷ compras)
+ document.getElementById('periodLabel').textContent='Dia escolhido no calendário: '+isoToBr(selectedIso)+(selectedIso==='2026-12-04'?' · hoje (parcial)':'');
+ var _rl1=document.getElementById('kReceitaLabel');if(_rl1)_rl1.textContent='Receita · dia escolhido';
+ document.getElementById('kReceita').textContent=fmtBRL(receita);
+ document.getElementById('kRoas').textContent='ROAS '+fmtRoas(roas)+' · Gasto '+fmtBRL(gasto);
+ document.getElementById('kCompras').textContent=fmtNum(compras);
+ var _ticket=compras>0&&receita!=null?receita/compras:null;
+ var _ticketEl=document.getElementById('kCpa');if(_ticketEl)_ticketEl.textContent='Ticket médio '+fmtBRL(_ticket)+' por compra';
+ var _main=document.getElementById('kCpaMain');if(_main)_main.textContent=fmtBRL(cpa);
+ var _sub=document.getElementById('kCpaSub');if(_sub)_sub.textContent='Dia '+isoToBr(selectedIso)+' · '+fmtBRL(gasto)+' ÷ '+fmtNum(compras)+' compras';
+ document.getElementById('kGasto').textContent=fmtBRL(gasto);
+ document.getElementById('kCpm').textContent='Resultado do dia '+fmtBRL(resultado);
+ document.getElementById('kCtr').textContent=fmtRoas(roas);
+ document.getElementById('kCtr').previousElementSibling.textContent='ROAS · dia escolhido';
+ document.getElementById('kClicks').textContent='Dia '+isoToBr(selectedIso)+' · ver detalhes em Dia a dia';
+ document.getElementById('extraLine').innerHTML='<span>Custo por compra <b>'+fmtBRL(cpa)+'</b></span><span>Dia <b>'+isoToBr(selectedIso)+'</b></span><span>Gasto <b>'+fmtBRL(gasto)+'</b></span><span>Receita <b>'+fmtBRL(receita)+'</b></span><span>Compras <b>'+fmtNum(compras)+'</b></span><span>ROAS <b>'+fmtRoas(roas)+'</b></span><span>Resultado <b>'+fmtBRL(resultado)+'</b></span>';
+}
+function syncPickers(iso){var t=document.getElementById('calPickerTop');var dEl=document.getElementById('calPickerDaily');if(t&&iso)t.value=iso;if(dEl&&iso)dEl.value=iso;}
+function selectDay(iso,switchView){
+ if(!iso)return;
+ if(iso<'2026-01-10')iso='2026-01-10';if(iso>'2026-12-04')iso='2026-12-04';
+ selectedIso=iso;syncPickers(iso);
+ document.querySelectorAll('.pill-group button').forEach(function(b){b.classList.remove('active');});
+ document.getElementById('calClearTop').style.display='';
+ var pill=document.getElementById('dailySinglePill');pill.style.display='';pill.textContent='Dia escolhido · '+isoToBr(iso);
+ document.querySelectorAll('[data-daily-range]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-daily-range')==='single');});
+ dailyState.range='single';
+ renderSinglePanel();renderDaily();
+ if(switchView){setView('daily');setTimeout(function(){document.getElementById('singleDayPanel').scrollIntoView({behavior:'smooth',block:'center'});},80);}
+}
+function clearDaySelection(){
+ selectedIso=null;document.getElementById('calClearTop').style.display='none';
+ document.getElementById('dailySinglePill').style.display='none';
+ document.getElementById('singleDayPanel').classList.remove('show');
+ document.querySelectorAll('[data-daily-range]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-daily-range')==='all');});
+ dailyState.range='all';
+ // restore top KPIs to Desde o início
+ document.querySelectorAll('.pill-group button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-range')==='all');});
+ var ctrLabel=document.getElementById('kCtr').previousElementSibling;if(ctrLabel)ctrLabel.textContent='CTR link';
+ renderKPI('all');renderDaily();
+}
+function shiftDay(delta,switchView){
+ var cur=selectedIso||document.getElementById('calPickerTop').value||'2026-12-04';
+ var d=new Date(cur+'T12:00:00');d.setDate(d.getDate()+delta);
+ var iso=d.toISOString().slice(0,10);
+ // toISOString uses UTC; noon local keeps date stable in -03, fallback via manual format
+ var manual=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ selectDay(manual,switchView);
+}
+document.getElementById('calPickerTop').addEventListener('change',function(e){selectDay(e.target.value,false);});
+document.getElementById('calPickerDaily').addEventListener('change',function(e){selectDay(e.target.value,false);document.getElementById('singleDayPanel').scrollIntoView({behavior:'smooth',block:'center'});});
+document.getElementById('calGoTop').addEventListener('click',function(){selectDay(document.getElementById('calPickerTop').value,true);});
+document.getElementById('calClearTop').addEventListener('click',clearDaySelection);
+document.getElementById('calPrevTop').addEventListener('click',function(){shiftDay(-1,true);});
+document.getElementById('calNextTop').addEventListener('click',function(){shiftDay(1,true);});
+document.getElementById('calPrevDaily').addEventListener('click',function(){shiftDay(-1,false);});
+document.getElementById('calNextDaily').addEventListener('click',function(){shiftDay(1,false);});
+document.getElementById('calTodayBtn').addEventListener('click',function(){selectDay('2026-12-04',false);});
+document.getElementById('calYesterdayBtn').addEventListener('click',function(){selectDay('2026-12-03',false);});
+renderDaily();
+var maxV=1000;var bars=document.getElementById('chartBars');var labels=document.getElementById('chartLabels');DAILY_LAST.forEach(function(d){var g=document.createElement('div');g.className='bar-group';var rh=Math.max(2,(d[3]||0)/maxV*100);var gh=Math.max(2,d[1]/maxV*100);g.innerHTML='<div class="bar" style="height:'+rh+'%;background:var(--teal)" title="Receita '+fmtBRL(d[3])+'"></div><div class="bar" style="height:'+gh+'%;background:var(--amber)" title="Gasto '+fmtBRL(d[1])+'"></div>';bars.appendChild(g);var s=document.createElement('span');s.textContent=d[0].slice(0,5);labels.appendChild(s);});
+// View toggle: Visão geral x Dia a dia
+function setView(mode){
+ var isDaily=mode==='daily';
+ document.getElementById('viewOverviewBtn').classList.toggle('active',!isDaily);
+ document.getElementById('viewDailyBtn').classList.toggle('active',isDaily);
+ document.querySelectorAll('.overview-block').forEach(function(el){el.style.display=isDaily?'none':'';});
+ var daily=document.getElementById('dia-a-dia');
+ if(isDaily){daily.style.marginTop='14px';daily.scrollIntoView({behavior:'smooth',block:'start'});}
+ else{daily.style.marginTop='';window.scrollTo({top:0,behavior:'smooth'});}
+}
+document.getElementById('viewOverviewBtn').addEventListener('click',function(){setView('overview');});
+document.getElementById('viewDailyBtn').addEventListener('click',function(){setView('daily');});
+</script>
+</body>
+</html>
