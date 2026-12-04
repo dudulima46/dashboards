@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,">
+<title>Natal Lucrativo — Jaqueline Massaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f7f5f0; --surface:#ffffff; --surface-alt:#efe9e0; --text:#1f1a17; --dim:#7d726a; --border:#e6ddd1;
+  --pine:#14532d; --pine-soft:#e6f0e8; --wine:#9f1d2e; --wine-soft:#fbe9eb; --gold:#b7791f; --gold-soft:#fdf3d7;
+  --teal:#0e7c66; --teal-soft:#e2f2ee; --bad:#b3261e;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141110; --surface:#211b19; --surface-alt:#2c2320; --text:#f5efe9; --dim:#a99c93; --border:#3a2f2a; --pine:#6ee7a0; --pine-soft:#14291c; --wine:#f28a96; --wine-soft:#331e22; --gold:#f0b84a; --gold-soft:#2e2410; --teal:#3ec9a7; --teal-soft:#12332b; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.font-display{font-family:Archivo,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 40px}
+@media(min-width:640px){.wrap{padding:0 24px 48px}}
+button,select{min-height:36px}
+.top{padding-top:28px}
+.eyebrow{font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--wine)}
+h1{font-family:Archivo,sans-serif;font-size:34px;line-height:1;font-weight:900;letter-spacing:-.02em;margin:8px 0 6px}
+@media(min-width:640px){h1{font-size:44px}}
+.sub{font-size:14px;color:var(--dim);line-height:1.5}
+.live-dot{display:inline-flex;align-items:center;gap:6px;background:var(--pine-soft);color:var(--pine);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.live-dot i{width:8px;height:8px;background:var(--pine);border-radius:50%;display:block}
+.header-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start}
+.updated{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.5}
+.alert{margin-top:18px;border:1px solid color-mix(in srgb, var(--gold) 35%, var(--border));background:var(--gold-soft);border-radius:16px;padding:14px 16px;display:flex;gap:12px}
+.alert strong{font-family:Archivo,sans-serif}
+.alert p{margin:4px 0 0;font-size:13px;line-height:1.55;color:var(--dim)}
+.alert.wine{border-color:color-mix(in srgb, var(--wine) 35%, var(--border));background:var(--wine-soft)}
+.filters{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filters-label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.pill-group{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px;flex-wrap:wrap}
+.pill-group button{border:0;background:transparent;font-family:Archivo,sans-serif;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--dim);min-height:36px}
+.pill-group button.active{background:var(--pine);color:#fff}
+.pill-group.period button.active{background:var(--wine);color:#fff}
+@media(prefers-color-scheme:dark){.pill-group button.active{color:#141110}}
+select{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 12px;font-weight:600;font-size:13px;max-width:100%}
+.daypicker{display:none;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px 6px}
+.daypicker.show{display:inline-flex}
+.daypicker button{border:1px solid var(--border);background:var(--surface-alt);color:var(--text);width:36px;height:36px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.daypicker button:disabled{opacity:.35;cursor:default}
+.daypicker .day-label{font-family:Archivo,sans-serif;font-weight:800;font-size:14px;min-width:118px;text-align:center}
+.daypicker .day-note{font-size:11px;color:var(--wine);font-weight:700}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(min-width:900px){.kpis{grid-template-columns:1.15fr 1fr 1fr 1fr}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
+.kpi.hero{background:var(--pine);border-color:var(--pine);color:#fff}
+@media(prefers-color-scheme:dark){.kpi.hero{color:#141110;background:var(--pine)}}
+.kpi label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.78;display:block}
+.kpi .value{font-family:Archivo,sans-serif;font-size:30px;font-weight:900;line-height:1;margin-top:8px;letter-spacing:-.02em}
+@media(min-width:640px){.kpi .value{font-size:34px}}
+.kpi .sub2{font-size:12px;opacity:.85;margin-top:6px;line-height:1.45}
+.mini-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+@media(min-width:640px){.mini-kpis{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.mini-kpis{grid-template-columns:repeat(6,1fr)}}
+.mini-kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+.mini-kpi small{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.mini-kpi strong{font-family:Archivo,sans-serif;font-size:18px;display:block;margin-top:4px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-top:14px}
+.card h2{font-family:Archivo,sans-serif;font-size:16px;font-weight:800;margin:0}
+.legend{display:flex;gap:14px;font-size:12px;font-weight:600;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%}
+.campaign{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-top:12px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em}
+.badge.active{background:var(--pine-soft);color:var(--pine)}
+.badge.paused{background:var(--surface-alt);color:var(--dim)}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 8px;margin-top:14px}
+@media(min-width:640px){.metrics{grid-template-columns:repeat(4,1fr)}}
+.metrics div small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.metrics div strong{font-family:Archivo,sans-serif;font-size:16px}
+.bar-track{height:8px;background:var(--surface-alt);border-radius:999px;margin-top:14px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+.table-wrap{margin-top:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:10px 8px;border-bottom:1px solid var(--border)}
+td{padding:12px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.sel-row td{background:var(--wine-soft)}
+@media(max-width:760px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--surface)}
+  td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:16px;text-align:right}
+  td::before{content:attr(data-label);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);text-align:left}
+  td:first-child::before{display:none}
+  td:first-child{font-weight:700;text-align:left}
+}
+.rank-grid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:900px){.rank-grid{grid-template-columns:1fr 1fr}}
+.rank-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
+.rank-card.best{border-color:color-mix(in srgb, var(--pine) 45%, var(--border))}
+.rank{display:inline-flex;padding:5px 10px;border-radius:999px;background:var(--surface-alt);color:var(--dim);font-family:Archivo,sans-serif;font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.rank.r1{background:var(--pine);color:#fff}
+@media(prefers-color-scheme:dark){.rank.r1{color:#141110}}
+.cpa-box{margin-top:14px;background:var(--pine-soft);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cpa-box small{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pine)}
+.cpa-box strong{font-family:Archivo,sans-serif;font-size:22px;font-weight:900;color:var(--pine)}
+footer{margin-top:22px;text-align:center;font-size:12px;color:var(--dim);line-height:1.6;padding:0 8px}
+svg.chart{width:100%;height:auto;display:block}
+.insight-grid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:768px){.insight-grid{grid-template-columns:1fr 1fr 1fr}}
+.insight{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
+.insight strong{font-family:Archivo,sans-serif;font-size:22px;display:block;margin-top:6px}
+.creative-grid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:900px){.creative-grid{grid-template-columns:1fr 1fr 1fr}}
+.creative{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
+.creative.top1{border-color:color-mix(in srgb, var(--gold) 50%, var(--border))}
+.creative h3{font-family:Archivo,sans-serif;font-size:17px;line-height:1.3;margin:10px 0 2px}
+.creative .metrics{grid-template-columns:repeat(2,1fr)}
+.preview-btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:9px 14px;border-radius:999px;border:1px solid color-mix(in srgb, var(--pine) 45%, var(--border));color:var(--pine);background:var(--pine-soft);font-family:Archivo,sans-serif;font-weight:700;font-size:13px;text-decoration:none;line-height:1}
+.preview-btn:hover{text-decoration:underline}
+.preview-btn:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+.note-box{font-size:12px;color:var(--dim);line-height:1.6;margin:10px 0 0}
+a{color:var(--wine)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="header-row">
+      <div>
+        <div class="eyebrow">Jaqueline Massaro · Meta Ads · Natal</div>
+        <h1>Natal Lucrativo — Jaqueline Massaro</h1>
+        <p class="sub">Conta 1772240443653000 · Jaqueline Massara Info - LANÇAMENTOS 2026 [RECOMEÇO]<br>4 campanhas com “[Natal Lucrativo]” no nome · objetivo: geração de leads (OUTCOME_LEADS)</p>
+      </div>
+      <div style="text-align:right">
+        <span class="live-dot"><i></i> Versão compartilhável para a cliente</span>
+        <p class="updated">Atualizado em 04/12/2026 (Brasília)<br>Fonte: Meta Ads · retrato nesta data, não ao vivo minuto a minuto</p>
+      </div>
+    </div>
+
+    <div class="alert" role="note">
+      <div style="font-size:20px;line-height:1">🎄</div>
+      <div>
+        <strong>As campanhas “novos jaque” estão mais baratas</strong>
+        <p>Desde o início, as duas campanhas ativas com “novos jaque” no nome têm custo por lead de <b style="color:var(--text)">R$ 2,12 e R$ 2,27</b> — bem abaixo das campanhas anteriores (R$ 3,91 e R$ 4,75). Juntas, elas somam 426 leads com R$ 934,89 investidos (custo por lead de R$ 2,19, contra R$ 4,25 das campanhas antigas).</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>O que conta como “lead” aqui</h2>
+      <p style="font-size:13px;color:var(--dim);line-height:1.6;margin:8px 0 0">Lead = conversão <strong style="color:var(--text)">“Lead Natal”</strong> (conversão customizada 1918932942791347): um PageView na página de obrigado <a href="https://jaquelinemassaro.com/obrigado-natal-lucrativo-2026/" target="_blank" rel="noopener">jaquelinemassaro.com/obrigado-natal-lucrativo-2026</a>, com valor 0 — <strong style="color:var(--text)">não é uma compra</strong>. As campanhas são de captação, por isso as métricas de sucesso deste painel são os <strong style="color:var(--text)">leads capturados por dia</strong> e o <strong style="color:var(--text)">custo por lead</strong>.</p>
+    </div>
+
+    <div class="filters" aria-label="Filtros de período">
+      <span class="filters-label">Período</span>
+      <div class="pill-group period" role="group" aria-label="Filtrar por período">
+        <button class="active" data-period="all">Desde o início</button>
+        <button data-period="d28">28 dias</button>
+        <button data-period="d7">7 dias</button>
+        <button data-period="day">Um dia</button>
+      </div>
+      <div class="daypicker" id="dayPicker">
+        <button id="dayPrev" aria-label="Dia anterior">‹</button>
+        <div>
+          <div class="day-label" id="dayLabel">04/12/2026</div>
+          <div class="day-note" id="dayNote"></div>
+        </div>
+        <button id="dayNext" aria-label="Próximo dia">›</button>
+      </div>
+    </div>
+    <div class="filters" style="margin-top:10px" aria-label="Filtros de campanhas">
+      <span class="filters-label">Status</span>
+      <div class="pill-group" role="group" aria-label="Filtrar por status">
+        <button class="active" data-filter="all">Todas · 4</button>
+        <button data-filter="active">Ativas · 2</button>
+        <button data-filter="paused">Pausadas · 2</button>
+      </div>
+      <label style="font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center">Campanha
+        <select id="campFilter" aria-label="Filtrar por campanha">
+          <option value="all">Todas do Natal Lucrativo</option>
+          <option value="base">Base</option>
+          <option value="black">Publico black</option>
+          <option value="base-novos">Base — novos jaque</option>
+          <option value="black-novos">Publico black — novos jaque</option>
+        </select>
+      </label>
+      <span style="font-size:12px;color:var(--dim)" id="periodNote">Período: desde o início · dados de 24/11/2026 a 04/12/2026</span>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Resumo">
+    <div class="kpi hero">
+      <label id="kpiSpendLabel">Investimento</label>
+      <div class="value" id="kpiSpend">R$ 3.896</div>
+      <div class="sub2" id="kpiSpendSub">em 4 campanhas do Natal Lucrativo</div>
+    </div>
+    <div class="kpi">
+      <label id="kpiResLabel">Leads · Lead Natal</label>
+      <div class="value" id="kpiResults">1.123</div>
+      <div class="sub2" id="kpiResSub">soma de todas as campanhas</div>
+    </div>
+    <div class="kpi">
+      <label>Custo por lead</label>
+      <div class="value" id="kpiCpa">R$ 3,47</div>
+      <div class="sub2" id="kpiCpaSub">média geral do Natal Lucrativo</div>
+    </div>
+    <div class="kpi">
+      <label id="kpiLeadsDayLabel">Leads por dia</label>
+      <div class="value" id="kpiLeadsDay">102,1</div>
+      <div class="sub2" id="kpiLeadsDaySub">média de leads capturados por dia · 11 dias no período</div>
+    </div>
+  </section>
+
+  <section class="mini-kpis" aria-label="Métricas de entrega">
+    <div class="mini-kpi"><small>Impressões</small><strong id="mImp">95.743</strong></div>
+    <div class="mini-kpi"><small>Cliques</small><strong id="mClicks">5.030</strong></div>
+    <div class="mini-kpi"><small>CTR</small><strong id="mCtr">5,25%</strong></div>
+    <div class="mini-kpi"><small>CPC</small><strong id="mCpc">R$ 0,77</strong></div>
+    <div class="mini-kpi"><small>CPM</small><strong id="mCpm">R$ 40,69</strong></div>
+    <div class="mini-kpi"><small>Status no filtro</small><strong id="mStatus">2 ativas</strong></div>
+  </section>
+
+  <section class="alert wine" role="note" aria-label="Alerta últimos 7 dias versus 28 dias">
+    <div style="font-size:20px;line-height:1">⚠️</div>
+    <div>
+      <strong>Alerta honesto: últimos 7 dias × 28 dias</strong>
+      <p>Nos últimos 7 dias, o custo por lead foi de <b style="color:var(--text)">R$ 3,55</b>, praticamente igual aos <b style="color:var(--text)">R$ 3,54</b> dos 28 dias (<b style="color:var(--text)">+0,3%</b>) — depois da alta do fim de novembro, o custo se estabilizou.</p>
+      <p><b style="color:var(--pine)">Ponto positivo:</b> de 01 a 04/12, o custo por lead caiu para <b style="color:var(--text)">R$ 2,44</b> (R$ 1.115,22 investidos · 457 leads), puxado pelas campanhas “novos jaque” — custo por lead de R$ 2,19 desde o início, contra R$ 4,25 das campanhas antigas.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Gráfico diário">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+      <h2>Dia a dia — leads capturados × custo por lead</h2>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--pine)"></i> Leads capturados por dia</span>
+        <span><i class="dot" style="background:var(--gold)"></i> Custo por lead (R$)</span>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <svg id="dailyChart" class="chart" viewBox="0 0 900 330" role="img" aria-label="Gráfico diário de leads capturados e custo por lead de 24 de novembro a 4 de dezembro de 2026"></svg>
+      <p class="note-box">Barras = leads capturados (Lead Natal) no dia; linha e pontos dourados = custo por lead do dia, com o valor sob cada data. O período selecionado aparece em destaque; os dias fora dele ficam esmaecidos. 04/12/2026 é um dia em andamento (parcial).</p>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Tabela dia a dia">
+    <h2 id="dailyTitle">Tabela dia a dia · desde o início</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th class="num">Leads capturados</th><th class="num">Custo por lead</th><th class="num">Investimento</th><th class="num">Impressões</th><th class="num">Cliques</th><th class="num">CTR</th><th class="num">CPC</th><th class="num">CPM</th></tr></thead>
+        <tbody id="dailyBody"></tbody>
+        <tfoot id="dailyFoot"></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Investimento por campanha">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+      <h2>Investimento × leads por campanha</h2>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--pine)"></i> Investimento</span>
+        <span><i class="dot" style="background:var(--gold)"></i> Leads</span>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <svg id="chart" class="chart" viewBox="0 0 900 340" role="img" aria-label="Gráfico de barras comparando investimento e leads por campanha"></svg>
+      <p class="note-box" id="chartNote">A campanha <strong style="color:var(--text)">Base</strong> concentra o maior volume histórico (419 leads), mas as campanhas “novos jaque” entregam o lead mais barato.</p>
+    </div>
+  </section>
+
+  <section style="margin-top:22px">
+    <h2 class="font-display" style="font-size:16px;margin:0">Leitura rápida · desde o início</h2>
+    <div class="insight-grid">
+      <div class="insight">
+        <span style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)">Maior volume</span>
+        <strong>Base — 419 leads</strong>
+        <p style="font-size:13px;color:var(--dim);line-height:1.6;margin:6px 0 0">R$ 1.639,67 investidos · 37,3% de todos os leads. Campanha pausada.</p>
+      </div>
+      <div class="insight">
+        <span style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)">Mais eficiente</span>
+        <strong style="color:var(--pine)">Base — novos jaque</strong>
+        <p style="font-size:13px;color:var(--dim);line-height:1.6;margin:6px 0 0">R$ 2,12 por lead · 216 leads com R$ 457,94. Campanha ativa.</p>
+      </div>
+      <div class="insight">
+        <span style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)">Campanhas ativas · desde o início</span>
+        <strong>426 leads</strong>
+        <p style="font-size:13px;color:var(--dim);line-height:1.6;margin:6px 0 0">Só as duas “novos jaque” (ativas): R$ 934,89 investidos e custo por lead médio de R$ 2,19.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:24px" aria-label="Ranking de eficiência">
+    <h2 class="font-display" style="font-size:16px;margin:0" id="rankTitle">Ranking por custo por lead · desde o início</h2>
+    <p style="font-size:13px;color:var(--dim);line-height:1.6;margin:8px 0 0">Quanto menor o custo por lead, mais eficiente a campanha no período selecionado.</p>
+    <div class="rank-grid" id="rankGrid"></div>
+  </section>
+
+  <section style="margin-top:24px">
+    <h2 class="font-display" style="font-size:16px;margin:0" id="campTitle">Campanhas do Natal Lucrativo · desde o início</h2>
+    <div id="campaignList"></div>
+  </section>
+
+  <section class="card">
+    <h2 id="tableTitle">Resumo por campanha · desde o início</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Campanha</th><th>Status</th><th class="num">Investimento</th><th class="num">Leads</th><th class="num">Custo por lead</th><th class="num">Impressões</th><th class="num">Cliques</th><th class="num">CTR</th><th class="num">% do gasto</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+        <tfoot id="tableFoot"></tfoot>
+      </table>
+    </div>
+    <p class="note-box">Leads = conversão “Lead Natal” configurada nas campanhas na Meta. Custo por lead = investimento ÷ leads.</p>
+  </section>
+
+  <section style="margin-top:24px" aria-label="Top 3 criativos">
+    <h2 class="font-display" style="font-size:16px;margin:0">Top 3 criativos · desde o início</h2>
+    <p style="font-size:13px;color:var(--dim);line-height:1.6;margin:8px 0 0">Agrupado por nome do criativo, somando os anúncios com o mesmo nome. <strong style="color:var(--text)">Este ranking não muda com o filtro de período</strong> — não há recorte de criativo por dia no Meta para este dashboard, por isso o Top 3 é somente desde o início.</p>
+    <div class="creative-grid">
+      <article class="creative top1">
+        <span class="rank r1">#1 · Mais leads</span>
+        <h3>“Olha que ideia linda”</h3>
+        <p style="font-size:12px;color:var(--dim);margin:0">332 leads · R$ 1.364,68 investidos</p>
+        <div class="cpa-box"><small>Custo por lead</small><strong>R$ 4,11</strong></div>
+        <div class="metrics">
+          <div><small>Impressões</small><strong>25.705</strong></div>
+          <div><small>Cliques</small><strong>1.280</strong></div>
+          <div><small>CTR</small><strong>4,98%</strong></div>
+          <div><small>CPC</small><strong>R$ 1,07</strong></div>
+          <div><small>CPM</small><strong>R$ 53,09</strong></div>
+          <div><small>Leads</small><strong>332</strong></div>
+        </div>
+        <a class="preview-btn" href="https://business.facebook.com/ads/api/preview_iframe.php?d=AQJ51-TLqTUc9ua8knGsglafs1Z_W8UkexChXsR3u78hyxzQHAUGE5x1uY289yA_6fv1uNLlUQ_OjK0wcyWBo9OBAnfdyFsjlqujj_yf9p0P5AqZs2VEe6326TRh-ex2VYnXllmMry5ZPEzpP8WraSkCV_KlPu3mC7TTDED6CSnIDN4a3ympIBbqzWIAOazlB5x9aQHsF-Vni2Rhk8KS9rZMxIWy0UAHCB730Q16nqDh7w&amp;t=AQLdmpGEuH3bbJvBNf8" target="_blank" rel="noopener noreferrer">Ver prévia do criativo ↗</a>
+        <p class="note-box">Prévia do anúncio com mais leads deste criativo (201 leads).</p>
+      </article>
+      <article class="creative">
+        <span class="rank">#2 · Menor custo do Top 3</span>
+        <h3>“vem fazer comigo”</h3>
+        <p style="font-size:12px;color:var(--dim);margin:0">328 leads · R$ 646,79 investidos</p>
+        <div class="cpa-box"><small>Custo por lead</small><strong>R$ 1,97</strong></div>
+        <div class="metrics">
+          <div><small>Impressões</small><strong>21.565</strong></div>
+          <div><small>Cliques</small><strong>1.518</strong></div>
+          <div><small>CTR</small><strong>7,04%</strong></div>
+          <div><small>CPC</small><strong>R$ 0,43</strong></div>
+          <div><small>CPM</small><strong>R$ 29,99</strong></div>
+          <div><small>Leads</small><strong>328</strong></div>
+        </div>
+        <a class="preview-btn" href="https://business.facebook.com/ads/api/preview_iframe.php?d=AQLeOoW-9e7xwdJPE6_1SJYTSnlZ2GBaaFhzgorkOH9Fw0HW7ZqxPKgTmSPxPLLCJMlkGxu45WpHn6gkP9jQfHPTi4goRfgutm3yzuQI7GjjOrg7gH8C2Dra6LBTnKteOekVn7lrdthqAr2KlMy-1Tu_6vTEuOSVJlyYpRhUtFQhKAhNSsVHP773wQjnOwP7bIUFT_Z9T1ysA0UuvwFNBsWHDTlQjlfpqfAtEy3oEU3ubA&amp;t=AQIeYd_BdnwsinbHdw0" target="_blank" rel="noopener noreferrer">Ver prévia do criativo ↗</a>
+        <p class="note-box">Prévia do anúncio com mais leads deste criativo (134 leads). Menor custo por lead do Top 3 (R$ 1,97) e o maior CTR (7,04%).</p>
+      </article>
+      <article class="creative">
+        <span class="rank">#3</span>
+        <h3>“3 formas de ganhar renda extra nesse natal”</h3>
+        <p style="font-size:12px;color:var(--dim);margin:0">260 leads · R$ 1.152,01 investidos</p>
+        <div class="cpa-box"><small>Custo por lead</small><strong>R$ 4,43</strong></div>
+        <div class="metrics">
+          <div><small>Impressões</small><strong>28.474</strong></div>
+          <div><small>Cliques</small><strong>1.197</strong></div>
+          <div><small>CTR</small><strong>4,20%</strong></div>
+          <div><small>CPC</small><strong>R$ 0,96</strong></div>
+          <div><small>CPM</small><strong>R$ 40,46</strong></div>
+          <div><small>Leads</small><strong>260</strong></div>
+        </div>
+        <a class="preview-btn" href="https://business.facebook.com/ads/api/preview_iframe.php?d=AQJU3YVPjw08pcfXXrhIn4F1bjcFgyrgcW4h15Gf73h4BDHynsHlMgDv63se5-Dm--YOun0Mj7HIa2-_T6qUSVBAQ2qDnNHPAYwk7gxCE7hO21tqJvDg97DdpbRDMKiJCj7qGrvu1Rv8klcnREVGtNlJaTT68Ee4tRJPKutLrDjQmNjcpOjLa50C-UDgoqDBp0XOtNVbayDwPbQIy054XKM9V5Vtkmw3vyj19lhcwD7Hww&amp;t=AQL2GckB7sfXGmp5MIk" target="_blank" rel="noopener noreferrer">Ver prévia do criativo ↗</a>
+        <p class="note-box">Prévia do anúncio com mais leads deste criativo (220 leads). O anúncio individual com mais leads deste criativo teve 220 leads, R$ 907,75 investidos e custo por lead de R$ 4,13.</p>
+      </article>
+    </div>
+  </section>
+
+  <section style="margin-top:24px" aria-label="Top 3 anúncios">
+    <h2 class="font-display" style="font-size:16px;margin:0">Top 3 anúncios · desde o início</h2>
+    <p style="font-size:13px;color:var(--dim);line-height:1.6;margin:8px 0 0">Ranking por <strong style="color:var(--text)">anúncio individual</strong> no Meta — diferente do Top 3 criativos acima, aqui os anúncios com o mesmo criativo <strong style="color:var(--text)">não</strong> são somados: cada cartão é um anúncio só, com a sua campanha. Ordenado por leads capturados (Lead Natal) desde o início · retrato de 04/12/2026 (Brasília).</p>
+    <div class="creative-grid">
+      <article class="creative top1">
+        <span class="rank r1">#1 · Mais leads</span>
+        <h3>“3 formas de ganhar renda extra nesse natal”</h3>
+        <p style="font-size:12px;color:var(--dim);margin:0">Campanha: Base · <span class="badge paused" style="vertical-align:middle">○ Pausada</span></p>
+        <p style="font-size:12px;color:var(--dim);margin:6px 0 0">220 leads · R$ 907,75 investidos</p>
+        <div class="cpa-box"><small>Custo por lead</small><strong>R$ 4,13</strong></div>
+        <div class="metrics">
+          <div><small>Impressões</small><strong>24.696</strong></div>
+          <div><small>Cliques</small><strong>1.006</strong></div>
+          <div><small>CTR</small><strong>4,07%</strong></div>
+          <div><small>CPC</small><strong>R$ 0,90</strong></div>
+          <div><small>CPM</small><strong>R$ 36,76</strong></div>
+          <div><small>Leads</small><strong>220</strong></div>
+        </div>
+        <p class="note-box">É o anúncio individual com mais leads de todo o Natal Lucrativo — sozinho, responde por 220 dos 260 leads do criativo “3 formas…”.</p>
+      </article>
+      <article class="creative">
+        <span class="rank">#2</span>
+        <h3>“Olha que ideia linda”</h3>
+        <p style="font-size:12px;color:var(--dim);margin:0">Campanha: Publico black · <span class="badge paused" style="vertical-align:middle">○ Pausada</span></p>
+        <p style="font-size:12px;color:var(--dim);margin:6px 0 0">201 leads · R$ 867,48 investidos</p>
+        <div class="cpa-box"><small>Custo por lead</small><strong>R$ 4,32</strong></div>
+        <div class="metrics">
+          <div><small>Impressões</small><strong>13.663</strong></div>
+          <div><small>Cliques</small><strong>760</strong></div>
+          <div><small>CTR</small><strong>5,56%</strong></div>
+          <div><small>CPC</small><strong>R$ 1,14</strong></div>
+          <div><small>CPM</small><strong>R$ 63,49</strong></div>
+          <div><small>Leads</small><strong>201</strong></div>
+        </div>
+        <p class="note-box">O criativo “Olha que ideia linda” lidera no agrupado (332 leads) porque tem um segundo anúncio forte na campanha Base, com mais 131 leads — por anúncio, este é o #2.</p>
+      </article>
+      <article class="creative">
+        <span class="rank">#3 · Menor custo do Top 3</span>
+        <h3>“vem fazer comigo”</h3>
+        <p style="font-size:12px;color:var(--dim);margin:0">Campanha: Base — novos jaque · <span class="badge active" style="vertical-align:middle">● Ativa</span></p>
+        <p style="font-size:12px;color:var(--dim);margin:6px 0 0">176 leads · R$ 330,53 investidos</p>
+        <div class="cpa-box"><small>Custo por lead</small><strong>R$ 1,88</strong></div>
+        <div class="metrics">
+          <div><small>Impressões</small><strong>11.800</strong></div>
+          <div><small>Cliques</small><strong>843</strong></div>
+          <div><small>CTR</small><strong>7,14%</strong></div>
+          <div><small>CPC</small><strong>R$ 0,39</strong></div>
+          <div><small>CPM</small><strong>R$ 28,01</strong></div>
+          <div><small>Leads</small><strong>176</strong></div>
+        </div>
+        <p class="note-box">Único anúncio ativo do Top 3: menor custo por lead (R$ 1,88) e maior CTR (7,14%) dos três.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    Fonte: Meta Ads · conta 1772240443653000 · Jaqueline Massara Info - LANÇAMENTOS 2026 [RECOMEÇO] · somente as 4 campanhas com “[Natal Lucrativo]” no nome.<br>
+    Retrato consolidado até 04/12/2026 (Brasília) — não é acompanhamento ao vivo minuto a minuto. Para números mais recentes, peça ao gestor uma nova sincronização, que atualiza este mesmo link.<br>
+    Nota de arredondamento: a soma da série diária difere dos totais por campanha em R$ 1,63, 52 impressões e 5 cliques, por arredondamento do próprio Meta. 04/12/2026 é um dia em andamento (parcial).
+  </footer>
+</div>
+
+<script>
+const META={
+  base:{name:"[Natal Lucrativo] - Base", short:"Base", status:"paused"},
+  black:{name:"[Natal Lucrativo] - Publico black", short:"Publico black", status:"paused"},
+  "black-novos":{name:"[Natal Lucrativo] - Publico black — novos jaque", short:"Publico black — novos jaque", status:"active"},
+  "base-novos":{name:"[Natal Lucrativo] - Base — novos jaque", short:"Base — novos jaque", status:"active"}
+};
+/* Dados verificados no Meta — por campanha, por período (gasto, leads, impressões, cliques, CTR%, CPC, CPM) */
+const BY_PERIOD={
+  all:[
+    {id:"base", spend:1639.67, results:419, imp:43136, clicks:1772, ctr:4.11, cpc:0.93, cpm:38.01, revenue:0},
+    {id:"black", spend:1321.00, results:278, imp:21234, clicks:1119, ctr:5.27, cpc:1.18, cpm:62.21, revenue:0},
+    {id:"black-novos", spend:476.95, results:210, imp:15308, clicks:1025, ctr:6.70, cpc:0.47, cpm:31.16, revenue:0},
+    {id:"base-novos", spend:457.94, results:216, imp:16065, clicks:1114, ctr:6.93, cpc:0.41, cpm:28.51, revenue:0}
+  ],
+  d28:[
+    {id:"base", spend:1639.67, results:419, imp:43136, clicks:1772, ctr:4.11, cpc:0.93, cpm:38.01, revenue:0},
+    {id:"black", spend:1321.00, results:278, imp:21234, clicks:1119, ctr:5.27, cpc:1.18, cpm:62.21, revenue:0},
+    {id:"black-novos", spend:408.21, results:182, imp:13647, clicks:898, ctr:6.58, cpc:0.45, cpm:29.91, revenue:0},
+    {id:"base-novos", spend:392.75, results:185, imp:13861, clicks:970, ctr:7.00, cpc:0.40, cpm:28.33, revenue:0}
+  ],
+  d7:[
+    {id:"base", spend:950.63, results:216, imp:23853, clicks:950, ctr:3.98, cpc:1.00, cpm:39.85, revenue:0},
+    {id:"black", spend:951.13, results:179, imp:14116, clicks:751, ctr:5.32, cpc:1.27, cpm:67.38, revenue:0},
+    {id:"black-novos", spend:408.21, results:182, imp:13647, clicks:898, ctr:6.58, cpc:0.45, cpm:29.91, revenue:0},
+    {id:"base-novos", spend:392.75, results:185, imp:13861, clicks:970, ctr:7.00, cpc:0.40, cpm:28.33, revenue:0}
+  ]
+};
+/* Série diária agregada verificada (data ISO, gasto, impressões, cliques, CTR%, CPC, CPM, leads, custo/lead) */
+const DAILY=[
+  {d:"2026-11-24", spend:297.93, imp:7716, clicks:314, ctr:4.07, cpc:0.95, cpm:38.61, results:95, cpa:3.14, revenue:0},
+  {d:"2026-11-25", spend:351.75, imp:8891, clicks:408, ctr:4.59, cpc:0.86, cpm:39.56, results:115, cpa:3.06, revenue:0},
+  {d:"2026-11-26", spend:409.23, imp:9794, clicks:468, ctr:4.78, cpc:0.87, cpm:41.79, results:92, cpa:4.45, revenue:0},
+  {d:"2026-11-27", spend:361.14, imp:7499, clicks:331, ctr:4.41, cpc:1.09, cpm:48.16, results:66, cpa:5.47, revenue:0},
+  {d:"2026-11-28", spend:468.67, imp:8653, clicks:381, ctr:4.40, cpc:1.23, cpm:54.16, results:98, cpa:4.78, revenue:0},
+  {d:"2026-11-29", spend:445.71, imp:8359, clicks:431, ctr:5.16, cpc:1.03, cpm:53.33, results:97, cpa:4.60, revenue:0},
+  {d:"2026-11-30", spend:447.54, imp:9255, clicks:398, ctr:4.30, cpc:1.12, cpm:48.35, results:103, cpa:4.34, revenue:0},
+  {d:"2026-12-01", spend:379.56, imp:11883, clicks:702, ctr:5.91, cpc:0.54, cpm:31.94, results:128, cpa:2.97, revenue:0},
+  {d:"2026-12-02", spend:283.69, imp:10570, clicks:691, ctr:6.54, cpc:0.41, cpm:26.84, results:144, cpa:1.97, revenue:0},
+  {d:"2026-12-03", spend:316.41, imp:9258, clicks:635, ctr:6.86, cpc:0.50, cpm:34.18, results:126, cpa:2.51, revenue:0},
+  {d:"2026-12-04", spend:135.56, imp:3917, clicks:276, ctr:7.05, cpc:0.49, cpm:34.61, results:59, cpa:2.30, revenue:0}
+];
+/* Por campanha por dia (para o filtro "Um dia") — gasto, impressões, cliques, leads */
+const DAY_CAMPAIGNS={
+  "2026-11-24":[{id:"base", spend:297.93, imp:7716, clicks:314, results:95}],
+  "2026-11-25":[{id:"base", spend:197.44, imp:5601, clicks:225, results:62},{id:"black", spend:154.31, imp:3290, clicks:183, results:53}],
+  "2026-11-26":[{id:"base", spend:193.67, imp:5966, clicks:283, results:46},{id:"black", spend:215.56, imp:3828, clicks:185, results:46}],
+  "2026-11-27":[{id:"base", spend:175.26, imp:4828, clicks:190, results:38},{id:"black", spend:185.88, imp:2671, clicks:141, results:28}],
+  "2026-11-28":[{id:"base", spend:220.96, imp:5169, clicks:186, results:49},{id:"black", spend:247.71, imp:3484, clicks:195, results:49}],
+  "2026-11-29":[{id:"base", spend:222.06, imp:5081, clicks:241, results:57},{id:"black", spend:223.65, imp:3278, clicks:190, results:40}],
+  "2026-11-30":[{id:"base", spend:215.40, imp:5688, clicks:225, results:51},{id:"black", spend:232.14, imp:3567, clicks:173, results:52}],
+  "2026-12-01":[{id:"base", spend:116.95, imp:3087, clicks:108, results:21},{id:"black", spend:61.75, imp:1116, clicks:52, results:10},{id:"base-novos", spend:88.73, imp:3510, clicks:244, results:39},{id:"black-novos", spend:112.13, imp:4170, clicks:298, results:58}],
+  "2026-12-02":[{id:"base-novos", spend:145.69, imp:5600, clicks:385, results:88},{id:"black-novos", spend:138.00, imp:4963, clicks:306, results:56}],
+  "2026-12-03":[{id:"base-novos", spend:158.33, results:58},{id:"black-novos", spend:158.08, results:68}],
+  "2026-12-04":[{id:"black-novos", spend:69.26, results:28},{id:"base-novos", spend:66.30, results:31}]
+};
+/* CPM do total "desde o início" calculado a partir dos totais das 4 campanhas: R$ 3.895,56 · 95.743 imp. · 5.030 cliques · 1.123 leads → R$ 40,69. */
+const VERIFIED_ALL_CPM=40.69;
+const PERIOD_INFO={
+  all:{label:"desde o início", note:"Período: desde o início · dados de 24/11/2026 a 04/12/2026", from:"2026-11-24", to:"2026-12-04"},
+  d28:{label:"28 dias", note:"Período: 28 dias · janela do Meta até 03/12/2026 (04/12 é dia em andamento, fora desta janela)", from:"2026-11-24", to:"2026-12-03"},
+  d7:{label:"7 dias", note:"Período: 7 dias · de 27/11/2026 a 03/12/2026 (janela do Meta; 04/12 é dia em andamento, fora desta janela)", from:"2026-11-27", to:"2026-12-03"},
+  day:{label:"um dia", note:"Período: um dia · use as setas para andar de dia em dia entre 24/11/2026 e 04/12/2026", from:null, to:null}
+};
+const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const brl0=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const numFmt=new Intl.NumberFormat('pt-BR');
+function fmtPct(v){return v.toFixed(2).replace('.',',')+'%'}
+function fmtDec(v){return v.toFixed(2).replace('.',',')}
+function fmtDate(iso){const p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function fmtDateShort(iso){const p=iso.split('-');return p[2]+'/'+p[1]}
+function cpaOf(c){return c.results? c.spend/c.results : null}
+function enrich(c){
+  const m=META[c.id];
+  const hasImp=(c.imp!==undefined&&c.imp!==null);
+  return {id:c.id, name:m.name, short:m.short, status:m.status, spend:c.spend, results:c.results,
+    imp:(hasImp? c.imp : null), clicks:(hasImp? (c.clicks||0) : null),
+    ctr:(c.ctr!==undefined? c.ctr : (hasImp&&c.imp? c.clicks/c.imp*100 : null)),
+    cpc:(c.cpc!==undefined? c.cpc : (hasImp&&c.clicks? c.spend/c.clicks : null)),
+    cpm:(c.cpm!==undefined? c.cpm : (hasImp&&c.imp? c.spend/c.imp*1000 : null)),
+    revenue:(c.revenue||0)};
+}
+
+let period='all';
+let statusFilter='all';
+let campFilter='all';
+let selectedDay='2026-12-04';
+const DAY_KEYS=DAILY.map(x=>x.d);
+
+function currentCampaigns(){
+  let list;
+  if(period==='day'){
+    list=(DAY_CAMPAIGNS[selectedDay]||[]).map(c=>enrich(c));
+  } else {
+    list=BY_PERIOD[period].map(enrich);
+  }
+  return list;
+}
+function filtered(){
+  let list=currentCampaigns();
+  if(statusFilter!=='all') list=list.filter(c=>c.status===statusFilter);
+  if(campFilter!=='all') list=list.filter(c=>c.id===campFilter);
+  return list;
+}
+function periodLabel(){
+  if(period==='day') return 'em '+fmtDate(selectedDay)+(selectedDay==='2026-12-04'?' (dia em andamento)':'');
+  return PERIOD_INFO[period].label;
+}
+function inRange(iso){
+  if(period==='day') return iso===selectedDay;
+  const info=PERIOD_INFO[period];
+  return iso>=info.from && iso<=info.to;
+}
+function dailyRows(){
+  return DAILY.filter(x=>inRange(x.d));
+}
+
+function renderKPIs(){
+  const list=filtered();
+  const all=currentCampaigns();
+  const spend=list.reduce((a,c)=>a+c.spend,0);
+  const res=list.reduce((a,c)=>a+c.results,0);
+  const dayRow=(period==='day')? DAILY.find(x=>x.d===selectedDay) : null;
+  const imp=list.every(c=>c.imp!==null)? list.reduce((a,c)=>a+c.imp,0) : (dayRow? dayRow.imp:0);
+  const clicks=list.every(c=>c.clicks!==null)? list.reduce((a,c)=>a+c.clicks,0) : (dayRow? dayRow.clicks:0);
+  const avg=res? spend/res : null;
+  const days=Math.max(dailyRows().length,1);
+  const leadsDay=res/days;
+  const act=all.filter(c=>c.status==='active').length;
+  const lbl=periodLabel();
+  document.getElementById('kpiSpendLabel').textContent='Investimento · '+lbl;
+  document.getElementById('kpiResLabel').textContent='Leads capturados · Lead Natal · '+lbl;
+  document.getElementById('kpiSpend').textContent=brl0.format(spend);
+  document.getElementById('kpiResults').textContent=numFmt.format(res);
+  document.getElementById('kpiCpa').textContent=avg? brl.format(avg) : '—';
+  document.getElementById('kpiLeadsDayLabel').textContent='Leads por dia · '+lbl;
+  document.getElementById('kpiLeadsDay').textContent=leadsDay.toFixed(1).replace('.',',');
+  document.getElementById('kpiLeadsDaySub').textContent=period==='day' ? 'leads capturados neste dia' : 'média de leads capturados por dia · '+days+' dias no período';
+  const scopeTxt = (campFilter!=='all' && list.length===1) ? 'em '+list[0].short
+    : (statusFilter==='active' ? 'nas campanhas ativas (“novos jaque”)' : statusFilter==='paused' ? 'nas campanhas pausadas' : 'em '+all.length+' campanha'+(all.length!==1?'s':'')+' do Natal Lucrativo');
+  document.getElementById('kpiSpendSub').textContent=scopeTxt+' · '+lbl;
+  document.getElementById('kpiResSub').textContent=(campFilter!=='all' && list.length===1)? (list[0].status==='active'?'campanha ativa':'campanha pausada') : 'soma das campanhas no filtro';
+  document.getElementById('kpiCpaSub').textContent=(campFilter!=='all' && list.length===1)? 'custo desta campanha' : 'média do período selecionado';
+  document.getElementById('mImp').textContent=numFmt.format(imp);
+  document.getElementById('mClicks').textContent=numFmt.format(clicks);
+  document.getElementById('mCtr').textContent=imp? fmtPct(clicks/imp*100) : '—';
+  document.getElementById('mCpc').textContent=clicks? brl.format(spend/clicks) : '—';
+  document.getElementById('mCpm').textContent=(period==='all' && statusFilter==='all' && campFilter==='all') ? brl.format(VERIFIED_ALL_CPM) : (imp? brl.format(spend/imp*1000) : '—');
+  document.getElementById('mStatus').textContent=act+' ativa'+(act===1?'':'s');
+  document.getElementById('periodNote').textContent=PERIOD_INFO[period].note;
+  document.getElementById('campTitle').textContent='Campanhas do Natal Lucrativo · '+lbl;
+  document.getElementById('rankTitle').textContent='Ranking por custo por lead · '+lbl;
+  document.getElementById('tableTitle').textContent='Resumo por campanha · '+lbl;
+  document.getElementById('dailyTitle').textContent='Tabela dia a dia · '+lbl;
+  // day picker
+  const idx=DAY_KEYS.indexOf(selectedDay);
+  document.getElementById('dayLabel').textContent=fmtDate(selectedDay);
+  document.getElementById('dayNote').textContent=selectedDay==='2026-12-04'?'dia em andamento':'';
+  document.getElementById('dayPrev').disabled=idx<=0;
+  document.getElementById('dayNext').disabled=idx>=DAY_KEYS.length-1;
+  document.getElementById('dayPicker').classList.toggle('show', period==='day');
+}
+
+function renderDailyChart(){
+  const svg=document.getElementById('dailyChart');
+  const W=900,H=330,padL=46,padR=16,padT=30,padB=44;
+  const innerW=W-padL-padR, innerH=H-padT-padB;
+  const maxRes=Math.max(...DAILY.map(d=>d.results))*1.15;
+  const maxCpa=Math.max(...DAILY.map(d=>d.cpa))*1.25;
+  const n=DAILY.length, slot=innerW/n, barW=Math.min(46, slot*0.55);
+  let html='';
+  for(let i=0;i<=4;i++){
+    const y=padT+innerH*i/4;
+    const val=maxRes*(1-i/4);
+    html+='<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4"/>';
+    html+='<text x="'+(padL-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="var(--dim)">'+Math.round(val)+'</text>';
+  }
+  let pts=[];
+  DAILY.forEach((d,i)=>{
+    const cx=padL+slot*i+slot/2;
+    const bh=d.results/maxRes*innerH;
+    const on=inRange(d.d);
+    const op=on?1:0.22;
+    const stroke=(period==='day'&&d.d===selectedDay)?' stroke="var(--wine)" stroke-width="2.5"':'';
+    html+='<rect x="'+(cx-barW/2)+'" y="'+(padT+innerH-bh)+'" width="'+barW+'" height="'+bh+'" rx="5" fill="var(--pine)" opacity="'+op+'"'+stroke+'/>';
+    html+='<text x="'+cx+'" y="'+(padT+innerH-bh-6)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)" opacity="'+op+'">'+d.results+'</text>';
+    const cy=padT+innerH-(d.cpa/maxCpa*innerH);
+    pts.push({x:cx,y:cy,d:d,op:op});
+    html+='<text x="'+cx+'" y="'+(H-24)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)" opacity="'+op+'">'+fmtDateShort(d.d)+'</text>';
+    html+='<text x="'+cx+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="var(--dim)" opacity="'+op+'">R$ '+fmtDec(d.cpa)+'/lead</text>';
+  });
+  html+='<polyline points="'+pts.map(p=>p.x+','+p.y).join(' ')+'" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/>';
+  pts.forEach(p=>{
+    html+='<circle cx="'+p.x+'" cy="'+p.y+'" r="4.5" fill="var(--gold)" opacity="'+p.op+'" stroke="var(--surface)" stroke-width="1.5"/>';
+  });
+  svg.innerHTML=html;
+}
+
+function renderDailyTable(){
+  const rows=dailyRows();
+  document.getElementById('dailyBody').innerHTML=rows.map(d=>
+    '<tr'+(period==='day'?' class="sel-row"':'')+'>'+
+    '<td data-label="Data"><strong>'+fmtDate(d.d)+'</strong>'+(d.d==='2026-12-04'?'<br><span style="font-size:12px;color:var(--wine);font-weight:700">dia em andamento</span>':'')+'</td>'+
+    '<td class="num" data-label="Leads capturados">'+numFmt.format(d.results)+'</td>'+
+    '<td class="num" data-label="Custo por lead">'+brl.format(d.cpa)+'</td>'+
+    '<td class="num" data-label="Investimento">'+brl.format(d.spend)+'</td>'+
+    '<td class="num" data-label="Impressões">'+numFmt.format(d.imp)+'</td>'+
+    '<td class="num" data-label="Cliques">'+numFmt.format(d.clicks)+'</td>'+
+    '<td class="num" data-label="CTR">'+fmtPct(d.ctr)+'</td>'+
+    '<td class="num" data-label="CPC">'+brl.format(d.cpc)+'</td>'+
+    '<td class="num" data-label="CPM">'+brl.format(d.cpm)+'</td></tr>'
+  ).join('') || '<tr><td>Sem dias neste período.</td></tr>';
+  const ts=rows.reduce((a,d)=>a+d.spend,0), tr=rows.reduce((a,d)=>a+d.results,0), ti=rows.reduce((a,d)=>a+d.imp,0), tc=rows.reduce((a,d)=>a+d.clicks,0);
+  document.getElementById('dailyFoot').innerHTML='<tr style="font-weight:700"><td>Total do período exibido</td><td class="num">'+numFmt.format(tr)+'</td><td class="num">'+(tr? brl.format(ts/tr):'—')+'</td><td class="num">'+brl.format(ts)+'</td><td class="num">'+numFmt.format(ti)+'</td><td class="num">'+numFmt.format(tc)+'</td><td class="num">'+(ti? fmtPct(tc/ti*100):'—')+'</td><td class="num">'+(tc? brl.format(ts/tc):'—')+'</td><td class="num">'+(period==='all' ? brl.format(VERIFIED_ALL_CPM) : (ti? brl.format(ts/ti*1000):'—'))+'</td></tr>';
+}
+
+function renderChart(){
+  const svg=document.getElementById('chart');
+  const list=currentCampaigns();
+  const data=[...list].sort((a,b)=>b.spend-a.spend);
+  const W=900,H=340,padL=235,padR=90,padT=10,padB=28;
+  const innerW=W-padL-padR;
+  if(!data.length){ svg.innerHTML='<text x="20" y="40" font-size="14" fill="var(--dim)">Nenhuma campanha neste recorte.</text>'; return; }
+  const maxSpend=Math.max(...data.map(d=>d.spend))*1.18;
+  const maxRes=Math.max(...data.map(d=>d.results));
+  const rowH=68, gap=14;
+  let html='';
+  for(let i=0;i<=4;i++){
+    const x=padL+innerW*i/4;
+    html+='<line x1="'+x+'" y1="'+padT+'" x2="'+x+'" y2="'+(padT+data.length*(rowH+gap))+'" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4"/>';
+    html+='<text x="'+x+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--dim)">R$ '+Math.round(maxSpend*i/4).toLocaleString('pt-BR')+'</text>';
+  }
+  const visible=filtered();
+  data.forEach((c,idx)=>{
+    const y=padT+idx*(rowH+gap);
+    const isDim=visible.length && !visible.some(f=>f.id===c.id);
+    const op=isDim?0.28:1;
+    const wSpend=c.spend/maxSpend*innerW;
+    const wRes=maxRes? c.results/maxRes*innerW*0.62 : 0;
+    html+='<text x="'+(padL-12)+'" y="'+(y+18)+'" text-anchor="end" font-size="12" font-weight="700" fill="var(--text)" opacity="'+op+'">'+c.short+'</text>';
+    html+='<text x="'+(padL-12)+'" y="'+(y+36)+'" text-anchor="end" font-size="11" fill="var(--dim)" opacity="'+op+'">'+(c.status==='active'?'● Ativa':'○ Pausada')+' · CPA '+brl.format(cpaOf(c))+'</text>';
+    html+='<rect x="'+padL+'" y="'+y+'" width="'+wSpend+'" height="22" rx="6" fill="var(--pine)" opacity="'+op+'"/>';
+    html+='<text x="'+(padL+wSpend+8)+'" y="'+(y+16)+'" font-size="12" font-weight="700" fill="var(--text)" opacity="'+op+'">'+brl.format(c.spend)+'</text>';
+    html+='<rect x="'+padL+'" y="'+(y+28)+'" width="'+wRes+'" height="16" rx="5" fill="var(--gold)" opacity="'+op+'"/>';
+    html+='<text x="'+(padL+wRes+8)+'" y="'+(y+41)+'" font-size="12" font-weight="700" fill="var(--text)" opacity="'+op+'">'+numFmt.format(c.results)+' leads</text>';
+  });
+  svg.innerHTML=html;
+  if(period==='all'){
+    document.getElementById('chartNote').innerHTML='A campanha <strong style="color:var(--text)">Base</strong> concentra o maior volume histórico (419 leads), mas as campanhas “novos jaque” entregam o lead mais barato.';
+  } else if(period==='day'){
+    document.getElementById('chartNote').textContent='Recorte de um único dia ('+fmtDate(selectedDay)+'): só aparecem as campanhas que veicularam neste dia.'+((selectedDay==='2026-12-03'||selectedDay==='2026-12-04')?' Neste dia, o Meta não detalhou impressões e cliques por campanha — os totais do dia estão no resumo acima e na tabela dia a dia.':'');
+  } else {
+    document.getElementById('chartNote').textContent='Recorte de '+PERIOD_INFO[period].label+': as campanhas “novos jaque” seguem com o menor custo por lead.';
+  }
+}
+
+function renderRank(){
+  const list=[...currentCampaigns()].sort((a,b)=>cpaOf(a)-cpaOf(b));
+  const totSpend=list.reduce((a,c)=>a+c.spend,0), totRes=list.reduce((a,c)=>a+c.results,0);
+  const avg=totRes? totSpend/totRes : null;
+  document.getElementById('rankGrid').innerHTML=list.map((c,i)=>{
+    const cpa=cpaOf(c);
+    const diff=avg? (avg-cpa)/avg*100 : 0;
+    const txt = i===0 ? 'É a campanha mais eficiente do período'+(avg? ', '+Math.abs(diff).toFixed(0).replace('.',',')+'% abaixo da média ('+brl.format(avg)+').':'')
+      : diff>0 ? Math.abs(diff).toFixed(0).replace('.',',')+'% abaixo da média do período ('+brl.format(avg)+').'
+      : Math.abs(diff).toFixed(0).replace('.',',')+'% acima da média do período ('+brl.format(avg)+').';
+    return '<article class="rank-card '+(i===0?'best':'')+'">'+
+      '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">'+
+      '<span class="rank '+(i===0?'r1':'')+'">#'+(i+1)+(i===0?' · Mais eficiente':' · Eficiência '+(i+1))+'</span>'+
+      '<span class="badge '+c.status+'">'+(c.status==='active'?'● Ativa':'○ Pausada')+'</span></div>'+
+      '<h3 class="font-display" style="margin:10px 0 2px;font-size:17px;line-height:1.25">'+c.short+'</h3>'+
+      '<p style="font-size:12px;color:var(--dim);margin:0">'+brl.format(c.spend)+' · '+numFmt.format(c.results)+' leads</p>'+
+      '<div class="cpa-box"><small>Custo por lead</small><strong>'+brl.format(cpa)+'</strong></div>'+
+      '<p style="font-size:12px;color:var(--dim);line-height:1.6;margin:10px 0 0">'+txt+'</p></article>';
+  }).join('') || '<div class="card"><p style="margin:0;color:var(--dim)">Nenhuma campanha neste recorte.</p></div>';
+}
+
+function renderCampaigns(){
+  const list=[...filtered()].sort((a,b)=>b.spend-a.spend);
+  const all=currentCampaigns();
+  const totSpend=all.reduce((a,c)=>a+c.spend,0), totRes=all.reduce((a,c)=>a+c.results,0);
+  const el=document.getElementById('campaignList');
+  if(!list.length){ el.innerHTML='<div class="card"><p style="margin:0;color:var(--dim)">Nenhuma campanha neste filtro.</p></div>'; return; }
+  el.innerHTML=list.map(c=>{
+    const cpa=cpaOf(c);
+    const pctS=totSpend? c.spend/totSpend*100 : 0;
+    const pctR=totRes? c.results/totRes*100 : 0;
+    return '<article class="campaign">'+
+      '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div>'+
+      '<h3 class="font-display" style="margin:0;font-size:16px;line-height:1.3">'+c.name+'</h3>'+
+      '<p style="font-size:12px;color:var(--dim);margin:4px 0 0">'+pctS.toFixed(1).replace('.',',')+'% do investimento do período</p></div>'+
+      '<span class="badge '+c.status+'">'+(c.status==='active'?'● Ativa':'○ Pausada')+'</span></div>'+
+      '<div class="metrics">'+
+      '<div><small>Investimento</small><strong>'+brl.format(c.spend)+'</strong></div>'+
+      '<div><small>Leads</small><strong>'+numFmt.format(c.results)+'</strong></div>'+
+      '<div><small>Custo por lead</small><strong style="color:'+(cpa<=2.3?'var(--pine)':'var(--text)')+'">'+brl.format(cpa)+'</strong></div>'+
+      '<div><small>% leads</small><strong>'+pctR.toFixed(1).replace('.',',')+'%</strong></div>'+
+      '<div><small>Impressões</small><strong>'+(c.imp===null?'—':numFmt.format(c.imp))+'</strong></div>'+
+      '<div><small>Cliques</small><strong>'+(c.clicks===null?'—':numFmt.format(c.clicks))+'</strong></div>'+
+      '<div><small>CTR</small><strong>'+(c.ctr===null?'—':fmtPct(c.ctr))+'</strong></div>'+
+      '<div><small>CPC · CPM</small><strong>'+(c.cpc===null?'—':brl.format(c.cpc)+' · '+brl.format(c.cpm))+'</strong></div></div>'+
+      '<div class="bar-track"><div class="bar-fill" style="width:'+pctS+'%;background:'+(c.status==='active'?'var(--pine)':'var(--gold)')+'"></div></div>'+
+      '<p style="font-size:11px;color:var(--dim);margin:6px 0 0">Barra = participação no gasto do período ('+brl.format(totSpend)+'). '+(c.status==='active'?'Verde = ativa.':'Dourado = pausada.')+'</p></article>';
+  }).join('');
+}
+
+function renderTable(){
+  const list=[...currentCampaigns()].sort((a,b)=>b.spend-a.spend);
+  const totSpend=list.reduce((a,c)=>a+c.spend,0), totRes=list.reduce((a,c)=>a+c.results,0);
+  const dayRowT=(period==='day')? DAILY.find(x=>x.d===selectedDay) : null;
+  const totImp=list.every(c=>c.imp!==null)? list.reduce((a,c)=>a+c.imp,0) : (dayRowT? dayRowT.imp:0);
+  const totClicks=list.every(c=>c.clicks!==null)? list.reduce((a,c)=>a+c.clicks,0) : (dayRowT? dayRowT.clicks:0);
+  document.getElementById('tableBody').innerHTML=list.map(c=>
+    '<tr><td data-label="Campanha"><strong>'+c.short+'</strong><br><span style="font-size:12px;color:var(--dim)">'+c.name+'</span></td>'+
+    '<td data-label="Status"><span class="badge '+c.status+'">'+(c.status==='active'?'Ativa':'Pausada')+'</span></td>'+
+    '<td class="num" data-label="Investimento">'+brl.format(c.spend)+'</td>'+
+    '<td class="num" data-label="Leads">'+numFmt.format(c.results)+'</td>'+
+    '<td class="num" data-label="Custo por lead">'+brl.format(cpaOf(c))+'</td>'+
+    '<td class="num" data-label="Impressões">'+(c.imp===null?'—':numFmt.format(c.imp))+'</td>'+
+    '<td class="num" data-label="Cliques">'+(c.clicks===null?'—':numFmt.format(c.clicks))+'</td>'+
+    '<td class="num" data-label="CTR">'+(c.ctr===null?'—':fmtPct(c.ctr))+'</td>'+
+    '<td class="num" data-label="% do gasto">'+(totSpend? (c.spend/totSpend*100).toFixed(1).replace('.',','):'—')+'%</td></tr>'
+  ).join('');
+  document.getElementById('tableFoot').innerHTML='<tr style="font-weight:700"><td>Total</td><td>—</td><td class="num">'+brl.format(totSpend)+'</td><td class="num">'+numFmt.format(totRes)+'</td><td class="num">'+(totRes? brl.format(totSpend/totRes):'—')+'</td><td class="num">'+numFmt.format(totImp)+'</td><td class="num">'+numFmt.format(totClicks)+'</td><td class="num">'+(totImp? fmtPct(totClicks/totImp*100):'—')+'</td><td class="num">100%</td></tr>';
+}
+
+function renderAll(){ renderKPIs(); renderDailyChart(); renderDailyTable(); renderChart(); renderRank(); renderCampaigns(); renderTable(); }
+
+document.querySelectorAll('[data-period]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-period]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    period=btn.dataset.period;
+    renderAll();
+  });
+});
+document.querySelectorAll('[data-filter]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    statusFilter=btn.dataset.filter;
+    renderAll();
+  });
+});
+document.getElementById('campFilter').addEventListener('change',e=>{ campFilter=e.target.value; renderAll(); });
+document.getElementById('dayPrev').addEventListener('click',()=>{
+  const i=DAY_KEYS.indexOf(selectedDay);
+  if(i>0){ selectedDay=DAY_KEYS[i-1]; renderAll(); }
+});
+document.getElementById('dayNext').addEventListener('click',()=>{
+  const i=DAY_KEYS.indexOf(selectedDay);
+  if(i<DAY_KEYS.length-1){ selectedDay=DAY_KEYS[i+1]; renderAll(); }
+});
+
+renderAll();
+</script>
+</body>
+</html>

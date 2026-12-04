@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Webinar Semanal — Jaqueline Massaro | Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF5EC; --cream2:#F3EBDC; --wine:#7B1E2B; --wine2:#9A2A3A; --wine-dark:#5C1420;
+  --ink:#2B2118; --muted:#8A7B6B; --card:#FFFDF8; --border:#E8DCC8; --green:#1E7A4C; --amber:#9A6B00;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 48px}
+header{background:linear-gradient(135deg,var(--wine) 0%,var(--wine-dark) 100%);color:#fff;border-radius:20px;padding:32px 32px 28px;box-shadow:0 10px 30px rgba(123,30,43,.25)}
+header .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+header h1{font-size:32px;font-weight:900;line-height:1.15;margin:14px 0 8px}
+header p{opacity:.92;font-size:15px;max-width:720px}
+header .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+header .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.alert{margin-top:18px;background:#FFF3E0;border:1px solid #F0D9A8;border-left:5px solid #C98A00;border-radius:14px;padding:16px 18px;font-size:14.5px}
+.alert b{color:#7A5200}
+.alert .good{color:var(--green);font-weight:700}
+.filters{margin-top:22px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filters .lbl{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
+.pill{border:1.5px solid var(--border);background:#fff;color:var(--ink);font-family:inherit;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:38px}
+.pill.active{background:var(--wine);border-color:var(--wine);color:#fff}
+.datenav{display:none;align-items:center;gap:8px;margin-left:auto}
+.datenav.show{display:flex}
+.datenav button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);background:#fff;font-size:18px;cursor:pointer;color:var(--wine);font-weight:800}
+.datenav button:disabled{opacity:.35;cursor:default}
+.datenav input{font-family:inherit;font-size:14px;font-weight:700;padding:8px 10px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--ink)}
+.note{margin-top:10px;font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+.kpi.hero{grid-column:span 1;background:var(--wine);color:#fff;border-color:var(--wine)}
+.kpi.hero .k-label{color:rgba(255,255,255,.75)}
+.kpi .k-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpi .k-value{font-size:30px;font-weight:900;margin-top:4px;line-height:1.1}
+.kpi .k-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.kpi.hero .k-sub{color:rgba(255,255,255,.8)}
+section.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;margin-top:18px}
+section.card h2{font-size:20px;font-weight:800;color:var(--wine)}
+section.card .sub{font-size:14px;color:var(--muted);margin-top:2px}
+.chart-wrap{margin-top:18px;overflow-x:auto}
+svg.chart{display:block;min-width:640px}
+.legend{display:flex;gap:18px;margin-top:10px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+td.leads{font-weight:800;color:var(--wine)}
+tr.today td{background:#FBF3E4}
+tr:hover td{background:#F8F1E3}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.top-card{border:1.5px solid var(--border);border-radius:16px;padding:18px;background:#fff;position:relative}
+.top-card.first{border-color:var(--wine);box-shadow:0 6px 18px rgba(123,30,43,.12)}
+.rank{position:absolute;top:-11px;left:16px;background:var(--wine);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.top-card h3{font-size:16px;font-weight:800;margin:6px 0 2px}
+.top-card .cid{font-size:12px;color:var(--muted);word-break:break-all}
+.top-card .big{font-size:26px;font-weight:900;color:var(--wine);margin-top:10px}
+.top-card .big small{font-size:13px;font-weight:600;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:12px;font-size:13.5px}
+.metrics div b{float:right}
+.status{display:inline-block;margin-top:12px;background:#E6F4EC;color:var(--green);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.preview-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;margin-left:8px;background:var(--wine);color:#fff;font-size:13px;font-weight:800;padding:8px 14px;border-radius:999px;text-decoration:none;transition:background .15s}
+.preview-btn:hover{background:var(--wine2)}
+.conv{background:#FDF6E3;border:1px solid #EBD9A8;border-radius:14px;padding:16px 18px;margin-top:14px;font-size:14.5px}
+.conv code{background:#fff;border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:13px}
+footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.top3{grid-template-columns:1fr}header h1{font-size:25px}.kpi .k-value{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">Dashboard do cliente</span>
+  <h1>Webinar Semanal — Jaqueline Massaro</h1>
+  <p>Campanha de captação de leads para o webinar semanal do Laboratório de Estética Natural — inscrição e entrada no grupo VIP.</p>
+  <div class="meta">
+    <span>Conta: Jaqueline Massara Info — LANÇAMENTOS 2026 [RECOMEÇO]</span>
+    <span>Campanha: [Webinar semanal] · Ativa</span>
+    <span>Objetivo: Leads</span>
+    <span>Orçamento: R$ 50/dia</span>
+    <span>Atualizado em 04/12/2026 às 09:11</span>
+  </div>
+</header>
+
+<div class="alert">
+  <b>⚠ Atenção ao custo por lead:</b> nos últimos 7 dias o custo por lead foi de <b>R$ 1,23</b>, contra <b>R$ 1,04</b> nos últimos 28 dias (<b>+18,3%</b>).
+  Mas há sinal de melhora recente: <span class="good">02/12 foi R$ 0,82</span>.
+  Melhor dia da campanha: <b>18/11, com 156 leads a R$ 0,49</b>.
+</div>
+
+<div class="filters">
+  <span class="lbl">Período</span>
+  <button class="pill active" data-period="all">Desde o início</button>
+  <button class="pill" data-period="28d">28 dias</button>
+  <button class="pill" data-period="7d">7 dias</button>
+  <button class="pill" data-period="day">Um dia</button>
+  <div class="datenav" id="datenav">
+    <button id="prevDay" aria-label="Dia anterior">‹</button>
+    <input type="date" id="dayPicker" min="2026-11-16" max="2026-12-04" value="2026-12-04">
+    <button id="nextDay" aria-label="Próximo dia">›</button>
+  </div>
+</div>
+<p class="note" id="periodNote"></p>
+
+<div class="kpis" id="kpis"></div>
+
+<section class="card">
+  <h2>Leads por dia &amp; custo por lead</h2>
+  <p class="sub" id="chartSub"></p>
+  <div class="chart-wrap"><svg class="chart" id="chart" width="1000" height="320" viewBox="0 0 1000 320"></svg></div>
+  <div class="legend"><span><i style="background:#7B1E2B"></i>Leads capturados (barras)</span><span><i style="background:#E8A33D;border-radius:50%"></i>Custo por lead — R$ (linha)</span></div>
+</section>
+
+<section class="card">
+  <h2>Dia a dia</h2>
+  <p class="sub">Leads capturados e custo por lead abrindo a tabela, com todas as métricas do dia.</p>
+  <div style="overflow-x:auto"><table id="dailyTable">
+    <thead><tr><th>Data</th><th>Leads capturados</th><th>Custo por lead</th><th>Investido</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>CPM</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>Top 3 criativos</h2>
+  <p class="sub">Desde o início da campanha. Cada anúncio usa um criativo de vídeo distinto — por isso o ranking coincide com o dos anúncios. Não há recorte de criativo por dia ou por período no Meta: o Top 3 abaixo é sempre desde o início.</p>
+  <div class="top3" id="topCreatives"></div>
+  <p class="note" style="margin-top:14px">A prévia é do Meta (formato Facebook Feed) e pode pedir login no Facebook / acesso ao Gerenciador de Anúncios para abrir.</p>
+</section>
+
+<section class="card">
+  <h2>Top 3 anúncios</h2>
+  <p class="sub">Desde o início da campanha · 5 anúncios no total.</p>
+  <div class="top3" id="topAds"></div>
+  <p class="note" style="margin-top:14px">Demais anúncios: “Aprender um protocolo é bom” — 10 leads · R$ 24,00 · R$ 2,40 por lead · “Seu horario de Aprender” — 5 leads · R$ 52,59 · R$ 10,52 por lead.</p>
+</section>
+
+<section class="card">
+  <h2>O que é a conversão “Lead Webinar”?</h2>
+  <div class="conv">
+    A conversão contabilizada é o evento personalizado <b>“Lead Webinar”</b> (custom 3017278175288435): um <b>PageView</b> na página
+    <code>jaquelinemassaro.com/laboratorio-estetica-redirect-grupo-vip/</code>, que é a inscrição no webinar e a entrada no grupo VIP do Laboratório de Estética Natural.
+    <br><br><b>Não é uma compra:</b> por isso este dashboard não apresenta ROAS nem receita de compra — apenas investimento, leads e custo por lead.
+  </div>
+</section>
+
+<footer>
+  Retrato dos dados até <b>04/12/2026 às 09:11</b> — não é acompanhamento ao vivo minuto a minuto.<br>
+  Apenas a campanha [Webinar semanal]. Não inclui Natal Lucrativo nem outras campanhas.<br>
+  Fonte: Meta Ads · Conta 1772240443653000 · Campanha 120248562316510117
+</footer>
+</div>
+
+<script>
+const DAILY=[
+["16/11",108.06,25,4.32,2804,114,4.07,0.95,38.54],
+["17/11",45.45,49,0.93,2113,145,6.86,0.31,21.51],
+["18/11",75.82,156,0.49,4042,283,7.00,0.27,18.76],
+["19/11",46.74,74,0.63,3155,162,5.13,0.29,14.81],
+["20/11",28.64,39,0.73,2106,118,5.60,0.24,13.60],
+["21/11",35.60,49,0.73,2327,115,4.94,0.31,15.30],
+["22/11",64.18,69,0.93,4146,194,4.68,0.33,15.48],
+["23/11",41.02,39,1.05,2677,113,4.22,0.36,15.32],
+["24/11",49.89,43,1.16,2487,135,5.43,0.37,20.06],
+["25/11",37.78,34,1.11,1958,93,4.75,0.41,19.30],
+["26/11",53.40,45,1.19,2725,119,4.37,0.45,19.60],
+["27/11",49.48,32,1.55,1851,106,5.73,0.47,26.73],
+["28/11",54.22,49,1.11,2031,103,5.07,0.53,26.70],
+["29/11",60.46,37,1.63,2912,134,4.60,0.45,20.76],
+["30/11",53.02,31,1.71,2608,98,3.76,0.54,20.33],
+["01/12",44.25,41,1.08,2432,110,4.52,0.40,18.19],
+["02/12",48.95,60,0.82,2766,122,4.41,0.40,17.70],
+["03/12",45.12,38,1.19,2777,117,4.21,0.39,16.25],
+["04/12",12.33,11,1.12,762,27,3.54,0.46,16.18]
+];
+const PERIODS={
+ all:{label:"Desde o início — 16/11 a 04/12/2026 (19 dias com dados)",spend:954.33,leads:921,cpl:1.04,imp:48669,clicks:2408,ctr:4.95,cpc:0.40,cpm:19.61,reach:18639,lpd:48.5,rows:DAILY},
+ "28d":{label:"28 dias — janela do Meta 16/11 a 03/12/2026 (18 dias com dados)",spend:942.08,leads:910,cpl:1.04,imp:47917,clicks:2381,ctr:4.97,cpc:0.40,cpm:19.66,reach:18334,lpd:50.6,rows:DAILY.slice(0,18)},
+ "7d":{label:"7 dias — janela do Meta 27/11 a 03/12/2026",spend:355.50,leads:288,cpl:1.23,imp:17377,clicks:790,ctr:4.55,cpc:0.45,cpm:20.46,reach:10438,lpd:41.1,rows:DAILY.slice(11,18)}
+};
+const ADS=[
+ {name:"acesso a apostila",leads:838,spend:782.62,cpl:0.93,imp:42703,clicks:2087,ctr:4.89,cpc:0.37,cpm:18.33,status:"ACTIVE",creative:"Vídeo do post da Página",cid:"Criativo 1693123535799488",preview:"https://business.facebook.com/ads/api/preview_iframe.php?d=AQLGGWcYRIMvuJV14pdYdlD-OWzCH1XP0FwCSi9TzlhQ8tzMCesmWNxyeFyOB9rbcCA6TYdNFHilF-z5DOTPYEMA36m4EPWUQeZZzgHifuomI_eG4zmrRYNfaxf_sHoU37mOh4oxnUNAWtgg-M3Y_DQXtI4513n9LEcGbOCrRWyM2xxtHU970TnnnUa2ypfxJsdq4hH5qyMm11JdqT_tM0Ze9sEvc742hcZn8vd-6v8AaQ&t=AQLeqpaoJ5wnpYkFFPI"},
+ {name:"Separei um caderno",leads:38,spend:35.87,cpl:0.94,imp:1563,clicks:111,ctr:7.10,cpc:0.32,cpm:22.95,status:"ACTIVE",creative:"Vídeo “Toda quinta-feira, às 12h”",cid:"Criativo 2334182847980590",preview:"https://business.facebook.com/ads/api/preview_iframe.php?d=AQKKxRLOL__MPoB13bO7TabvBsuHns2uGj30yoIzjt41xy-d2lDPvtr-D3v0IhTq7ztfV_8cRsUVPziodfZWhjfqzgRaS52jKEC3yx6Vn5tprIWKgkEaSwZq_Zl-HkD4DvwqAJ6I6B9vyvWciypSOxF51MJ_WVid-R0UN7puvF4S1h__F_YXBFbyP_r9NcOENsvyTWuyXquazxooM071cVDVPcogPStf026ZAvEKYtV45A&t=AQI3flwiKRp4UdHRqjI"},
+ {name:"Me preparando",leads:30,spend:59.32,cpl:1.98,imp:2240,clicks:139,ctr:6.21,cpc:0.43,cpm:26.48,status:"ACTIVE",creative:"Vídeo “Toda quinta-feira, às 12h”",cid:"Criativo 1423360302849128",preview:"https://business.facebook.com/ads/api/preview_iframe.php?d=AQJOGOf1nvu-87Yn2ey7Qn9ITObsMWOrxTfC98HVdFaukvmqdOeOa5pvPuBDo0qagao-tK18IyQJcdn21p4K7xNoaWyByCFsgDlFMBQZOXycYCS24WD4-gxqxYYwSLtPf7qvt_av_ooszK5Z0fYqGeeG-XkBaBBmc5054v7BePMk0Jg0PPUN7Qfmf3JqrhWoHFqKXxvPcO1-phptltYiRL10RF1W_XR9hFEoKhHrHH6PvQ&t=AQLVzxMQaCngQgj_caY"}
+];
+const CREATIVE_TEXT="Laboratório de Estética Natural — apostilas gratuitas toda semana, encontro ao vivo toda quinta às 12h, grupo de estudos gratuito.";
+const fmtBRL=v=>"R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtInt=v=>v.toLocaleString("pt-BR");
+const fmtPct=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
+let current="all", currentDay="2026-12-04";
+
+function totalsFor(rows){
+ const s={spend:0,leads:0,imp:0,clicks:0};
+ rows.forEach(r=>{s.spend+=r[1];s.leads+=r[2];s.imp+=r[4];s.clicks+=r[5];});
+ s.cpl=s.leads?s.spend/s.leads:0; s.ctr=s.imp?s.clicks/s.imp*100:0;
+ s.cpc=s.clicks?s.spend/s.clicks:0; s.cpm=s.imp?s.spend/s.imp*1000:0;
+ return s;
+}
+function renderKPIs(t, lpd, reach){
+ const k=[
+  {l:"Investido",v:fmtBRL(t.spend),s:"no período",hero:true},
+  {l:"Leads (Lead Webinar)",v:fmtInt(t.leads),s:"inscrições no webinar / grupo VIP"},
+  {l:"Custo por lead",v:fmtBRL(t.cpl),s:"investido ÷ leads"},
+  {l:"Leads por dia",v:lpd.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}),s:"média nos dias com veiculação"},
+  {l:"CTR",v:fmtPct(t.ctr),s:"cliques ÷ impressões"},
+  {l:"CPC",v:fmtBRL(t.cpc),s:"investido ÷ cliques"},
+  {l:"CPM",v:fmtBRL(t.cpm),s:"custo por mil impressões"},
+  {l:"Impressões",v:fmtInt(t.imp),s:reach?("alcance: "+fmtInt(reach)):""},
+  {l:"Cliques",v:fmtInt(t.clicks),s:"cliques no anúncio"}
+ ];
+ document.getElementById("kpis").innerHTML=k.map(x=>
+  `<div class="kpi${x.hero?" hero":""}"><div class="k-label">${x.l}</div><div class="k-value">${x.v}</div><div class="k-sub">${x.s}</div></div>`).join("");
+}
+function renderChart(rows){
+ const svg=document.getElementById("chart");
+ const W=1000,H=320,pl=48,pr=56,pt=24,pb=34;
+ const maxL=Math.max(...rows.map(r=>r[2]),10);
+ const maxC=Math.max(...rows.map(r=>r[3]),1);
+ const cw=(W-pl-pr)/rows.length, bw=Math.min(34,cw*0.55);
+ let s="";
+ [0,.25,.5,.75,1].forEach(f=>{
+   const y=pt+(H-pt-pb)*(1-f);
+   s+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#E8DCC8" stroke-width="1"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#8A7B6B">${Math.round(maxL*f)}</text>`;
+ });
+ rows.forEach((r,i)=>{
+   const x=pl+i*cw+(cw-bw)/2;
+   const bh=(H-pt-pb)*(r[2]/maxL);
+   s+=`<rect x="${x}" y="${pt+(H-pt-pb)-bh}" width="${bw}" height="${bh}" rx="4" fill="#7B1E2B"/>`;
+   s+=`<text x="${x+bw/2}" y="${pt+(H-pt-pb)-bh-6}" text-anchor="middle" font-size="11" font-weight="700" fill="#7B1E2B">${r[2]}</text>`;
+   s+=`<text x="${x+bw/2}" y="${H-10}" text-anchor="middle" font-size="11" fill="#8A7B6B">${r[0]}</text>`;
+ });
+ const pts=rows.map((r,i)=>{
+   const x=pl+i*cw+cw/2, y=pt+(H-pt-pb)*(1-r[3]/maxC);
+   return [x,y];
+ });
+ s+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#E8A33D" stroke-width="2.5"/>`;
+ pts.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#E8A33D" stroke="#fff" stroke-width="1.5"/><text x="${p[0]}" y="${p[1]-10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9A6B00">${rows[i][3].toLocaleString("pt-BR",{minimumFractionDigits:2})}</text>`;});
+ svg.innerHTML=s;
+}
+function renderTable(rows){
+ const tb=document.querySelector("#dailyTable tbody");
+ tb.innerHTML=rows.map(r=>`<tr${r[0]==="04/12"?' class="today"':""}><td>${r[0]}/2026${r[0]==="04/12"?" (parcial)":""}</td><td class="leads">${r[2]}</td><td>${fmtBRL(r[3])}</td><td>${fmtBRL(r[1])}</td><td>${fmtInt(r[4])}</td><td>${fmtInt(r[5])}</td><td>${fmtPct(r[6])}</td><td>${fmtBRL(r[7])}</td><td>${fmtBRL(r[8])}</td></tr>`).join("");
+}
+function renderTop(){
+ document.getElementById("topAds").innerHTML=ADS.map((a,i)=>`
+  <div class="top-card${i===0?" first":""}"><span class="rank">#${i+1}</span>
+   <h3>“${a.name}”</h3><div class="cid">${a.creative} · ${a.cid}</div>
+   <div class="big">${fmtInt(a.leads)} <small>leads</small></div>
+   <div class="metrics">
+    <div>Investido <b>${fmtBRL(a.spend)}</b></div><div>Custo / lead <b>${fmtBRL(a.cpl)}</b></div>
+    <div>Impressões <b>${fmtInt(a.imp)}</b></div><div>Cliques <b>${fmtInt(a.clicks)}</b></div>
+    <div>CTR <b>${fmtPct(a.ctr)}</b></div><div>CPC <b>${fmtBRL(a.cpc)}</b></div>
+    <div>CPM <b>${fmtBRL(a.cpm)}</b></div>
+   </div><span class="status">● ${a.status}</span></div>`).join("");
+ document.getElementById("topCreatives").innerHTML=ADS.map((a,i)=>`
+  <div class="top-card${i===0?" first":""}"><span class="rank">#${i+1} criativo</span>
+   <h3>${a.creative}</h3><div class="cid">${a.cid} · anúncio “${a.name}”</div>
+   <div style="font-size:13px;color:var(--muted);margin-top:8px">${CREATIVE_TEXT}</div>
+   <div class="big">${fmtInt(a.leads)} <small>leads</small></div>
+   <div class="metrics">
+    <div>Investido <b>${fmtBRL(a.spend)}</b></div><div>Custo / lead <b>${fmtBRL(a.cpl)}</b></div>
+    <div>Impressões <b>${fmtInt(a.imp)}</b></div><div>Cliques <b>${fmtInt(a.clicks)}</b></div>
+    <div>CTR <b>${fmtPct(a.ctr)}</b></div><div>CPC <b>${fmtBRL(a.cpc)}</b></div>
+    <div>CPM <b>${fmtBRL(a.cpm)}</b></div>
+   </div><span class="status">● ${a.status}</span><a class="preview-btn" href="${a.preview}" target="_blank" rel="noopener noreferrer">Ver prévia do criativo ↗</a></div>`).join("");
+}
+function dayISOtoLabel(iso){
+ const d=new Date(iso+"T12:00:00");
+ return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
+}
+function applyPeriod(){
+ document.querySelectorAll(".pill").forEach(p=>p.classList.toggle("active",p.dataset.period===current));
+ const nav=document.getElementById("datenav");
+ nav.classList.toggle("show",current==="day");
+ const note=document.getElementById("periodNote");
+ if(current==="day"){
+   const label=dayISOtoLabel(currentDay);
+   const row=DAILY.find(r=>r[0]===label);
+   const t=totalsFor([row]);
+   renderKPIs(t,row[2],null);
+   renderChart([row]);
+   renderTable([row]);
+   document.getElementById("chartSub").textContent="Dia "+label+"/2026"+(label==="04/12"?" (parcial — dados até 09:11)":"");
+   note.textContent="Filtro “Um dia”: mostra apenas "+label+"/2026."+(label==="04/12"?" O dia 04/12 é parcial (dados até 09:11).":"");
+   document.getElementById("prevDay").disabled=currentDay<="2026-11-16";
+   document.getElementById("nextDay").disabled=currentDay>="2026-12-04";
+ } else {
+   const p=PERIODS[current];
+   renderKPIs(p,p.lpd,p.reach);
+   renderChart(p.rows);
+   renderTable(p.rows);
+   document.getElementById("chartSub").textContent=p.label;
+   note.textContent="As janelas de 28 dias e 7 dias do Meta terminam em 03/12/2026 — o dia 04/12 (parcial) só entra em “Desde o início” e no filtro “Um dia”.";
+ }
+}
+document.querySelectorAll(".pill").forEach(p=>p.addEventListener("click",()=>{current=p.dataset.period;applyPeriod();}));
+document.getElementById("dayPicker").addEventListener("change",e=>{currentDay=e.target.value;applyPeriod();});
+function stepDay(dir){
+ const d=new Date(currentDay+"T12:00:00"); d.setDate(d.getDate()+dir);
+ const iso=d.toISOString().slice(0,10);
+ if(iso<"2026-11-16"||iso>"2026-12-04")return;
+ currentDay=iso; document.getElementById("dayPicker").value=iso; applyPeriod();
+}
+document.getElementById("prevDay").addEventListener("click",()=>stepDay(-1));
+document.getElementById("nextDay").addEventListener("click",()=>stepDay(1));
+renderTop();
+applyPeriod();
+</script>
+</body>
+</html>

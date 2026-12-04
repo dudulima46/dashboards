@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Dashboard Seguidores Nastassia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f6f5;
+    --surface:#ffffff;
+    --surface-2:#eef2f0;
+    --ink:#12211b;
+    --ink-2:#43554d;
+    --ink-3:#71837a;
+    --line:#dde5e1;
+    --accent:#0b6b4f;
+    --accent-ink:#ffffff;
+    --accent-soft:#e2f1ea;
+    --accent-light:#9fd4bd;
+    --amber:#b7791f;
+    --amber-soft:#faf0da;
+    --chart-bar:#0b6b4f;
+    --chart-bar2:#bcd9cc;
+    --chart-bar-zero:#c9d4cf;
+    --chart-line:#d97706;
+    --shadow:0 1px 2px rgba(18,33,27,.05),0 8px 24px rgba(18,33,27,.06);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1512;
+      --surface:#16211c;
+      --surface-2:#1c2a23;
+      --ink:#eef4f1;
+      --ink-2:#b7c6bf;
+      --ink-3:#8ba198;
+      --line:#2a3a33;
+      --accent:#2fbf8f;
+      --accent-ink:#08130e;
+      --accent-soft:#17362a;
+      --accent-light:#2c5c47;
+      --amber:#e0a83e;
+      --amber-soft:#33270f;
+      --chart-bar:#2fbf8f;
+      --chart-bar2:#3d6b56;
+      --chart-bar-zero:#33463d;
+      --chart-line:#f0a832;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+  h1,h2,h3{font-family:"Sora","Manrope",sans-serif;margin:0;line-height:1.15}
+  .num{font-variant-numeric:tabular-nums lining-nums}
+
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:12.5px;font-weight:700}
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:#1da463;box-shadow:0 0 0 3px rgba(29,164,99,.18)}
+  .chip.solid{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+  h1{font-size:clamp(26px,4.5vw,38px);font-weight:800;letter-spacing:-.02em}
+  .subtitle{margin:8px 0 0;color:var(--ink-2);font-size:15px;max-width:68ch}
+  .subtitle strong{color:var(--ink)}
+  .note{margin-top:14px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:var(--radius);padding:12px 14px;font-size:13.5px;color:var(--ink)}
+
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+  .filters button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+  .filters button:hover{border-color:var(--accent);color:var(--accent)}
+  .filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .filters button:focus-visible,.toggle-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .period-label{color:var(--ink-3);font-size:13px;font-weight:600;margin:4px 0 14px}
+  .period-label strong{color:var(--ink)}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:420px){.kpis{grid-template-columns:1fr 1fr;gap:10px}}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .kpi.hero{border-top:3px solid var(--accent)}
+  .kpi .label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  .kpi .value{font-family:"Sora",sans-serif;font-size:clamp(22px,3.4vw,30px);font-weight:800;letter-spacing:-.01em;margin-top:4px}
+  .kpi .sub{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+  .kpis-secondary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+  @media (max-width:860px){.kpis-secondary{grid-template-columns:repeat(2,1fr)}}
+  .kpi.small .value{font-size:20px}
+
+  section{margin-top:34px}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:6px}
+  h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .sec-sub{color:var(--ink-2);font-size:13.5px;margin:0 0 14px;max-width:75ch}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:10px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .swatch{width:14px;height:14px;border-radius:4px;background:var(--chart-bar)}
+  .swatch.b2{background:var(--chart-bar2)}
+  .swatch.line{height:3px;border-radius:2px;background:var(--chart-line)}
+  .chart-scroll{overflow-x:auto}
+  #chart{min-width:640px;width:100%;height:auto;display:block}
+  .chart-axis{font-size:11px;fill:var(--ink-3);font-weight:600}
+  .chart-grid{stroke:var(--line);stroke-width:1}
+  .chart-val{font-size:11px;fill:var(--ink);font-weight:800}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+  th,td{padding:10px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:var(--surface-2);color:var(--ink-2);font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+  tbody tr{border-bottom:1px solid var(--line)}
+  tbody tr:last-child{border-bottom:none}
+  tbody tr.total{background:var(--accent-soft);font-weight:800}
+  tbody tr.pause-row{background:var(--surface-2);color:var(--ink-3);font-style:italic}
+  tbody tr.partial td:first-child::after{content:" • parcial";color:var(--amber);font-weight:700;font-style:normal;font-size:12px}
+  td.hl,th.hl{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+  .rank{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px;margin-right:8px}
+  .bar-cell{min-width:150px}
+  .bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .toggle-btn{margin-top:12px;appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--accent);font:inherit;font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+
+  .cal-card{margin:14px 0 2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;max-width:560px}
+  .cal-top{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end}
+  .cal-title{font-size:14.5px;font-weight:700}
+  .cal-sub{color:var(--ink-2);font-size:12px;margin:3px 0 0;max-width:52ch}
+  .cal-sub strong{color:var(--ink)}
+  .day-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+  .date-field{display:flex;flex-direction:column;gap:3px;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+  .date-field input{font:inherit;font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 7px;min-height:30px;color-scheme:light dark}
+  .date-field input:focus-visible,.nav-btn:focus-visible,.cal-day:focus-visible,.day-clear:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .nav-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--accent);font:inherit;font-weight:700;font-size:11.5px;padding:4px 9px;border-radius:999px;cursor:pointer;min-height:30px}
+  .nav-btn:hover:not(:disabled){border-color:var(--accent)}
+  .nav-btn:disabled{opacity:.4;cursor:default}
+  .cal-months{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+  @media (max-width:480px){.cal-months{grid-template-columns:1fr 1fr;gap:10px}}
+  .cal-month-name{font-family:"Sora",sans-serif;font-weight:700;font-size:12px;margin-bottom:4px}
+  .cal-week,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .cal-week span{text-align:center;font-size:8.5px;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em;padding:1px 0}
+  .cal-days{margin-top:2px}
+  .cal-day{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:2px 0 1px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:28px;color:var(--ink);font:inherit}
+  .cal-day .cal-num{font-weight:800;font-size:11.5px;line-height:1.1}
+  .cal-day .cal-mini{font-size:8px;font-weight:700;color:var(--ink-3);line-height:1.1;text-align:center;white-space:nowrap}
+  .cal-day.has-data .cal-mini{color:var(--accent)}
+  .cal-day.is-zero .cal-mini,.cal-day.is-disabled .cal-mini{display:none}
+  .cal-day.has-data:hover,.cal-day.is-zero:hover{border-color:var(--accent)}
+  .cal-day.is-zero{background:var(--surface-2)}
+  .cal-day.is-partial{border-bottom:2px solid var(--amber)}
+  .cal-day.is-selected{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .cal-day.is-selected .cal-mini{color:var(--accent-ink)}
+  .cal-day.is-disabled{opacity:.32;cursor:default;background:transparent}
+  .cal-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:10.5px;color:var(--ink-2);font-weight:600}
+  .cal-legend span{display:inline-flex;align-items:center}
+  .lg-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;border:1px solid var(--line);background:var(--surface)}
+  .lg-dot.has{border-color:var(--accent);background:var(--accent-soft)}
+  .lg-dot.zero{background:var(--surface-2)}
+  .lg-dot.partial{background:var(--surface);border-bottom:2px solid var(--amber)}
+  .lg-dot.off{opacity:.35}
+  .day-banner{margin-top:8px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink)}
+  .day-banner[hidden]{display:none}
+  .day-clear{margin-left:8px;appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--accent);font:inherit;font-weight:700;font-size:11.5px;padding:4px 10px;border-radius:999px;cursor:pointer;min-height:28px}
+  tbody tr.is-selected{background:var(--accent-soft)}
+  tbody tr.is-selected td:first-child{font-weight:800}
+
+  .top3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:860px){.top3{grid-template-columns:1fr}}
+  .top-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .top-card.first{border-top:3px solid var(--accent)}
+  .top-card .ad-name{font-family:"Sora",sans-serif;font-size:22px;font-weight:800}
+  .top-card .ad-tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  .top-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:12px}
+  .top-stats div span{display:block;font-size:11.5px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+  .top-stats div strong{font-size:15px}
+  .preview-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 13px;border:1px solid var(--accent);border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:800;text-decoration:none;line-height:1}
+  .preview-link:hover{background:var(--accent);color:var(--accent-ink)}
+  .preview-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .preview-link-sm{margin-top:0;padding:5px 10px;font-size:12px;white-space:nowrap}
+  .insight{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin-top:12px}
+  .insight ul{margin:6px 0 0;padding-left:18px;color:var(--ink-2)}
+  .insight li{margin:4px 0}
+  .insight li strong{color:var(--ink)}
+
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px}
+  footer p{margin:3px 0}
+  .flash{animation:flash 1.2s ease}
+  @keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:var(--shadow)}}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.flash{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="meta-row">
+    <span class="chip"><span class="dot" aria-hidden="true"></span> Campanha ativa</span>
+    <span class="chip">Conta C.A NASTASSIA · 618015648218517</span>
+    <span class="chip">Campanha ID 6906684957405</span>
+    <span class="chip solid">Retrato de 03/12/2026 às 19:19</span>
+  </div>
+
+  <h1>[Seguidores Nastassia]</h1>
+  <p class="subtitle">Campanha de crescimento no Instagram da <strong>Nastassia Santos</strong>, veiculando desde <strong>17/12/2025</strong>: já são <strong>2.447 seguidores</strong> conquistados a <strong>R$ 1,50 por seguidor</strong>. Abaixo: seguidores, custo por seguidor, investimento, visitas ao perfil e as principais métricas — sem ROAS, porque o objetivo aqui é audiência, não venda.</p>
+
+  <div class="note" role="note">
+    <strong>Como ler este painel:</strong> a métrica principal é <strong>Seguidores no Instagram</strong> — os <em>follows</em> no perfil atribuídos aos anúncios (campo <em>Instagram follows</em> do Gerenciador). <strong>Visitas ao perfil</strong> é a métrica secundária: é quem chegou ao perfil, a etapa que antecede o “seguir”. Nem toda visita vira seguidor — desde o início, foram 8.707 visitas para 2.447 seguidores.
+  </div>
+
+  <!-- Filters -->
+  <div class="filters" role="group" aria-label="Filtrar período">
+    <button type="button" data-period="all" aria-pressed="true">Desde o início</button>
+    <button type="button" data-period="d28" aria-pressed="false">Últimos 28 dias</button>
+    <button type="button" data-period="d7" aria-pressed="false">Últimos 7 dias</button>
+    <button type="button" data-period="daily" aria-pressed="false">Por dia ↓</button>
+  </div>
+
+  <!-- Calendar: pick a single day -->
+  <div class="cal-card" id="calendarCard">
+    <div class="cal-top">
+      <div>
+        <h2 class="cal-title">Calendário — ver um dia</h2>
+        <p class="cal-sub">Toque em um dia e os cartões abaixo mostram <strong>só aquele dia</strong> (01/11 a 03/12/2026).</p>
+      </div>
+      <div class="day-controls">
+        <button type="button" class="nav-btn" id="dayPrev">← Dia anterior</button>
+        <label class="date-field">Escolher data
+          <input type="date" id="dayInput" min="2026-11-01" max="2026-12-03" />
+        </label>
+        <button type="button" class="nav-btn" id="dayNext">Dia seguinte →</button>
+      </div>
+    </div>
+    <div class="cal-months" id="calMonths"></div>
+    <div class="cal-legend" aria-hidden="true">
+      <span><span class="lg-dot has"></span> Com veiculação · nº verde = seguidores</span>
+      <span><span class="lg-dot zero"></span> Sem veiculação</span>
+      <span><span class="lg-dot partial"></span> 03/12 · parcial</span>
+      <span><span class="lg-dot off"></span> Sem dados</span>
+    </div>
+    <div class="day-banner" id="dayBanner" role="status" hidden></div>
+  </div>
+
+  <p class="period-label" id="periodLabel">Período: <strong>Desde o início</strong> · 17/12/2025 a 03/12/2026 (03/12 parcial)</p>
+
+  <!-- KPIs -->
+  <div class="kpis" aria-live="polite">
+    <div class="kpi hero">
+      <div class="label">Seguidores no Instagram</div>
+      <div class="value num" id="kFollowers">2.447</div>
+      <div class="sub">Novos seguidores atribuídos à campanha</div>
+    </div>
+    <div class="kpi hero">
+      <div class="label">Custo por seguidor</div>
+      <div class="value num" id="kCps">R$ 1,50</div>
+      <div class="sub" id="kCpsSub">Investimento ÷ seguidores</div>
+    </div>
+    <div class="kpi hero">
+      <div class="label">Investimento</div>
+      <div class="value num" id="kSpend">R$ 3.673,87</div>
+      <div class="sub" id="kSpendSub">Total investido na campanha</div>
+    </div>
+    <div class="kpi hero">
+      <div class="label">Visitas ao perfil</div>
+      <div class="value num" id="kVisits">8.707</div>
+      <div class="sub" id="kCpvSub">Custo por visita de R$ 0,42</div>
+    </div>
+  </div>
+
+  <div class="kpis-secondary">
+    <div class="kpi small"><div class="label">Impressões</div><div class="value num" id="kImpr">396.835</div><div class="sub" id="kCpmSub">CPM de R$ 9,26</div></div>
+    <div class="kpi small"><div class="label">Alcance</div><div class="value num" id="kReach">217.969</div><div class="sub">Contas Meta alcançadas</div></div>
+    <div class="kpi small"><div class="label">Frequência</div><div class="value num" id="kFreq">1,82</div><div class="sub">Exibições por conta, em média</div></div>
+    <div class="kpi small"><div class="label">Cliques (todos)</div><div class="value num" id="kClicks">8.736</div><div class="sub" id="kCtrSub">CTR (todos) de 2,20%</div></div>
+  </div>
+  <div class="kpis-secondary">
+    <div class="kpi small"><div class="label">Cliques no link</div><div class="value num" id="kLink">8.541</div><div class="sub" id="kCpcSub">CPC (todos) de R$ 0,42</div></div>
+    <div class="kpi small"><div class="label">Custo por visita ao perfil</div><div class="value num" id="kCpv">R$ 0,42</div><div class="sub">Métrica secundária de eficiência</div></div>
+    <div class="kpi small"><div class="label">CTR (todos)</div><div class="value num" id="kCtr">2,20%</div><div class="sub">Cliques ÷ impressões</div></div>
+    <div class="kpi small"><div class="label">CPM</div><div class="value num" id="kCpm">R$ 9,26</div><div class="sub">Custo por mil impressões</div></div>
+  </div>
+
+  <!-- Chart -->
+  <section aria-labelledby="chartTitle">
+    <div class="sec-head"><h2 id="chartTitle">Seguidores e visitas por dia</h2></div>
+    <p class="sec-sub">Série diária recente, de <strong>01/11 a 03/12/2026</strong> (03/12 parcial). Entre <strong>11/11 e 30/11</strong> a campanha ficou sem veiculação — por isso o vão no gráfico. Seguidores são atribuídos pelo Meta ao dia e podem incluir follows de visitas de dias anteriores.</p>
+    <div class="card">
+      <div class="legend">
+        <span><span class="swatch" aria-hidden="true"></span> Seguidores por dia</span>
+        <span><span class="swatch b2" aria-hidden="true"></span> Visitas ao perfil por dia</span>
+        <span><span class="swatch line" aria-hidden="true"></span> Investimento por dia (R$)</span>
+      </div>
+      <div class="chart-scroll"><svg id="chart" viewBox="0 0 960 340" role="img" aria-label="Gráfico de barras de seguidores e visitas ao perfil por dia e linha de investimento por dia, de 1 de novembro a 3 de dezembro de 2026"></svg></div>
+      <p class="sec-sub" style="margin:10px 0 0">Melhor dia recente: <strong>02/12</strong>, com <strong>51 seguidores a R$ 0,60 cada</strong> e 60 visitas (R$ 30,50 investidos). Nos últimos 7 dias fechados (26/11 a 02/12), foram <strong>62 seguidores por R$ 35,11 — R$ 0,57 por seguidor</strong>, bem abaixo da média histórica de R$ 1,50.</p>
+    </div>
+  </section>
+
+  <!-- Daily table -->
+  <section id="dailySection" aria-labelledby="dailyTitle">
+    <div class="sec-head"><h2 id="dailyTitle">Por dia — últimos dias</h2></div>
+    <p class="sec-sub">Detalhamento diário de 01/11 a 03/12/2026, com seguidores e custo por seguidor por dia. Os dias sem veiculação (11/11 a 30/11) estão resumidos em uma linha.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Dia</th><th>Investimento</th><th class="hl">Seguidores</th><th class="hl">Custo / seguidor</th><th>Visitas ao perfil</th><th>Custo / visita</th><th>Impressões</th><th>Alcance</th><th>Cliques (todos)</th><th>Cliques no link</th><th>CTR</th><th>CPC</th><th>CPM</th>
+        </tr></thead>
+        <tbody id="dailyBody"></tbody>
+      </table>
+    </div>
+    <button type="button" class="toggle-btn" id="toggleZero">Mostrar os 20 dias sem veiculação</button>
+  </section>
+
+  <!-- Campaign comparison -->
+  <section aria-labelledby="campTitle">
+    <div class="sec-head"><h2 id="campTitle">Por campanha — comparativo de períodos</h2></div>
+    <p class="sec-sub">A campanha é única nesta conta para este objetivo. A tabela compara os três recortes do painel com as mesmas métricas.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Métrica</th><th>Desde o início</th><th>Últimos 28 dias</th><th>Últimos 7 dias</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><strong>Seguidores no Instagram</strong></td><td class="num"><strong>2.447</strong></td><td class="num"><strong>114</strong></td><td class="num"><strong>62</strong></td></tr>
+          <tr><td><strong>Custo por seguidor</strong></td><td class="num"><strong>R$ 1,50</strong></td><td class="num"><strong>R$ 1,20</strong></td><td class="num"><strong>R$ 0,57</strong></td></tr>
+          <tr><td>Investimento</td><td class="num">R$ 3.673,87</td><td class="num">R$ 136,54</td><td class="num">R$ 35,11</td></tr>
+          <tr><td>Visitas ao perfil</td><td class="num">8.707</td><td class="num">199</td><td class="num">65</td></tr>
+          <tr><td>Custo por visita ao perfil</td><td class="num">R$ 0,42</td><td class="num">R$ 0,69</td><td class="num">R$ 0,54</td></tr>
+          <tr><td>Impressões</td><td class="num">396.835</td><td class="num">9.523</td><td class="num">2.380</td></tr>
+          <tr><td>Alcance (contas Meta)</td><td class="num">217.969</td><td class="num">7.674</td><td class="num">2.150</td></tr>
+          <tr><td>Frequência</td><td class="num">1,82</td><td class="num">1,24</td><td class="num">1,11</td></tr>
+          <tr><td>Cliques (todos)</td><td class="num">8.736</td><td class="num">431</td><td class="num">100</td></tr>
+          <tr><td>Cliques no link</td><td class="num">8.541</td><td class="num">189</td><td class="num">62</td></tr>
+          <tr><td>CTR (todos)</td><td class="num">2,20%</td><td class="num">4,53%</td><td class="num">4,20%</td></tr>
+          <tr><td>CPC (todos)</td><td class="num">R$ 0,42</td><td class="num">R$ 0,32</td><td class="num">R$ 0,35</td></tr>
+          <tr><td>CPM</td><td class="num">R$ 9,26</td><td class="num">R$ 14,34</td><td class="num">R$ 14,75</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="insight">
+      <strong>Leitura rápida</strong>
+      <ul>
+        <li>O seguidor ficou <strong>muito mais barato no recorte recente</strong>: R$ 0,57 nos últimos 7 dias e R$ 1,20 em 28 dias, contra R$ 1,50 na média histórica — a retomada de 01/12 veio mais eficiente.</li>
+        <li>O custo por visita subiu (R$ 0,69 em 28 dias vs. R$ 0,42 no total), mas <strong>quem visita está seguindo muito mais</strong>: nos últimos 7 dias foram 62 seguidores para 65 visitas, contra uma média histórica de 2.447 seguidores para 8.707 visitas.</li>
+        <li>O <strong>CTR recente está bem acima da média</strong> (4,53% em 28 dias vs. 2,20% no total) — o gargalo recente é custo de entrega (CPM de R$ 14,34 vs. R$ 9,26), não o criativo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Top 3 -->
+  <section aria-labelledby="topTitle">
+    <div class="sec-head"><h2 id="topTitle">Top 3 anúncios — por seguidores</h2></div>
+    <p class="sec-sub">Ranking por seguidores conquistados desde o início, entre os 6 anúncios da campanha. Atenção: o ranking por seguidores é diferente do ranking por visitas — o anúncio “04”, 2º em visitas, cai para 4º em seguidores.</p>
+    <div class="top3">
+      <article class="top-card first">
+        <div class="ad-tag">1º · Maior volume</div>
+        <div class="ad-name">Anúncio “05”</div>
+        <div class="top-stats">
+          <div><span>Seguidores</span><strong class="num">1.455</strong></div>
+          <div><span>Custo / seguidor</span><strong class="num">R$ 1,31</strong></div>
+          <div><span>Investimento</span><strong class="num">R$ 1.903,47</strong></div>
+          <div><span>Visitas ao perfil</span><strong class="num">4.757</strong></div>
+          <div><span>Impressões</span><strong class="num">265.086</strong></div>
+          <div><span>CTR · CPC · CPM</span><strong class="num">1,75% · R$ 0,41 · R$ 7,18</strong></div>
+        </div>
+        <div class="bar" role="img" aria-label="59,5% de todos os seguidores da campanha"><i style="width:59.5%"></i></div>
+        <p class="sec-sub" style="margin:8px 0 0">59,5% de todos os seguidores da campanha — é o motor do crescimento.</p>
+        <a class="preview-link" href="https://business.facebook.com/ads/api/preview_iframe.php?d=AQIpORWi8p43dVlfElSJcHErj6sswXGOoMNGW8K0q7QKIz8NHkkfIwAgcZFhor-zckdkwzFGqhzMQatbok42_cANBEb0IuAQgPzkgQ7qErLKRQy_56ijIp6X3VT1Ce13tKFkS_Jqtyqgd0_sHBPOtUkNHvqcIDNYkSiC6cWt_BdsSz6iARQ6UQFJI5QEUCkc0YgXR-HfbRO-IGpfa27_dM3WrvdI9FA0l4fGvW5htVfsZA&t=AQIT-GMQbzXJ5YNrZ30" target="_blank" rel="noopener noreferrer">Ver prévia ↗</a>
+      </article>
+      <article class="top-card">
+        <div class="ad-tag">2º · Mais eficiente com volume</div>
+        <div class="ad-name">Anúncio “02”</div>
+        <div class="top-stats">
+          <div><span>Seguidores</span><strong class="num">436</strong></div>
+          <div><span>Custo / seguidor</span><strong class="num">R$ 0,84</strong></div>
+          <div><span>Investimento</span><strong class="num">R$ 366,48</strong></div>
+          <div><span>Visitas ao perfil</span><strong class="num">969</strong></div>
+          <div><span>Impressões</span><strong class="num">31.567</strong></div>
+          <div><span>CTR · CPC · CPM</span><strong class="num">3,49% · R$ 0,33 · R$ 11,60</strong></div>
+        </div>
+        <div class="bar" role="img" aria-label="17,8% de todos os seguidores da campanha"><i style="width:17.8%"></i></div>
+        <p class="sec-sub" style="margin:8px 0 0">Seguidor a R$ 0,84 — o mais barato entre os anúncios com volume. Candidato a receber mais verba.</p>
+        <a class="preview-link" href="https://business.facebook.com/ads/api/preview_iframe.php?d=AQK1pG79KUxAdCMUiFDw5HuYEGstRVZlY6olz5qbsrY9a57gmQDRgsZYB1UCFlm6iPTfXJIT55g7AogACjPHVPRtoVGqCuHeRSksMYLgH5-C1M6b7gUATF3UsCV_pWBoYO9DdMa0BvyyRsMy2-f1QGHZl9WBo9HJUDzx31sH-QMpulMvhGBbBxS-j7OIYGp08Vpr7aTHvzD77NG7KSu4N026IMU1sjvw_D-FcjimoPWOTg&t=AQKu79lXeBtH0W6xfiA" target="_blank" rel="noopener noreferrer">Ver prévia ↗</a>
+      </article>
+      <article class="top-card">
+        <div class="ad-tag">3º lugar</div>
+        <div class="ad-name">Anúncio “03”</div>
+        <div class="top-stats">
+          <div><span>Seguidores</span><strong class="num">316</strong></div>
+          <div><span>Custo / seguidor</span><strong class="num">R$ 1,18</strong></div>
+          <div><span>Investimento</span><strong class="num">R$ 372,83</strong></div>
+          <div><span>Visitas ao perfil</span><strong class="num">651</strong></div>
+          <div><span>Custo / visita</span><strong class="num">R$ 0,57</strong></div>
+          <div><span>Participação</span><strong class="num">12,9% dos seguidores</strong></div>
+        </div>
+        <div class="bar" role="img" aria-label="12,9% de todos os seguidores da campanha"><i style="width:12.9%"></i></div>
+        <p class="sec-sub" style="margin:8px 0 0">Converte visita em seguidor melhor que o líder: 316 seguidores de 651 visitas.</p>
+        <a class="preview-link" href="https://business.facebook.com/ads/api/preview_iframe.php?d=AQL9jKMxXp5x3KwaLmL_SFMSQ2fP1EMh-HoMWo4OXra1Mt5vccvZ4gZWK53bvbZ_khgaSGhYP-e_fUjai0THqrym1jpLQeJDIbFZd44AF1FuMYUDGc0FD4duO0IhqJk-KMHBx926Xwq0mcZuN5DTQYT7WflPGBJAPpH8ftQhUW4QRMXKu5pRvlptABLrEVG3Fw7I56qW4tYNcpeVowqqX9FQQKoZvVj-OuQAzJilB_Dl6g&t=AQI_jyvxeFcbqB8cmgw" target="_blank" rel="noopener noreferrer">Ver prévia ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- All ads -->
+  <section aria-labelledby="adsTitle">
+    <div class="sec-head"><h2 id="adsTitle">Todos os anúncios — desde o início</h2></div>
+    <p class="sec-sub">Ordenados por seguidores. O contraste está no anúncio “04”: 1.477 visitas, mas só 138 seguidores — custo de R$ 4,89 por seguidor, o mais caro da campanha. O “06” segue o mesmo padrão (R$ 3,73). Já o “01” tem o menor custo (R$ 0,69), mas volume mínimo (8 seguidores), ainda sem escala para concluir.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Anúncio</th><th>Investimento</th><th class="hl">Seguidores</th><th class="hl">Custo / seguidor</th><th>Visitas ao perfil</th><th>Custo / visita</th><th>Impressões</th><th>Alcance</th><th>CTR</th><th>CPC</th><th>CPM</th><th>Participação nos seguidores</th><th>Prévia</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><span class="rank">1</span>“05”</td><td class="num">R$ 1.903,47</td><td class="num">1.455</td><td class="num">R$ 1,31</td><td class="num">4.757</td><td class="num">R$ 0,40</td><td class="num">265.086</td><td class="num">144.792</td><td class="num">1,75%</td><td class="num">R$ 0,41</td><td class="num">R$ 7,18</td><td class="bar-cell"><span class="num">59,5%</span><div class="bar"><i style="width:59.5%"></i></div></td><td><a class="preview-link preview-link-sm" href="https://business.facebook.com/ads/api/preview_iframe.php?d=AQIpORWi8p43dVlfElSJcHErj6sswXGOoMNGW8K0q7QKIz8NHkkfIwAgcZFhor-zckdkwzFGqhzMQatbok42_cANBEb0IuAQgPzkgQ7qErLKRQy_56ijIp6X3VT1Ce13tKFkS_Jqtyqgd0_sHBPOtUkNHvqcIDNYkSiC6cWt_BdsSz6iARQ6UQFJI5QEUCkc0YgXR-HfbRO-IGpfa27_dM3WrvdI9FA0l4fGvW5htVfsZA&t=AQIT-GMQbzXJ5YNrZ30" target="_blank" rel="noopener noreferrer">Ver prévia ↗</a></td></tr>
+          <tr><td><span class="rank">2</span>“02”</td><td class="num">R$ 366,48</td><td class="num">436</td><td class="num">R$ 0,84</td><td class="num">969</td><td class="num">R$ 0,38</td><td class="num">31.567</td><td class="num">19.581</td><td class="num">3,49%</td><td class="num">R$ 0,33</td><td class="num">R$ 11,60</td><td class="bar-cell"><span class="num">17,8%</span><div class="bar"><i style="width:17.8%"></i></div></td><td><a class="preview-link preview-link-sm" href="https://business.facebook.com/ads/api/preview_iframe.php?d=AQK1pG79KUxAdCMUiFDw5HuYEGstRVZlY6olz5qbsrY9a57gmQDRgsZYB1UCFlm6iPTfXJIT55g7AogACjPHVPRtoVGqCuHeRSksMYLgH5-C1M6b7gUATF3UsCV_pWBoYO9DdMa0BvyyRsMy2-f1QGHZl9WBo9HJUDzx31sH-QMpulMvhGBbBxS-j7OIYGp08Vpr7aTHvzD77NG7KSu4N026IMU1sjvw_D-FcjimoPWOTg&t=AQKu79lXeBtH0W6xfiA" target="_blank" rel="noopener noreferrer">Ver prévia ↗</a></td></tr>
+          <tr><td><span class="rank">3</span>“03”</td><td class="num">R$ 372,83</td><td class="num">316</td><td class="num">R$ 1,18</td><td class="num">651</td><td class="num">R$ 0,57</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="bar-cell"><span class="num">12,9%</span><div class="bar"><i style="width:12.9%"></i></div></td><td><a class="preview-link preview-link-sm" href="https://business.facebook.com/ads/api/preview_iframe.php?d=AQL9jKMxXp5x3KwaLmL_SFMSQ2fP1EMh-HoMWo4OXra1Mt5vccvZ4gZWK53bvbZ_khgaSGhYP-e_fUjai0THqrym1jpLQeJDIbFZd44AF1FuMYUDGc0FD4duO0IhqJk-KMHBx926Xwq0mcZuN5DTQYT7WflPGBJAPpH8ftQhUW4QRMXKu5pRvlptABLrEVG3Fw7I56qW4tYNcpeVowqqX9FQQKoZvVj-OuQAzJilB_Dl6g&t=AQI_jyvxeFcbqB8cmgw" target="_blank" rel="noopener noreferrer">Ver prévia ↗</a></td></tr>
+          <tr><td><span class="rank">4</span>“04”</td><td class="num">R$ 674,51</td><td class="num">138</td><td class="num">R$ 4,89</td><td class="num">1.477</td><td class="num">R$ 0,46</td><td class="num">49.890</td><td class="num">41.659</td><td class="num">2,60%</td><td class="num">R$ 0,52</td><td class="num">R$ 13,52</td><td class="bar-cell"><span class="num">5,6%</span><div class="bar"><i style="width:5.6%"></i></div></td><td><a class="preview-link preview-link-sm" href="https://business.facebook.com/ads/api/preview_iframe.php?d=AQKodwNio5g7f4AyrSqhdhuchVR58Gh0qJ11qi8NoVfJgEtLRP84M8UA51JH_7lgr4_-aAvIdyLEsiWfH5nImri14rlFP22Iz2-X2RtdWy0S52DfcRNSZL0I78b5_ZXJZbtIpNOFYjyRuLIgetJnoH5Dzu3MZ2kg5eEe7I8_v0erMseR8qelhsi2YHClTdZrqUCXi-lbhlOQmizPEHslI0Z5rkj6RrpoEkvWO5Bf3VU7Hw&t=AQLme5YVhCDkoizTqbU" target="_blank" rel="noopener noreferrer">Ver prévia ↗</a></td></tr>
+          <tr><td><span class="rank">5</span>“06”</td><td class="num">R$ 351,04</td><td class="num">94</td><td class="num">R$ 3,73</td><td class="num">829</td><td class="num">R$ 0,42</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="bar-cell"><span class="num">3,8%</span><div class="bar"><i style="width:3.8%"></i></div></td><td><a class="preview-link preview-link-sm" href="https://business.facebook.com/ads/api/preview_iframe.php?d=AQKJzIdmlqgamX3tZEV792qYYF7Qf27X1QV4qxTMWlLsa2yv3Kurxm2H14oP3UYsekOS9_InNJsd4sQDU-ZkhjyEa8wxQCt_0mrmL6WnPn08KUf7_I_Fs7Qlyx4NoUtHs_WA2NKhAdUXQkMoxbSmZp7TwK54LSQh-z0Rx4u6n0I9mwAd_iF3RtNL2qOZFHlIyRYMbfw_AVto6MxxrIOTJVLSylL-iSPLMNJfLJ7MCpqx7Q&t=AQIUhw5FKa7lTW7nxSY" target="_blank" rel="noopener noreferrer">Ver prévia ↗</a></td></tr>
+          <tr><td><span class="rank">6</span>“01”</td><td class="num">R$ 5,54</td><td class="num">8</td><td class="num">R$ 0,69</td><td class="num">24</td><td class="num">R$ 0,23</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="bar-cell"><span class="num">0,3%</span><div class="bar"><i style="width:2%"></i></div></td><td><a class="preview-link preview-link-sm" href="https://business.facebook.com/ads/api/preview_iframe.php?d=AQLQubd6MrzDYCE56yNwOQc9xigEpdCvmPVoDKJzPFQMn1gVNXtf4ewqmgEyb8mi3MfxVE4uvXCmqr6iS8pV5Zxp8mzLakmHqs2SherlZ2pii2ryAP7rl6qMiY_PGYt39JWK-U-_Ic3S5x8QjKWyUpS2SvTXvsXxouR0P-rJC1f--aVDUOVlWylB95ottuGAwPR71D7LTyU2_2MSoN_QfbB0Rz6mvug3aJDXf_LpeXr4Xg&t=AQI9MlJYyo96PGvhg3k" target="_blank" rel="noopener noreferrer">Ver prévia ↗</a></td></tr>
+          <tr class="total"><td>Total da campanha</td><td class="num">R$ 3.673,87</td><td class="num">2.447</td><td class="num">R$ 1,50</td><td class="num">8.707</td><td class="num">R$ 0,42</td><td class="num">396.835</td><td class="num">217.969</td><td class="num">2,20%</td><td class="num">R$ 0,42</td><td class="num">R$ 9,26</td><td class="num">100%</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Fonte:</strong> Meta Ads · Conta C.A NASTASSIA (618015648218517) · Campanha [Seguidores Nastassia] (6906684957405), ativa. Seguidores = <em>Instagram follows</em> atribuídos aos anúncios; visitas = <em>Visitas ao perfil do Instagram</em>.</p>
+    <p>Dados desde 17/12/2025 · Retrato de 03/12/2026 às 19:19 (horário de Brasília) · 03/12 é dia parcial. “Últimos 28 dias” e “Últimos 7 dias” seguem os recortes do Meta Ads Manager. Alcance desde o início conforme retrato do painel; somas de alcance por anúncio não equivalem ao alcance único da campanha.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var PERIODS = {
+    all: { label:"Desde o início", range:"17/12/2025 a 03/12/2026 (03/12 parcial)",
+      followers:"2.447", cps:"R$ 1,50", spend:"R$ 3.673,87", spendSub:"Total investido na campanha",
+      visits:"8.707", cpvSub:"Custo por visita de R$ 0,42", cpv:"R$ 0,42",
+      impr:"396.835", cpmSub:"CPM de R$ 9,26", cpm:"R$ 9,26", reach:"217.969", freq:"1,82",
+      clicks:"8.736", ctrSub:"CTR (todos) de 2,20%", ctr:"2,20%", link:"8.541", cpcSub:"CPC (todos) de R$ 0,42" },
+    d28: { label:"Últimos 28 dias", range:"05/11/2026 a 02/12/2026",
+      followers:"114", cps:"R$ 1,20", spend:"R$ 136,54", spendSub:"Investido nos últimos 28 dias",
+      visits:"199", cpvSub:"Custo por visita de R$ 0,69", cpv:"R$ 0,69",
+      impr:"9.523", cpmSub:"CPM de R$ 14,34", cpm:"R$ 14,34", reach:"7.674", freq:"1,24",
+      clicks:"431", ctrSub:"CTR (todos) de 4,53%", ctr:"4,53%", link:"189", cpcSub:"CPC (todos) de R$ 0,32" },
+    d7: { label:"Últimos 7 dias", range:"26/11/2026 a 02/12/2026",
+      followers:"62", cps:"R$ 0,57", spend:"R$ 35,11", spendSub:"Investido nos últimos 7 dias",
+      visits:"65", cpvSub:"Custo por visita de R$ 0,54", cpv:"R$ 0,54",
+      impr:"2.380", cpmSub:"CPM de R$ 14,75", cpm:"R$ 14,75", reach:"2.150", freq:"1,11",
+      clicks:"100", ctrSub:"CTR (todos) de 4,20%", ctr:"4,20%", link:"62", cpcSub:"CPC (todos) de R$ 0,35" }
+  };
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".filters button"));
+  function setText(id, v){ document.getElementById(id).textContent = v; }
+  function applyPeriod(key){
+    var p = PERIODS[key]; if(!p) return;
+    setText("kFollowers", p.followers); setText("kCps", p.cps); setText("kCpsSub", "Investimento ÷ seguidores");
+    setText("kSpend", p.spend); setText("kSpendSub", p.spendSub);
+    setText("kVisits", p.visits); setText("kCpvSub", p.cpvSub); setText("kCpv", p.cpv);
+    setText("kImpr", p.impr); setText("kCpmSub", p.cpmSub); setText("kCpm", p.cpm);
+    setText("kReach", p.reach); setText("kFreq", p.freq);
+    setText("kClicks", p.clicks); setText("kCtrSub", p.ctrSub); setText("kCtr", p.ctr);
+    setText("kLink", p.link); setText("kCpcSub", p.cpcSub);
+    clearDaySelection();
+    document.getElementById("periodLabel").innerHTML = "Período: <strong>" + p.label + "</strong> · " + p.range;
+    buttons.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-period") === key ? "true" : "false"); });
+  }
+  buttons.forEach(function(b){
+    b.addEventListener("click", function(){
+      var key = b.getAttribute("data-period");
+      if(key === "daily"){
+        buttons.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        var sec = document.getElementById("dailySection");
+        sec.scrollIntoView({behavior:"smooth", block:"start"});
+        sec.classList.remove("flash"); void sec.offsetWidth; sec.classList.add("flash");
+        return;
+      }
+      applyPeriod(key);
+    });
+  });
+
+  /* Daily data: 01/11/2026 a 03/12/2026 (verificado no Meta Ads, incl. Instagram follows) */
+  var DAILY = [
+    {d:"01/11", spend:23.18, fol:21, visits:45, cpv:0.52, impr:1659, reach:1499, clicks:108, link:44, ctr:"6,51%", cpc:0.21, cpm:13.97},
+    {d:"02/11", spend:21.95, fol:7, visits:35, cpv:0.63, impr:1772, reach:1639, clicks:107, link:33, ctr:"6,04%", cpc:0.21, cpm:12.39},
+    {d:"03/11", spend:17.80, fol:7, visits:24, cpv:0.74, impr:1311, reach:1251, clicks:55, link:22, ctr:"4,20%", cpc:0.32, cpm:13.58},
+    {d:"04/11", spend:21.09, fol:11, visits:32, cpv:0.66, impr:1571, reach:1472, clicks:73, link:30, ctr:"4,65%", cpc:0.29, cpm:13.42},
+    {d:"05/11", spend:17.44, fol:8, visits:23, cpv:0.76, impr:1221, reach:1140, clicks:52, link:22, ctr:"4,26%", cpc:0.34, cpm:14.28},
+    {d:"06/11", spend:18.52, fol:9, visits:21, cpv:0.88, impr:1253, reach:1141, clicks:54, link:20, ctr:"4,31%", cpc:0.34, cpm:14.78},
+    {d:"07/11", spend:18.64, fol:6, visits:20, cpv:0.93, impr:1202, reach:1145, clicks:60, link:16, ctr:"4,99%", cpc:0.31, cpm:15.51},
+    {d:"08/11", spend:22.25, fol:17, visits:40, cpv:0.56, impr:1831, reach:1732, clicks:82, link:39, ctr:"4,48%", cpc:0.27, cpm:12.15},
+    {d:"09/11", spend:21.29, fol:9, visits:24, cpv:0.89, impr:1426, reach:1333, clicks:66, link:24, ctr:"4,63%", cpc:0.32, cpm:14.93},
+    {d:"10/11", spend:3.29, fol:3, visits:6, cpv:0.55, impr:210, reach:203, clicks:17, link:6, ctr:"8,10%", cpc:0.19, cpm:15.67}
+  ];
+  var ZERO_DAYS = [];
+  for(var zi=11; zi<=30; zi++){ ZERO_DAYS.push({d:(zi<10?"0":"")+zi+"/11", spend:0, fol:0, visits:0, cpv:null, impr:0, reach:0, clicks:0, link:0, ctr:"—", cpc:null, cpm:null}); }
+  var TAIL = [
+    {d:"01/12", spend:4.61, fol:11, visits:5, cpv:0.92, impr:246, reach:235, clicks:14, link:4, ctr:"5,69%", cpc:0.33, cpm:18.74},
+    {d:"02/12", spend:30.50, fol:51, visits:60, cpv:0.51, impr:2134, reach:1945, clicks:86, link:58, ctr:"4,03%", cpc:0.35, cpm:14.29},
+    {d:"03/12", spend:18.42, fol:32, visits:21, cpv:0.88, impr:1216, reach:1083, clicks:45, link:23, ctr:"3,70%", cpc:0.41, cpm:15.00, partial:true}
+  ];
+  var ALL_DAYS = DAILY.concat(ZERO_DAYS).concat(TAIL);
+
+  function fmtInt(n){ return n.toLocaleString("pt-BR"); }
+  function fmtBRL(n){ return "R$ " + n.toFixed(2).replace(".", ","); }
+  function rowHTML(r){
+    if(r.spend === 0){
+      return '<tr data-day="' + r.d + '"><td>' + r.d + '/2026</td><td class="num">R$ 0,00</td><td class="num">0</td><td class="num">—</td><td class="num">0</td><td class="num">—</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>';
+    }
+    var cps = r.fol > 0 ? fmtBRL(r.spend / r.fol) : "—";
+    return '<tr data-day="' + r.d + '"' + (r.partial ? ' class="partial"' : '') + '><td>' + r.d + '/2026</td>' +
+      '<td class="num">' + fmtBRL(r.spend) + '</td><td class="num"><strong>' + fmtInt(r.fol) + '</strong></td>' +
+      '<td class="num"><strong>' + cps + '</strong></td><td class="num">' + fmtInt(r.visits) + '</td>' +
+      '<td class="num">' + fmtBRL(r.cpv) + '</td><td class="num">' + fmtInt(r.impr) + '</td>' +
+      '<td class="num">' + fmtInt(r.reach) + '</td><td class="num">' + fmtInt(r.clicks) + '</td>' +
+      '<td class="num">' + fmtInt(r.link) + '</td><td class="num">' + r.ctr + '</td>' +
+      '<td class="num">' + fmtBRL(r.cpc) + '</td><td class="num">' + fmtBRL(r.cpm) + '</td></tr>';
+  }
+  var showZero = false;
+  function renderDaily(){
+    var tailHTML = TAIL.slice().reverse().map(rowHTML).join("");
+    var earlyHTML = DAILY.slice().reverse().map(rowHTML).join("");
+    var html;
+    if(showZero){
+      var z = ZERO_DAYS.slice().reverse().map(rowHTML).join("");
+      html = tailHTML + z + earlyHTML;
+    } else {
+      html = tailHTML + '<tr class="pause-row"><td colspan="13">11/11 a 30/11/2026 — 20 dias sem veiculação (R$ 0,00 · 0 seguidores · 0 visitas)</td></tr>' + earlyHTML;
+    }
+    document.getElementById("dailyBody").innerHTML = html;
+    document.getElementById("toggleZero").textContent = showZero ? "Ocultar os dias sem veiculação" : "Mostrar os 20 dias sem veiculação";
+    highlightSelectedRow();
+  }
+  document.getElementById("toggleZero").addEventListener("click", function(){ showZero = !showZero; renderDaily(); });
+  renderDaily();
+
+  /* Calendar: choose a single day and see only that day's metrics */
+  var selectedDayKey = null;
+  var DAY_INDEX = {};
+  ALL_DAYS.forEach(function(r, i){ DAY_INDEX[r.d] = { rec: r, idx: i }; });
+
+  function dayDateStr(key){ var p = key.split("/"); return "2026-" + p[1] + "-" + p[0]; }
+  function weekdayLong(key){
+    var p = key.split("/");
+    var s = new Date(2026, parseInt(p[1], 10) - 1, parseInt(p[0], 10)).toLocaleDateString("pt-BR", { weekday: "long" });
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function highlightSelectedRow(){
+    var rows = document.querySelectorAll("#dailyBody tr[data-day]");
+    Array.prototype.forEach.call(rows, function(tr){
+      if(selectedDayKey && tr.getAttribute("data-day") === selectedDayKey){ tr.classList.add("is-selected"); }
+      else { tr.classList.remove("is-selected"); }
+    });
+  }
+  function updateNavButtons(){
+    var prev = document.getElementById("dayPrev"), next = document.getElementById("dayNext");
+    if(!selectedDayKey){ prev.disabled = true; next.disabled = false; return; }
+    var idx = DAY_INDEX[selectedDayKey].idx;
+    prev.disabled = idx <= 0;
+    next.disabled = idx >= ALL_DAYS.length - 1;
+  }
+  function renderCalendar(){
+    var wrap = document.getElementById("calMonths");
+    var months = [
+      { label: "Novembro de 2026", month: "11", days: 30, offset: 0 },
+      { label: "Dezembro de 2026", month: "12", days: 31, offset: 2 }
+    ];
+    var week = '<div class="cal-week" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>';
+    var html = "";
+    months.forEach(function(mo){
+      html += '<div class="cal-month"><div class="cal-month-name">' + mo.label + '</div>' + week + '<div class="cal-days">';
+      for(var e = 0; e < mo.offset; e++){ html += '<span aria-hidden="true"></span>'; }
+      for(var d = 1; d <= mo.days; d++){
+        var dd = (d < 10 ? "0" : "") + d;
+        var key = dd + "/" + mo.month;
+        var entry = DAY_INDEX[key];
+        if(!entry){
+          html += '<button type="button" class="cal-day is-disabled" disabled aria-label="' + d + ' de ' + mo.label + ': sem dados por dia"><span class="cal-num">' + d + '</span><span class="cal-mini">—</span></button>';
+          continue;
+        }
+        var r = entry.rec;
+        var cls = r.spend > 0 ? "cal-day has-data" : "cal-day is-zero";
+        if(r.partial) cls += " is-partial";
+        if(key === selectedDayKey) cls += " is-selected";
+        var mini = r.spend > 0 ? r.fol + " seg." : "sem veic.";
+        var aria = d + "/" + mo.month + "/2026: " + (r.spend > 0 ? r.fol + " seguidores, " + fmtBRL(r.spend) + " investidos" : "sem veiculação");
+        html += '<button type="button" class="' + cls + '" data-day="' + key + '" aria-pressed="' + (key === selectedDayKey ? "true" : "false") + '" aria-label="' + aria + '"><span class="cal-num">' + d + '</span><span class="cal-mini">' + mini + '</span></button>';
+      }
+      html += '</div></div>';
+    });
+    wrap.innerHTML = html;
+    Array.prototype.forEach.call(wrap.querySelectorAll(".cal-day[data-day]"), function(btn){
+      btn.addEventListener("click", function(){ selectDay(btn.getAttribute("data-day")); });
+    });
+  }
+  function showDayBanner(html){
+    var b = document.getElementById("dayBanner");
+    b.innerHTML = html;
+    b.hidden = false;
+  }
+  function selectDay(key){
+    var entry = DAY_INDEX[key]; if(!entry) return;
+    var r = entry.rec;
+    selectedDayKey = key;
+    if(r.spend === 0 && !showZero){ showZero = true; renderDaily(); }
+    if(r.spend === 0){
+      setText("kFollowers", "0"); setText("kCps", "—"); setText("kCpsSub", "Sem seguidores neste dia");
+      setText("kSpend", "R$ 0,00"); setText("kSpendSub", "Sem investimento em " + key + "/2026");
+      setText("kVisits", "0"); setText("kCpvSub", "Sem visitas neste dia"); setText("kCpv", "—");
+      setText("kImpr", "0"); setText("kCpmSub", "Sem impressões neste dia"); setText("kCpm", "—");
+      setText("kReach", "0"); setText("kFreq", "—");
+      setText("kClicks", "0"); setText("kCtrSub", "Sem cliques neste dia"); setText("kCtr", "—");
+      setText("kLink", "0"); setText("kCpcSub", "Sem cliques neste dia");
+      showDayBanner("<strong>" + weekdayLong(key) + ", " + key + "/2026</strong> — sem veiculação neste dia: R$ 0,00 investidos, 0 seguidores e 0 visitas ao perfil. Os cartões abaixo mostram este dia." + ' <button type="button" class="day-clear" id="dayClear">Voltar ao total</button>');
+    } else {
+      var freq = r.reach > 0 ? (r.impr / r.reach).toFixed(2).replace(".", ",") : "—";
+      setText("kFollowers", fmtInt(r.fol)); setText("kCps", fmtBRL(r.spend / r.fol)); setText("kCpsSub", "Investimento ÷ seguidores");
+      setText("kSpend", fmtBRL(r.spend)); setText("kSpendSub", "Investido em " + key + "/2026");
+      setText("kVisits", fmtInt(r.visits)); setText("kCpvSub", "Custo por visita de " + fmtBRL(r.cpv)); setText("kCpv", fmtBRL(r.cpv));
+      setText("kImpr", fmtInt(r.impr)); setText("kCpmSub", "CPM de " + fmtBRL(r.cpm)); setText("kCpm", fmtBRL(r.cpm));
+      setText("kReach", fmtInt(r.reach)); setText("kFreq", freq);
+      setText("kClicks", fmtInt(r.clicks)); setText("kCtrSub", "CTR (todos) de " + r.ctr); setText("kCtr", r.ctr);
+      setText("kLink", fmtInt(r.link)); setText("kCpcSub", "CPC (todos) de " + fmtBRL(r.cpc));
+      showDayBanner("<strong>" + weekdayLong(key) + ", " + key + "/2026</strong> — " + fmtInt(r.fol) + " seguidores a " + fmtBRL(r.spend / r.fol) + " cada · " + fmtBRL(r.spend) + " investidos · " + fmtInt(r.visits) + " visitas ao perfil. Os cartões abaixo mostram só este dia." + (r.partial ? " Dia parcial (retrato das 19:19)." : "") + ' <button type="button" class="day-clear" id="dayClear">Voltar ao total</button>');
+    }
+    document.getElementById("periodLabel").innerHTML = "Período: <strong>Dia selecionado</strong> · " + weekdayLong(key) + ", " + key + "/2026" + (r.partial ? " (dia parcial)" : "");
+    buttons.forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+    document.getElementById("dayInput").value = dayDateStr(key);
+    var clearBtn = document.getElementById("dayClear");
+    if(clearBtn){ clearBtn.addEventListener("click", function(){ applyPeriod("all"); }); }
+    renderCalendar();
+    highlightSelectedRow();
+    updateNavButtons();
+  }
+  function clearDaySelection(){
+    selectedDayKey = null;
+    var b = document.getElementById("dayBanner"); if(b) b.hidden = true;
+    var inp = document.getElementById("dayInput"); if(inp) inp.value = "";
+    if(document.getElementById("calMonths")) renderCalendar();
+    highlightSelectedRow();
+    updateNavButtons();
+  }
+  function stepDay(delta){
+    if(!selectedDayKey){ selectDay("03/12"); return; }
+    var idx = DAY_INDEX[selectedDayKey].idx + delta;
+    if(idx < 0 || idx >= ALL_DAYS.length) return;
+    selectDay(ALL_DAYS[idx].d);
+  }
+  document.getElementById("dayPrev").addEventListener("click", function(){ stepDay(-1); });
+  document.getElementById("dayNext").addEventListener("click", function(){ stepDay(1); });
+  document.getElementById("dayInput").addEventListener("change", function(){
+    var v = this.value;
+    if(!v){ applyPeriod("all"); return; }
+    var p = v.split("-");
+    var br = p[2] + "/" + p[1] + "/" + p[0];
+    var key = p[2] + "/" + p[1];
+    if(p[0] === "2026" && DAY_INDEX[key]){ selectDay(key); return; }
+    showDayBanner("<strong>" + br + "</strong> — não há detalhamento por dia para esta data neste painel. O calendário cobre 01/11/2026 a 03/12/2026, o período com dados diários verificados no Meta Ads.");
+  });
+  renderCalendar();
+  updateNavButtons();
+
+  /* Chart (hand-authored SVG): followers bars + visits bars + spend line */
+  (function drawChart(){
+    var svg = document.getElementById("chart");
+    var W = 960, H = 340, L = 46, R = 52, T = 26, B = 42;
+    var plotW = W - L - R, plotH = H - T - B;
+    var maxV = 60, maxS = 32;
+    var n = ALL_DAYS.length;
+    var step = plotW / n;
+    var barW = Math.max(5, step * 0.30);
+    var NS = "http://www.w3.org/2000/svg";
+    function el(tag, attrs, text){
+      var e = document.createElementNS(NS, tag);
+      for(var k in attrs){ e.setAttribute(k, attrs[k]); }
+      if(text != null){ e.textContent = text; }
+      svg.appendChild(e); return e;
+    }
+    [0, 15, 30, 45, 60].forEach(function(v){
+      var y = T + plotH - (v / maxV) * plotH;
+      el("line", {x1:L, x2:W-R, y1:y, y2:y, "class":"chart-grid"});
+      el("text", {x:L-8, y:y+4, "text-anchor":"end", "class":"chart-axis"}, String(v));
+    });
+    [0, 16, 32].forEach(function(v){
+      var y = T + plotH - (v / maxS) * plotH;
+      el("text", {x:W-R+8, y:y+4, "text-anchor":"start", "class":"chart-axis"}, "R$" + v);
+    });
+    el("text", {x:L, y:T-10, "text-anchor":"start", "class":"chart-axis"}, "seguidores e visitas / dia");
+    var px = L + 10 * step, pw = 20 * step;
+    el("rect", {x:px, y:T, width:pw, height:plotH, fill:"var(--surface-2)", opacity:"0.85"});
+    el("text", {x:px + pw/2, y:T + 16, "text-anchor":"middle", "class":"chart-axis"}, "sem veiculação · 11/11 a 30/11");
+    ALL_DAYS.forEach(function(r, i){
+      var cx = L + step * i + step / 2;
+      var hF = (r.fol / maxV) * plotH;
+      var hV = (r.visits / maxV) * plotH;
+      var rectV = el("rect", {x:cx + 1, y:T + plotH - hV, width:barW, height:Math.max(hV, r.visits > 0 ? 2 : 0), rx:2,
+        fill: r.visits > 0 ? "var(--chart-bar2)" : "var(--chart-bar-zero)"});
+      var tV = document.createElementNS(NS, "title");
+      tV.textContent = r.d + "/2026: " + r.visits + " visitas ao perfil";
+      rectV.appendChild(tV);
+      var rectF = el("rect", {x:cx - barW - 1, y:T + plotH - hF, width:barW, height:Math.max(hF, r.fol > 0 ? 2 : 0), rx:2,
+        fill: r.fol > 0 ? "var(--chart-bar)" : "var(--chart-bar-zero)"});
+      var tF = document.createElementNS(NS, "title");
+      tF.textContent = r.d + "/2026: " + r.fol + " seguidores · " + fmtBRL(r.spend) + (r.fol > 0 ? " · " + fmtBRL(r.spend / r.fol) + "/seguidor" : "");
+      rectF.appendChild(tF);
+      if(r.fol >= 17){
+        el("text", {x:cx - barW/2 - 1, y:T + plotH - hF - 6, "text-anchor":"middle", "class":"chart-val"}, String(r.fol));
+      }
+      if(r.visits >= 45){
+        el("text", {x:cx + barW/2 + 1, y:T + plotH - hV - 6, "text-anchor":"middle", "class":"chart-val"}, String(r.visits));
+      }
+      if(i % 3 === 0 || i === n - 1){
+        el("text", {x:cx, y:H - 22, "text-anchor":"middle", "class":"chart-axis"}, r.d);
+      }
+    });
+    var pts = ALL_DAYS.map(function(r, i){
+      var cx = L + step * i + step / 2;
+      var y = T + plotH - (r.spend / maxS) * plotH;
+      return cx.toFixed(1) + "," + y.toFixed(1);
+    }).join(" ");
+    el("polyline", {points:pts, fill:"none", stroke:"var(--chart-line)", "stroke-width":2.5, "stroke-linejoin":"round", "stroke-linecap":"round"});
+    ALL_DAYS.forEach(function(r, i){
+      if(r.spend <= 0) return;
+      var cx = L + step * i + step / 2;
+      var y = T + plotH - (r.spend / maxS) * plotH;
+      el("circle", {cx:cx, cy:y, r:3, fill:"var(--chart-line)"});
+    });
+    el("line", {x1:L, x2:W-R, y1:T+plotH, y2:T+plotH, stroke:"var(--ink-3)", "stroke-width":1});
+  })();
+})();
+</script>
+</body>
+</html>
