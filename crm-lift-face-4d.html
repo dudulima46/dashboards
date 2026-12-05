@@ -111,6 +111,13 @@ var firstLoad = true;
 var STATUS_LABEL = { novo:'Novo', contatado:'Contatado', agendado:'Agendado', compareceu:'Compareceu', nao_compareceu:'Não compareceu', perdido:'Perdido' };
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fmtDia(s){
+  var m = String(s || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!m) return s;
+  var d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  var wd = d.toLocaleDateString('pt-BR', { weekday: 'long' });
+  return wd + ', ' + s;
+}
 function digits(s){ return String(s || '').replace(/\D/g, ''); }
 
 function todayStr(){
@@ -147,7 +154,7 @@ function render(){
     if (fst && (l.status || 'novo') !== fst) return;
     shown++;
     var etapa = Number(l.etapa) || 1;
-    var stageBadge = etapa >= 3 ? '<span class="badge stage3">Confirmado' + (l.dia ? ' · ' + esc(l.dia) + (l.horario ? ' às ' + esc(l.horario) : '') : '') + '</span>'
+    var stageBadge = etapa >= 3 ? '<span class="badge stage3">Confirmado' + (l.dia ? ' · ' + esc(fmtDia(l.dia)) + (l.horario ? ' às ' + esc(l.horario) : '') : '') + '</span>'
       : etapa === 2 ? '<span class="badge stage2">Chegou na etapa 2</span>'
       : '<span class="badge">Só etapa 1 (cadastro)</span>';
     var st = l.status || 'novo';
