@@ -87,12 +87,12 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;line-
     <span>Campanha: [Webinar semanal] · Ativa</span>
     <span>Objetivo: Leads</span>
     <span>Orçamento: R$ 50/dia</span>
-    <span>Atualizado em 04/12/2026 às 09:11</span>
+    <span>Atualizado em 05/12/2026 às 09:10</span>
   </div>
 </header>
 
 <div class="alert">
-  <b>⚠ Atenção ao custo por lead:</b> nos últimos 7 dias o custo por lead foi de <b>R$ 1,23</b>, contra <b>R$ 1,04</b> nos últimos 28 dias (<b>+18,3%</b>).
+  <b>⚠ Atenção ao custo por lead:</b> nos últimos 7 dias o custo por lead foi de <b>R$ 1,18</b>, contra <b>R$ 1,04</b> nos últimos 28 dias (<b>+13,5%</b>).
   Mas há sinal de melhora recente: <span class="good">02/12 foi R$ 0,82</span>.
   Melhor dia da campanha: <b>18/11, com 156 leads a R$ 0,49</b>.
 </div>
@@ -105,7 +105,7 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;line-
   <button class="pill" data-period="day">Um dia</button>
   <div class="datenav" id="datenav">
     <button id="prevDay" aria-label="Dia anterior">‹</button>
-    <input type="date" id="dayPicker" min="2026-11-16" max="2026-12-04" value="2026-12-04">
+    <input type="date" id="dayPicker" min="2026-11-16" max="2026-12-05" value="2026-12-05">
     <button id="nextDay" aria-label="Próximo dia">›</button>
   </div>
 </div>
@@ -140,7 +140,7 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;line-
   <h2>Top 3 anúncios</h2>
   <p class="sub">Desde o início da campanha · 5 anúncios no total.</p>
   <div class="top3" id="topAds"></div>
-  <p class="note" style="margin-top:14px">Demais anúncios: “Aprender um protocolo é bom” — 10 leads · R$ 24,00 · R$ 2,40 por lead · “Seu horario de Aprender” — 5 leads · R$ 52,59 · R$ 10,52 por lead.</p>
+  <p class="note" style="margin-top:14px">Demais anúncios: “Aprender um protocolo é bom” — 10 leads · R$ 24,50 · R$ 2,45 por lead · “Seu horario de Aprender” — 6 leads · R$ 52,71 · R$ 8,79 por lead.</p>
 </section>
 
 <section class="card">
@@ -153,7 +153,7 @@ footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;line-
 </section>
 
 <footer>
-  Retrato dos dados até <b>04/12/2026 às 09:11</b> — não é acompanhamento ao vivo minuto a minuto.<br>
+  Retrato dos dados até <b>05/12/2026 às 09:10</b> — não é acompanhamento ao vivo minuto a minuto.<br>
   Apenas a campanha [Webinar semanal]. Não inclui Natal Lucrativo nem outras campanhas.<br>
   Fonte: Meta Ads · Conta 1772240443653000 · Campanha 120248562316510117
 </footer>
@@ -178,24 +178,25 @@ const DAILY=[
 ["30/11",53.02,31,1.71,2608,98,3.76,0.54,20.33],
 ["01/12",44.25,41,1.08,2432,110,4.52,0.40,18.19],
 ["02/12",48.95,60,0.82,2766,122,4.41,0.40,17.70],
-["03/12",45.12,38,1.19,2777,117,4.21,0.39,16.25],
-["04/12",12.33,11,1.12,762,27,3.54,0.46,16.18]
+["03/12",45.23,38,1.19,2782,117,4.21,0.39,16.26],
+["04/12",39.08,36,1.09,2211,87,3.93,0.45,17.68],
+["05/12",13.54,7,1.93,549,24,4.37,0.56,24.66]
 ];
 const PERIODS={
- all:{label:"Desde o início — 16/11 a 04/12/2026 (19 dias com dados)",spend:954.33,leads:921,cpl:1.04,imp:48669,clicks:2408,ctr:4.95,cpc:0.40,cpm:19.61,reach:18639,lpd:48.5,rows:DAILY},
- "28d":{label:"28 dias — janela do Meta 16/11 a 03/12/2026 (18 dias com dados)",spend:942.08,leads:910,cpl:1.04,imp:47917,clicks:2381,ctr:4.97,cpc:0.40,cpm:19.66,reach:18334,lpd:50.6,rows:DAILY.slice(0,18)},
- "7d":{label:"7 dias — janela do Meta 27/11 a 03/12/2026",spend:355.50,leads:288,cpl:1.23,imp:17377,clicks:790,ctr:4.55,cpc:0.45,cpm:20.46,reach:10438,lpd:41.1,rows:DAILY.slice(11,18)}
+ all:{label:"Desde o início — 16/11 a 05/12/2026 (20 dias com dados)",spend:994.81,leads:953,cpl:1.04,imp:50682,clicks:2492,ctr:4.92,cpc:0.40,cpm:19.63,reach:19179,lpd:47.7,rows:DAILY},
+ "28d":{label:"28 dias — janela do Meta 16/11 a 04/12/2026 (19 dias com dados)",spend:981.27,leads:946,cpl:1.04,imp:50133,clicks:2468,ctr:4.92,cpc:0.40,cpm:19.57,reach:19042,lpd:49.8,rows:DAILY.slice(0,19)},
+ "7d":{label:"7 dias — janela do Meta 28/11 a 04/12/2026",spend:345.21,leads:292,cpl:1.18,imp:17742,clicks:771,ctr:4.35,cpc:0.45,cpm:19.46,reach:10600,lpd:41.7,rows:DAILY.slice(12,19)}
 };
 const ADS=[
- {name:"acesso a apostila",leads:838,spend:782.62,cpl:0.93,imp:42703,clicks:2087,ctr:4.89,cpc:0.37,cpm:18.33,status:"ACTIVE",creative:"Vídeo do post da Página",cid:"Criativo 1693123535799488",preview:"https://business.facebook.com/ads/api/preview_iframe.php?d=AQLGGWcYRIMvuJV14pdYdlD-OWzCH1XP0FwCSi9TzlhQ8tzMCesmWNxyeFyOB9rbcCA6TYdNFHilF-z5DOTPYEMA36m4EPWUQeZZzgHifuomI_eG4zmrRYNfaxf_sHoU37mOh4oxnUNAWtgg-M3Y_DQXtI4513n9LEcGbOCrRWyM2xxtHU970TnnnUa2ypfxJsdq4hH5qyMm11JdqT_tM0Ze9sEvc742hcZn8vd-6v8AaQ&t=AQLeqpaoJ5wnpYkFFPI"},
- {name:"Separei um caderno",leads:38,spend:35.87,cpl:0.94,imp:1563,clicks:111,ctr:7.10,cpc:0.32,cpm:22.95,status:"ACTIVE",creative:"Vídeo “Toda quinta-feira, às 12h”",cid:"Criativo 2334182847980590",preview:"https://business.facebook.com/ads/api/preview_iframe.php?d=AQKKxRLOL__MPoB13bO7TabvBsuHns2uGj30yoIzjt41xy-d2lDPvtr-D3v0IhTq7ztfV_8cRsUVPziodfZWhjfqzgRaS52jKEC3yx6Vn5tprIWKgkEaSwZq_Zl-HkD4DvwqAJ6I6B9vyvWciypSOxF51MJ_WVid-R0UN7puvF4S1h__F_YXBFbyP_r9NcOENsvyTWuyXquazxooM071cVDVPcogPStf026ZAvEKYtV45A&t=AQI3flwiKRp4UdHRqjI"},
- {name:"Me preparando",leads:30,spend:59.32,cpl:1.98,imp:2240,clicks:139,ctr:6.21,cpc:0.43,cpm:26.48,status:"ACTIVE",creative:"Vídeo “Toda quinta-feira, às 12h”",cid:"Criativo 1423360302849128",preview:"https://business.facebook.com/ads/api/preview_iframe.php?d=AQJOGOf1nvu-87Yn2ey7Qn9ITObsMWOrxTfC98HVdFaukvmqdOeOa5pvPuBDo0qagao-tK18IyQJcdn21p4K7xNoaWyByCFsgDlFMBQZOXycYCS24WD4-gxqxYYwSLtPf7qvt_av_ooszK5Z0fYqGeeG-XkBaBBmc5054v7BePMk0Jg0PPUN7Qfmf3JqrhWoHFqKXxvPcO1-phptltYiRL10RF1W_XR9hFEoKhHrHH6PvQ&t=AQLVzxMQaCngQgj_caY"}
+ {name:"acesso a apostila",leads:866,spend:817.58,cpl:0.94,imp:44393,clicks:2151,ctr:4.85,cpc:0.38,cpm:18.42,status:"ACTIVE",creative:"Vídeo do post da Página",cid:"Criativo 1693123535799488",preview:"https://business.facebook.com/ads/api/preview_iframe.php?d=AQLGGWcYRIMvuJV14pdYdlD-OWzCH1XP0FwCSi9TzlhQ8tzMCesmWNxyeFyOB9rbcCA6TYdNFHilF-z5DOTPYEMA36m4EPWUQeZZzgHifuomI_eG4zmrRYNfaxf_sHoU37mOh4oxnUNAWtgg-M3Y_DQXtI4513n9LEcGbOCrRWyM2xxtHU970TnnnUa2ypfxJsdq4hH5qyMm11JdqT_tM0Ze9sEvc742hcZn8vd-6v8AaQ&t=AQLeqpaoJ5wnpYkFFPI"},
+ {name:"Separei um caderno",leads:40,spend:39.46,cpl:0.99,imp:1752,clicks:121,ctr:6.91,cpc:0.33,cpm:22.52,status:"ACTIVE",creative:"Vídeo “Toda quinta-feira, às 12h”",cid:"Criativo 2334182847980590",preview:"https://business.facebook.com/ads/api/preview_iframe.php?d=AQKKxRLOL__MPoB13bO7TabvBsuHns2uGj30yoIzjt41xy-d2lDPvtr-D3v0IhTq7ztfV_8cRsUVPziodfZWhjfqzgRaS52jKEC3yx6Vn5tprIWKgkEaSwZq_Zl-HkD4DvwqAJ6I6B9vyvWciypSOxF51MJ_WVid-R0UN7puvF4S1h__F_YXBFbyP_r9NcOENsvyTWuyXquazxooM071cVDVPcogPStf026ZAvEKYtV45A&t=AQI3flwiKRp4UdHRqjI"},
+ {name:"Me preparando",leads:31,spend:60.56,cpl:1.95,imp:2328,clicks:145,ctr:6.23,cpc:0.42,cpm:26.01,status:"ACTIVE",creative:"Vídeo “Toda quinta-feira, às 12h”",cid:"Criativo 1423360302849128",preview:"https://business.facebook.com/ads/api/preview_iframe.php?d=AQJOGOf1nvu-87Yn2ey7Qn9ITObsMWOrxTfC98HVdFaukvmqdOeOa5pvPuBDo0qagao-tK18IyQJcdn21p4K7xNoaWyByCFsgDlFMBQZOXycYCS24WD4-gxqxYYwSLtPf7qvt_av_ooszK5Z0fYqGeeG-XkBaBBmc5054v7BePMk0Jg0PPUN7Qfmf3JqrhWoHFqKXxvPcO1-phptltYiRL10RF1W_XR9hFEoKhHrHH6PvQ&t=AQLVzxMQaCngQgj_caY"}
 ];
 const CREATIVE_TEXT="Laboratório de Estética Natural — apostilas gratuitas toda semana, encontro ao vivo toda quinta às 12h, grupo de estudos gratuito.";
 const fmtBRL=v=>"R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtInt=v=>v.toLocaleString("pt-BR");
 const fmtPct=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
-let current="all", currentDay="2026-12-04";
+let current="all", currentDay="2026-12-05";
 
 function totalsFor(rows){
  const s={spend:0,leads:0,imp:0,clicks:0};
@@ -247,7 +248,7 @@ function renderChart(rows){
 }
 function renderTable(rows){
  const tb=document.querySelector("#dailyTable tbody");
- tb.innerHTML=rows.map(r=>`<tr${r[0]==="04/12"?' class="today"':""}><td>${r[0]}/2026${r[0]==="04/12"?" (parcial)":""}</td><td class="leads">${r[2]}</td><td>${fmtBRL(r[3])}</td><td>${fmtBRL(r[1])}</td><td>${fmtInt(r[4])}</td><td>${fmtInt(r[5])}</td><td>${fmtPct(r[6])}</td><td>${fmtBRL(r[7])}</td><td>${fmtBRL(r[8])}</td></tr>`).join("");
+ tb.innerHTML=rows.map(r=>`<tr${r[0]==="05/12"?' class="today"':""}><td>${r[0]}/2026${r[0]==="05/12"?" (parcial)":""}</td><td class="leads">${r[2]}</td><td>${fmtBRL(r[3])}</td><td>${fmtBRL(r[1])}</td><td>${fmtInt(r[4])}</td><td>${fmtInt(r[5])}</td><td>${fmtPct(r[6])}</td><td>${fmtBRL(r[7])}</td><td>${fmtBRL(r[8])}</td></tr>`).join("");
 }
 function renderTop(){
  document.getElementById("topAds").innerHTML=ADS.map((a,i)=>`
@@ -288,17 +289,17 @@ function applyPeriod(){
    renderKPIs(t,row[2],null);
    renderChart([row]);
    renderTable([row]);
-   document.getElementById("chartSub").textContent="Dia "+label+"/2026"+(label==="04/12"?" (parcial — dados até 09:11)":"");
-   note.textContent="Filtro “Um dia”: mostra apenas "+label+"/2026."+(label==="04/12"?" O dia 04/12 é parcial (dados até 09:11).":"");
+   document.getElementById("chartSub").textContent="Dia "+label+"/2026"+(label==="05/12"?" (parcial — dados até 09:10)":"");
+   note.textContent="Filtro “Um dia”: mostra apenas "+label+"/2026."+(label==="05/12"?" O dia 05/12 é parcial (dados até 09:10).":"");
    document.getElementById("prevDay").disabled=currentDay<="2026-11-16";
-   document.getElementById("nextDay").disabled=currentDay>="2026-12-04";
+   document.getElementById("nextDay").disabled=currentDay>="2026-12-05";
  } else {
    const p=PERIODS[current];
    renderKPIs(p,p.lpd,p.reach);
    renderChart(p.rows);
    renderTable(p.rows);
    document.getElementById("chartSub").textContent=p.label;
-   note.textContent="As janelas de 28 dias e 7 dias do Meta terminam em 03/12/2026 — o dia 04/12 (parcial) só entra em “Desde o início” e no filtro “Um dia”.";
+   note.textContent="As janelas de 28 dias e 7 dias do Meta terminam em 04/12/2026 — o dia 05/12 (parcial) só entra em “Desde o início” e no filtro “Um dia”.";
  }
 }
 document.querySelectorAll(".pill").forEach(p=>p.addEventListener("click",()=>{current=p.dataset.period;applyPeriod();}));
@@ -306,7 +307,7 @@ document.getElementById("dayPicker").addEventListener("change",e=>{currentDay=e.
 function stepDay(dir){
  const d=new Date(currentDay+"T12:00:00"); d.setDate(d.getDate()+dir);
  const iso=d.toISOString().slice(0,10);
- if(iso<"2026-11-16"||iso>"2026-12-04")return;
+ if(iso<"2026-11-16"||iso>"2026-12-05")return;
  currentDay=iso; document.getElementById("dayPicker").value=iso; applyPeriod();
 }
 document.getElementById("prevDay").addEventListener("click",()=>stepDay(-1));
