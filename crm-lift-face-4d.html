@@ -29,6 +29,8 @@
   .toolbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:8px 0 16px;}
   .toolbar input[type=search]{flex:1 1 220px; padding:11px 14px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.95rem;}
   .toolbar select{padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.9rem;}
+  .toolbar label.fdate{display:flex; align-items:center; gap:6px; font-size:.82rem; color:var(--muted); white-space:nowrap;}
+  .toolbar input[type=date]{padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.9rem; font-family:inherit; color:var(--ink);}
   .btn{padding:11px 16px; border-radius:10px; border:1px solid var(--gold); background:var(--gold); color:#fff; font-weight:600; font-size:.9rem; cursor:pointer;}
   .btn.ghost{background:transparent; color:var(--gold);}
   .lead{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px;}
@@ -93,6 +95,11 @@
       <option value="nao_compareceu">Não compareceu</option>
       <option value="perdido">Perdido</option>
     </select>
+    <label class="fdate">Cadastro de <input type="date" id="fRegFrom"></label>
+    <label class="fdate">até <input type="date" id="fRegTo"></label>
+    <label class="fdate">Agendamento de <input type="date" id="fApptFrom"></label>
+    <label class="fdate">até <input type="date" id="fApptTo"></label>
+    <button class="btn ghost" id="btnClear">Limpar filtros</button>
     <button class="btn ghost" id="btnCsv">Exportar CSV</button>
   </div>
 
@@ -119,6 +126,14 @@ function fmtDia(s){
   return wd + ', ' + s;
 }
 function digits(s){ return String(s || '').replace(/\D/g, ''); }
+function dataISO(s){
+  s = String(s || '').trim();
+  var m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m) return m[3] + '-' + m[2].padStart(2,'0') + '-' + m[1].padStart(2,'0');
+  m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return m[1] + '-' + m[2] + '-' + m[3];
+  return null;
+}
 
 function todayStr(){
   var d = new Date();
@@ -130,6 +145,10 @@ function render(){
   var q = document.getElementById('q').value.toLowerCase();
   var fs = document.getElementById('fStage').value;
   var fst = document.getElementById('fStatus').value;
+  var regFrom = document.getElementById('fRegFrom').value;
+  var regTo = document.getElementById('fRegTo').value;
+  var apFrom = document.getElementById('fApptFrom').value;
+  var apTo = document.getElementById('fApptTo').value;
   var t = todayStr();
   var cToday = 0, c2 = 0, c3 = 0, cWait = 0;
   leads.forEach(function(l){
@@ -152,6 +171,18 @@ function render(){
     if (q && hay.indexOf(q) === -1) return;
     if (fs && String(l.etapa || 1) !== fs) return;
     if (fst && (l.status || 'novo') !== fst) return;
+    if (regFrom || regTo){
+      var rd = dataISO(l.criado_em);
+      if (!rd) return;
+      if (regFrom && rd < regFrom) return;
+      if (regTo && rd > regTo) return;
+    }
+    if (apFrom || apTo){
+      var ad = dataISO(l.dia);
+      if (!ad) return;
+      if (apFrom && ad < apFrom) return;
+      if (apTo && ad > apTo) return;
+    }
     shown++;
     var etapa = Number(l.etapa) || 1;
     var stageBadge = etapa >= 3 ? '<span class="badge stage3">Confirmado' + (l.dia ? ' · ' + esc(fmtDia(l.dia)) + (l.horario ? ' às ' + esc(l.horario) : '') : '') + '</span>'
@@ -180,7 +211,9 @@ function render(){
       + '<textarea class="notes" placeholder="Anotações sobre este lead...">' + esc(l.anotacoes || '') + '</textarea>'
       + '</div>';
   });
-  document.getElementById('list').innerHTML = html || '<div class="empty">Nenhum lead por aqui ainda. Assim que alguém se cadastrar na página, aparece aqui automaticamente.</div>';
+  document.getElementById('list').innerHTML = html || (leads.length
+    ? '<div class="empty">Nenhum lead bate com os filtros selecionados. Ajuste os filtros ou clique em “Limpar filtros”.</div>'
+    : '<div class="empty">Nenhum lead por aqui ainda. Assim que alguém se cadastrar na página, aparece aqui automaticamente.</div>');
   leads.forEach(function(l){ seenIds[l.id] = true; });
   firstLoad = false;
   bindActions();
@@ -219,6 +252,16 @@ function load(){
 document.getElementById('q').addEventListener('input', render);
 document.getElementById('fStage').addEventListener('change', render);
 document.getElementById('fStatus').addEventListener('change', render);
+['fRegFrom','fRegTo','fApptFrom','fApptTo'].forEach(function(id){
+  document.getElementById(id).addEventListener('change', render);
+});
+document.getElementById('btnClear').addEventListener('click', function(){
+  document.getElementById('q').value = '';
+  document.getElementById('fStage').value = '';
+  document.getElementById('fStatus').value = '';
+  ['fRegFrom','fRegTo','fApptFrom','fApptTo'].forEach(function(id){ document.getElementById(id).value = ''; });
+  render();
+});
 document.getElementById('btnCsv').addEventListener('click', function(){
   var head = ['criado_em','nome','whatsapp','email','profissao','cidade_uf','objetivo','etapa','dia','horario','status','anotacoes','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
   var lines = [head.join(';')];
