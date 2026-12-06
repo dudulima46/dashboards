@@ -29,8 +29,16 @@
   .toolbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:8px 0 16px;}
   .toolbar input[type=search]{flex:1 1 220px; padding:11px 14px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.95rem;}
   .toolbar select{padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.9rem;}
-  .toolbar label.fdate{display:flex; align-items:center; gap:6px; font-size:.82rem; color:var(--muted); white-space:nowrap;}
-  .toolbar input[type=date]{padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.9rem; font-family:inherit; color:var(--ink);}
+  label.fdate{display:flex; align-items:center; gap:6px; font-size:.82rem; color:var(--muted); white-space:nowrap;}
+  input[type=date]{padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.9rem; font-family:inherit; color:var(--ink);}
+  .datefilters{display:flex; flex-direction:column; gap:10px; margin:0 0 16px;}
+  .df-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px;}
+  .df-label{font-size:.85rem; font-weight:600; color:var(--ink); min-width:112px;}
+  .df-btns{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{padding:8px 13px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); font-size:.83rem; font-weight:600; font-family:inherit; cursor:pointer;}
+  .chip.active{background:var(--gold); border-color:var(--gold); color:#fff;}
+  .df-custom{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px;}
+  .df-custom[hidden]{display:none;}
   .btn{padding:11px 16px; border-radius:10px; border:1px solid var(--gold); background:var(--gold); color:#fff; font-weight:600; font-size:.9rem; cursor:pointer;}
   .btn.ghost{background:transparent; color:var(--gold);}
   .lead{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px;}
@@ -95,12 +103,39 @@
       <option value="nao_compareceu">Não compareceu</option>
       <option value="perdido">Perdido</option>
     </select>
-    <label class="fdate">Cadastro de <input type="date" id="fRegFrom"></label>
-    <label class="fdate">até <input type="date" id="fRegTo"></label>
-    <label class="fdate">Agendamento de <input type="date" id="fApptFrom"></label>
-    <label class="fdate">até <input type="date" id="fApptTo"></label>
     <button class="btn ghost" id="btnClear">Limpar filtros</button>
     <button class="btn ghost" id="btnCsv">Exportar CSV</button>
+  </div>
+
+  <div class="datefilters">
+    <div class="df-row">
+      <span class="df-label">Cadastro:</span>
+      <div class="df-btns">
+        <button type="button" class="chip active" data-filter="reg" data-preset="all">Todos</button>
+        <button type="button" class="chip" data-filter="reg" data-preset="today">Hoje</button>
+        <button type="button" class="chip" data-filter="reg" data-preset="7d">7 dias</button>
+        <button type="button" class="chip" data-filter="reg" data-preset="30d">30 dias</button>
+        <button type="button" class="chip" data-filter="reg" data-preset="custom">Personalizado</button>
+      </div>
+      <div class="df-custom" id="customReg" hidden>
+        <label class="fdate">de <input type="date" id="fRegFrom"></label>
+        <label class="fdate">até <input type="date" id="fRegTo"></label>
+      </div>
+    </div>
+    <div class="df-row">
+      <span class="df-label">Agendamento:</span>
+      <div class="df-btns">
+        <button type="button" class="chip active" data-filter="appt" data-preset="all">Todos</button>
+        <button type="button" class="chip" data-filter="appt" data-preset="today">Hoje</button>
+        <button type="button" class="chip" data-filter="appt" data-preset="7d">7 dias</button>
+        <button type="button" class="chip" data-filter="appt" data-preset="30d">30 dias</button>
+        <button type="button" class="chip" data-filter="appt" data-preset="custom">Personalizado</button>
+      </div>
+      <div class="df-custom" id="customAppt" hidden>
+        <label class="fdate">de <input type="date" id="fApptFrom"></label>
+        <label class="fdate">até <input type="date" id="fApptTo"></label>
+      </div>
+    </div>
   </div>
 
   <div id="list"><div class="empty">Carregando leads...</div></div>
@@ -141,14 +176,48 @@ function todayStr(){
   return dd + '/' + mm + '/' + d.getFullYear();
 }
 
+var datePresets = { reg: 'all', appt: 'all' };
+var chipBtns = { reg: [], appt: [] };
+
+function isoDay(d){
+  var dd = String(d.getDate()).padStart(2,'0'), mm = String(d.getMonth() + 1).padStart(2,'0');
+  return d.getFullYear() + '-' + mm + '-' + dd;
+}
+function presetRangeISO(preset, fromVal, toVal){
+  if (preset === 'custom') return { from: fromVal || '', to: toVal || '' };
+  if (preset === 'today'){ var t = isoDay(new Date()); return { from: t, to: t }; }
+  if (preset === '7d' || preset === '30d'){
+    var start = new Date();
+    start.setDate(start.getDate() - (preset === '7d' ? 6 : 29));
+    return { from: isoDay(start), to: isoDay(new Date()) };
+  }
+  return { from: '', to: '' };
+}
+function activeRange(which){
+  if (which === 'reg') return presetRangeISO(datePresets.reg, document.getElementById('fRegFrom').value, document.getElementById('fRegTo').value);
+  return presetRangeISO(datePresets.appt, document.getElementById('fApptFrom').value, document.getElementById('fApptTo').value);
+}
+function syncFilterUI(which){
+  var preset = datePresets[which];
+  chipBtns[which].forEach(function(b){
+    if (b.getAttribute('data-preset') === preset) b.classList.add('active'); else b.classList.remove('active');
+  });
+  document.getElementById(which === 'reg' ? 'customReg' : 'customAppt').hidden = preset !== 'custom';
+}
+function setPreset(which, preset){
+  datePresets[which] = preset;
+  syncFilterUI(which);
+  render();
+}
+
 function render(){
   var q = document.getElementById('q').value.toLowerCase();
   var fs = document.getElementById('fStage').value;
   var fst = document.getElementById('fStatus').value;
-  var regFrom = document.getElementById('fRegFrom').value;
-  var regTo = document.getElementById('fRegTo').value;
-  var apFrom = document.getElementById('fApptFrom').value;
-  var apTo = document.getElementById('fApptTo').value;
+  var regRange = activeRange('reg');
+  var apRange = activeRange('appt');
+  var regFrom = regRange.from, regTo = regRange.to;
+  var apFrom = apRange.from, apTo = apRange.to;
   var t = todayStr();
   var cToday = 0, c2 = 0, c3 = 0, cWait = 0;
   leads.forEach(function(l){
@@ -252,14 +321,29 @@ function load(){
 document.getElementById('q').addEventListener('input', render);
 document.getElementById('fStage').addEventListener('change', render);
 document.getElementById('fStatus').addEventListener('change', render);
-['fRegFrom','fRegTo','fApptFrom','fApptTo'].forEach(function(id){
-  document.getElementById(id).addEventListener('change', render);
+document.querySelectorAll('.chip').forEach(function(btn){
+  var which = btn.getAttribute('data-filter');
+  chipBtns[which].push(btn);
+  btn.addEventListener('click', function(){ setPreset(which, btn.getAttribute('data-preset')); });
 });
+[['fRegFrom','reg'],['fRegTo','reg'],['fApptFrom','appt'],['fApptTo','appt']].forEach(function(pair){
+  document.getElementById(pair[0]).addEventListener('change', function(){
+    datePresets[pair[1]] = 'custom';
+    syncFilterUI(pair[1]);
+    render();
+  });
+});
+syncFilterUI('reg');
+syncFilterUI('appt');
 document.getElementById('btnClear').addEventListener('click', function(){
   document.getElementById('q').value = '';
   document.getElementById('fStage').value = '';
   document.getElementById('fStatus').value = '';
   ['fRegFrom','fRegTo','fApptFrom','fApptTo'].forEach(function(id){ document.getElementById(id).value = ''; });
+  datePresets.reg = 'all';
+  datePresets.appt = 'all';
+  syncFilterUI('reg');
+  syncFilterUI('appt');
   render();
 });
 document.getElementById('btnCsv').addEventListener('click', function(){
