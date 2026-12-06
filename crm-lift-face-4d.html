@@ -168,6 +168,7 @@ function render(){
       + '<div><b>Profissão</b>' + esc(l.profissao || '—') + '</div>'
       + '<div><b>Cidade/UF</b>' + esc(l.cidade_uf || '—') + '</div>'
       + (l.objetivo ? '<div><b>Objetivo</b>' + esc(l.objetivo) + '</div>' : '')
+      + (l.utm_campaign ? '<div><b>Origem</b>' + esc(l.utm_campaign) + (l.utm_content ? ' · ' + esc(l.utm_content) : '') + '</div>' : '')
       + '</div>'
       + '<div class="lead-actions">'
       + (digits(l.whatsapp) ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/55' + digits(l.whatsapp).replace(/^55/, '') + '">WhatsApp</a>' : '')
@@ -219,7 +220,7 @@ document.getElementById('q').addEventListener('input', render);
 document.getElementById('fStage').addEventListener('change', render);
 document.getElementById('fStatus').addEventListener('change', render);
 document.getElementById('btnCsv').addEventListener('click', function(){
-  var head = ['criado_em','nome','whatsapp','email','profissao','cidade_uf','objetivo','etapa','dia','horario','status','anotacoes'];
+  var head = ['criado_em','nome','whatsapp','email','profissao','cidade_uf','objetivo','etapa','dia','horario','status','anotacoes','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
   var lines = [head.join(';')];
   leads.forEach(function(l){ lines.push(head.map(function(h){ return '"' + String(l[h] == null ? '' : l[h]).replace(/"/g, '""') + '"'; }).join(';')); });
   var blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
