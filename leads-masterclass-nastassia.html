@@ -64,6 +64,8 @@
     <button data-period="today">Hoje</button>
     <button data-period="7">Últimos 7 dias</button>
     <button data-period="30">Últimos 30 dias</button>
+    <input type="date" id="dayPicker" title="Escolher um dia específico">
+    <button id="clearDay" style="display:none">✕ Limpar dia</button>
     <input type="search" id="search" placeholder="Buscar por nome, e-mail ou telefone...">
     <button id="refreshBtn">↻ Atualizar</button>
   </div>
@@ -101,6 +103,13 @@ function filtered() {
   var q = document.getElementById('search').value.trim().toLowerCase();
   return ALL.filter(function (l) {
     var d = parseDate(l.data);
+    if (period === 'day') {
+      var v = document.getElementById('dayPicker').value;
+      if (!v || !d) return false;
+      var parts = v.split('-');
+      var target = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+      if (!sameDay(d, target)) return false;
+    }
     if (period === 'today' && !sameDay(d, now)) return false;
     if ((period === '7' || period === '30') && d) {
       var days = period === '7' ? 7 : 30;
@@ -169,8 +178,24 @@ document.querySelectorAll('[data-period]').forEach(function (b) {
     document.querySelectorAll('[data-period]').forEach(function (x) { x.classList.remove('active'); });
     b.classList.add('active');
     period = b.getAttribute('data-period');
+    document.getElementById('dayPicker').value = '';
+    document.getElementById('clearDay').style.display = 'none';
     render();
   });
+});
+document.getElementById('dayPicker').addEventListener('change', function () {
+  if (!this.value) return;
+  document.querySelectorAll('[data-period]').forEach(function (x) { x.classList.remove('active'); });
+  period = 'day';
+  document.getElementById('clearDay').style.display = '';
+  render();
+});
+document.getElementById('clearDay').addEventListener('click', function () {
+  document.getElementById('dayPicker').value = '';
+  this.style.display = 'none';
+  period = 'all';
+  document.querySelector('[data-period="all"]').classList.add('active');
+  render();
 });
 document.getElementById('search').addEventListener('input', render);
 document.getElementById('refreshBtn').addEventListener('click', load);
