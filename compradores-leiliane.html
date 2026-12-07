@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compradores — Leiliane Rocha</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #f6f3f8; color: #2b2135; }
+  header { background: linear-gradient(135deg, #5b2a86, #8e44ad); color: #fff; padding: 22px 18px 18px; }
+  header h1 { font-size: 22px; font-weight: 700; }
+  header p { font-size: 13px; opacity: .85; margin-top: 4px; }
+  .live { display: inline-block; background: #2ecc71; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kpi { background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 1px 4px rgba(60,30,90,.08); }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #8a7d99; font-weight: 700; }
+  .kpi .value { font-size: 24px; font-weight: 800; color: #5b2a86; margin-top: 4px; }
+  .kpi .sub { font-size: 12px; color: #8a7d99; margin-top: 2px; }
+  .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(60,30,90,.08); margin-bottom: 16px; }
+  .card h2 { font-size: 15px; color: #5b2a86; margin-bottom: 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filters select, .filters input { padding: 9px 10px; border: 1px solid #ddd3ea; border-radius: 8px; font-size: 14px; background: #fff; color: #2b2135; }
+  .filters input { flex: 1; min-width: 160px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 8px 6px; border-bottom: 2px solid #eee7f5; color: #8a7d99; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
+  td { padding: 9px 6px; border-bottom: 1px solid #f1ebf7; vertical-align: top; }
+  tr:hover td { background: #faf7fc; }
+  .status { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+  .st-paga { background: #e3f7ec; color: #1e7d46; }
+  .st-pendente { background: #fdf3d8; color: #8a6d1a; }
+  .st-neg { background: #fdeaea; color: #b03030; }
+  .st-outro { background: #eee; color: #666; }
+  .rank-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f1ebf7; }
+  .rank-row:last-child { border-bottom: none; }
+  .rank-name { flex: 1; font-size: 13px; font-weight: 600; word-break: break-word; }
+  .rank-bar { height: 8px; background: #eee7f5; border-radius: 6px; flex: 2; overflow: hidden; }
+  .rank-bar > div { height: 100%; background: linear-gradient(90deg, #8e44ad, #5b2a86); border-radius: 6px; }
+  .rank-num { font-size: 13px; font-weight: 700; color: #5b2a86; white-space: nowrap; }
+  .rank-rev { font-size: 12px; color: #8a7d99; white-space: nowrap; min-width: 76px; text-align: right; }
+  a.wa { color: #1e7d46; text-decoration: none; font-weight: 600; }
+  .muted { color: #8a7d99; font-size: 12px; }
+  .empty { text-align: center; color: #8a7d99; padding: 26px 10px; font-size: 14px; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 640px) { .kpi .value { font-size: 20px; } header h1 { font-size: 19px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Compradores — Leiliane Rocha <span class="live">AO VIVO</span></h1>
+  <p>Livro (Eduzz) + Curso ESF (Hub.la) &nbsp;•&nbsp; <span id="updated">carregando…</span></p>
+</header>
+<div class="wrap">
+  <div class="kpis">
+    <div class="kpi"><div class="label">Vendas hoje</div><div class="value" id="kHoje">–</div><div class="sub">somente pagas</div></div>
+    <div class="kpi"><div class="label">Receita hoje</div><div class="value" id="kReceitaHoje">–</div><div class="sub">vendas pagas</div></div>
+    <div class="kpi"><div class="label">Vendas 7 dias</div><div class="value" id="k7d">–</div><div class="sub">somente pagas</div></div>
+    <div class="kpi"><div class="label">Receita total</div><div class="value" id="kTotal">–</div><div class="sub" id="kTotalSub">desde o início do painel</div></div>
+  </div>
+
+  <div class="card">
+    <h2>🏆 Criativos que mais venderam <span class="muted" id="rankPeriodo"></span></h2>
+    <div id="ranking"><div class="empty">Carregando…</div></div>
+  </div>
+
+  <div class="card">
+    <h2>🧾 Últimas vendas</h2>
+    <div class="filters">
+      <select id="fPeriodo">
+        <option value="hoje">Hoje</option>
+        <option value="7d" selected>Últimos 7 dias</option>
+        <option value="30d">Últimos 30 dias</option>
+        <option value="tudo">Tudo</option>
+      </select>
+      <select id="fProduto">
+        <option value="">Todos os produtos</option>
+        <option value="Livro">📚 Livro</option>
+        <option value="ESF">🎓 Curso ESF</option>
+      </select>
+      <input id="fBusca" type="search" placeholder="Buscar por nome ou e-mail…">
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>Data / hora</th><th>Produto</th><th>Comprador</th><th>Telefone</th><th>Valor</th><th>Status</th><th>Pagto</th><th>Campanha</th><th>Criativo</th>
+        </tr></thead>
+        <tbody id="tbody"><tr><td colspan="9" class="empty">Carregando…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="muted" id="count"></p>
+  </div>
+  <p class="muted" style="text-align:center">Painel interno — contém dados pessoais dos compradores. Não compartilhe o link publicamente.</p>
+</div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbzQM215HI--WwPKKXJgjMgFgqnyt_ZopyEla_NQDP4y18xaTOeETL1XCLX6la_UH_Nd/exec';
+let ALL = [];
+
+const fmtBRL = v => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function parseDate(s) {
+  if (!s) return null;
+  const d = new Date(String(s).replace(' ', 'T'));
+  return isNaN(d) ? null : d;
+}
+function fmtDT(s) {
+  const d = parseDate(s);
+  if (!d) return esc(s || '–');
+  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' +
+         d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+function prodKey(r) {
+  const p = (r.produto || '') + ' ' + (r.plataforma || '');
+  if (/esf|hub/i.test(p)) return 'ESF';
+  return 'Livro';
+}
+function prodLabel(r) { return prodKey(r) === 'ESF' ? '🎓 ESF' : '📚 Livro'; }
+function isPaga(r) { return /^paga$/i.test(String(r.status || '').trim()); }
+function statusClass(r) {
+  const s = String(r.status || '');
+  if (/^paga$/i.test(s)) return 'st-paga';
+  if (/pendente/i.test(s)) return 'st-pendente';
+  if (/reembol|chargeback/i.test(s)) return 'st-neg';
+  return 'st-outro';
+}
+function waLink(fone) {
+  let d = String(fone || '').replace(/\D/g, '');
+  if (!d) return '–';
+  if (d.length === 10 || d.length === 11) d = '55' + d;
+  return '<a class="wa" href="https://wa.me/' + d + '" target="_blank" rel="noopener">' + esc(fone) + '</a>';
+}
+function inPeriod(r, per) {
+  if (per === 'tudo') return true;
+  const d = parseDate(r.data_venda || r.recebido_em);
+  if (!d) return true;
+  const now = new Date();
+  const start = new Date(now);
+  if (per === 'hoje') { start.setHours(0, 0, 0, 0); return d >= start; }
+  const days = per === '7d' ? 7 : 30;
+  start.setDate(start.getDate() - (days - 1)); start.setHours(0, 0, 0, 0);
+  return d >= start;
+}
+
+function render() {
+  const per = document.getElementById('fPeriodo').value;
+  const prod = document.getElementById('fProduto').value;
+  const busca = document.getElementById('fBusca').value.trim().toLowerCase();
+
+  // KPIs (sempre sobre tudo, pagas)
+  const pagas = ALL.filter(isPaga);
+  const hoje = pagas.filter(r => inPeriod(r, 'hoje'));
+  const sete = pagas.filter(r => inPeriod(r, '7d'));
+  const sum = arr => arr.reduce((a, r) => a + (Number(r.valor) || 0), 0);
+  document.getElementById('kHoje').textContent = hoje.length;
+  document.getElementById('kReceitaHoje').textContent = fmtBRL(sum(hoje));
+  document.getElementById('k7d').textContent = sete.length;
+  document.getElementById('kTotal').textContent = fmtBRL(sum(pagas));
+
+  // Ranking de criativos (respeita o período escolhido)
+  const base = pagas.filter(r => inPeriod(r, per));
+  const byC = {};
+  base.forEach(r => {
+    const k = (r.utm_content || '').trim() || 'Sem UTM identificada';
+    byC[k] = byC[k] || { n: 0, rev: 0 };
+    byC[k].n++; byC[k].rev += Number(r.valor) || 0;
+  });
+  const rank = Object.entries(byC).sort((a, b) => b[1].n - a[1].n).slice(0, 10);
+  const max = rank.length ? rank[0][1].n : 0;
+  document.getElementById('rankPeriodo').textContent = '— ' + document.getElementById('fPeriodo').selectedOptions[0].text.toLowerCase() + ', vendas pagas';
+  document.getElementById('ranking').innerHTML = rank.length
+    ? rank.map(([k, v]) => '<div class="rank-row"><div class="rank-name">' + esc(k) + '</div><div class="rank-bar"><div style="width:' + Math.round(v.n / max * 100) + '%"></div></div><div class="rank-num">' + v.n + ' venda' + (v.n > 1 ? 's' : '') + '</div><div class="rank-rev">' + fmtBRL(v.rev) + '</div></div>').join('')
+    : '<div class="empty">Nenhuma venda paga no período.</div>';
+
+  // Tabela
+  const rows = ALL
+    .filter(r => inPeriod(r, per))
+    .filter(r => !prod || prodKey(r) === prod)
+    .filter(r => !busca || (String(r.nome || '').toLowerCase().includes(busca) || String(r.email || '').toLowerCase().includes(busca)))
+    .sort((a, b) => String(b.recebido_em || '').localeCompare(String(a.recebido_em || '')));
+  document.getElementById('tbody').innerHTML = rows.length ? rows.map(r =>
+    '<tr><td style="white-space:nowrap">' + fmtDT(r.data_venda || r.recebido_em) + '</td>' +
+    '<td>' + prodLabel(r) + '</td>' +
+    '<td><strong>' + esc(r.nome || '–') + '</strong><br><span class="muted">' + esc(r.email || '') + '</span></td>' +
+    '<td>' + waLink(r.telefone) + '</td>' +
+    '<td style="white-space:nowrap"><strong>' + fmtBRL(r.valor) + '</strong></td>' +
+    '<td><span class="status ' + statusClass(r) + '">' + esc(r.status || '–') + '</span></td>' +
+    '<td>' + esc(r.pagamento || '–') + '</td>' +
+    '<td>' + esc(r.utm_campaign || '–') + '</td>' +
+    '<td>' + esc(r.utm_content || '–') + '</td></tr>').join('')
+    : '<tr><td colspan="9" class="empty">Nenhuma venda encontrada com esses filtros.</td></tr>';
+  document.getElementById('count').textContent = rows.length + ' registro(s)';
+}
+
+async function load() {
+  try {
+    const res = await fetch(API, { cache: 'no-store' });
+    ALL = await res.json();
+    document.getElementById('updated').textContent = 'atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' • atualiza sozinho a cada 30s';
+    render();
+  } catch (e) {
+    document.getElementById('updated').textContent = 'erro ao atualizar — tentando de novo em 30s';
+  }
+}
+['fPeriodo', 'fProduto'].forEach(id => document.getElementById(id).addEventListener('change', render));
+document.getElementById('fBusca').addEventListener('input', render);
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>
