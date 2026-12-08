@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Leads — Clínica Dra. Andressa Migueis</title>
+<style>
+  :root{--bg:#f7f4ef;--card:#ffffff;--ink:#2b2620;--muted:#8a7f70;--gold:#b08d57;--gold-dark:#96754a;--line:#e8e0d2;--ok:#2e7d4f;--okbg:#e6f3ea}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);padding:20px 16px 48px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:18px}
+  h1{font-size:22px;font-weight:700;letter-spacing:.2px}
+  h1 span{color:var(--gold-dark)}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .upd{color:var(--muted);font-size:12px;text-align:right}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 3px rgba(60,45,20,.05)}
+  .card .label{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:6px}
+  .card .value{font-size:28px;font-weight:700}
+  .card .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .card .value.gold{color:var(--gold-dark)}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+  .filters input,.filters select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;color:var(--ink)}
+  .filters input{flex:1;min-width:220px}
+  .tablebox{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto;box-shadow:0 1px 3px rgba(60,45,20,.05)}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:820px}
+  th{text-align:left;padding:12px 14px;background:#fbf9f5;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:11px 14px;border-bottom:1px solid #f0eadd;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .nome{font-weight:600}
+  .small{color:var(--muted);font-size:12.5px}
+  .badge{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--okbg);color:var(--ok);font-size:12px;font-weight:600;white-space:nowrap}
+  a.wa{color:var(--ok);font-weight:600;text-decoration:none}
+  a.wa:hover{text-decoration:underline}
+  .empty{padding:34px;text-align:center;color:var(--muted)}
+  .err{padding:14px 16px;background:#fdecec;border:1px solid #f3c2c2;border-radius:10px;color:#8c2f2f;font-size:14px;margin-bottom:12px;display:none}
+  footer{margin-top:16px;color:var(--muted);font-size:12px;text-align:center}
+  @media(max-width:640px){.card .value{font-size:24px}h1{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Painel de Leads — <span>Clínica Dra. Andressa Migueis</span></h1>
+      <div class="sub">Campanha Google Ads · [CLÍNICA] — Pesquisa — Agendamento · Página amiacademy.com.br/clinica-am</div>
+    </div>
+    <div class="upd" id="upd">Carregando…</div>
+  </header>
+
+  <div class="err" id="err"></div>
+
+  <section class="cards">
+    <div class="card"><div class="label">Investimento (Google Ads)</div><div class="value gold" id="cGasto">—</div><div class="hint" id="cGastoHint">—</div></div>
+    <div class="card"><div class="label">Leads</div><div class="value" id="cLeads">—</div><div class="hint">Enviaram o formulário da página</div></div>
+    <div class="card"><div class="label">Foram pro WhatsApp</div><div class="value" id="cWhats">—</div><div class="hint" id="cWhatsHint">—</div></div>
+    <div class="card"><div class="label">Custo por lead</div><div class="value gold" id="cCpl">—</div><div class="hint">Investimento ÷ leads</div></div>
+  </section>
+
+  <div class="filters">
+    <input type="text" id="q" placeholder="Buscar por nome, e-mail, telefone ou palavra-chave…">
+    <select id="periodo">
+      <option value="todos">Todo o período</option>
+      <option value="hoje">Hoje</option>
+      <option value="7">Últimos 7 dias</option>
+      <option value="30">Últimos 30 dias</option>
+    </select>
+  </div>
+
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th>Data</th><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Mensagem</th><th>Origem (campanha / palavra-chave)</th><th>WhatsApp</th>
+      </tr></thead>
+      <tbody id="tbody"><tr><td colspan="7" class="empty">Carregando leads…</td></tr></tbody>
+    </table>
+  </div>
+
+  <footer>Leads capturados em tempo real a cada envio do formulário da página da clínica. O investimento é atualizado a partir do Google Ads.</footer>
+</div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbw1iGr_xviYRf2PqLjSYvOTkPIq5xKBtqG9T9tCWc1-QQt0pjjwhdmE0Kyhqg44mXZMDw/exec';
+let ALL = [], GASTO = 0, GASTO_EM = '';
+
+const fmtBRL = v => (Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function parseData(s){ // "dd/MM/yyyy HH:mm"
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/.exec(s||'');
+  if(!m) return null;
+  return new Date(+m[3], +m[2]-1, +m[1], +(m[4]||0), +(m[5]||0));
+}
+function fmtFone(p){
+  const d = String(p||'').replace(/\D/g,'');
+  if(d.startsWith('55') && (d.length===13||d.length===12)){
+    const dd=d.slice(2,4), rest=d.slice(4);
+    return rest.length===9 ? `+55 (${dd}) ${rest.slice(0,5)}-${rest.slice(5)}` : `+55 (${dd}) ${rest.slice(0,4)}-${rest.slice(4)}`;
+  }
+  return String(p||'');
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function render(){
+  const leads = ALL;
+  const foram = leads.filter(l => String(l.foi_whats).toLowerCase().startsWith('sim')).length;
+  document.getElementById('cGasto').textContent = fmtBRL(GASTO);
+  document.getElementById('cGastoHint').textContent = GASTO_EM ? ('Atualizado em ' + GASTO_EM) : 'Aguardando primeira atualização';
+  document.getElementById('cLeads').textContent = leads.length;
+  document.getElementById('cWhats').textContent = foram;
+  document.getElementById('cWhatsHint').textContent = leads.length ? (Math.round(foram/leads.length*100) + '% dos leads') : '—';
+  document.getElementById('cCpl').textContent = (GASTO>0 && leads.length) ? fmtBRL(GASTO/leads.length) : '—';
+
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const per = document.getElementById('periodo').value;
+  const now = new Date(); now.setHours(0,0,0,0);
+  const rows = leads.filter(l => {
+    if(per !== 'todos'){
+      const d = parseData(l.data); if(!d) return false;
+      const day = new Date(d); day.setHours(0,0,0,0);
+      const diff = Math.floor((now - day)/86400000);
+      if(per === 'hoje' && diff !== 0) return false;
+      if(per === '7' && (diff < 0 || diff > 6)) return false;
+      if(per === '30' && (diff < 0 || diff > 29)) return false;
+    }
+    if(q){
+      const hay = [l.nome,l.email,l.whatsapp,l.mensagem,l.utm_campaign,l.utm_term,l.utm_source].join(' ').toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  }).slice().reverse();
+
+  const tb = document.getElementById('tbody');
+  if(!rows.length){ tb.innerHTML = '<tr><td colspan="7" class="empty">Nenhum lead encontrado.</td></tr>'; return; }
+  tb.innerHTML = rows.map(l => {
+    const fone = String(l.whatsapp||'').replace(/\D/g,'');
+    const origem = [l.utm_campaign, l.utm_term].filter(Boolean).join(' · ') || (l.utm_source || '—');
+    return `<tr>
+      <td style="white-space:nowrap">${esc(l.data)}</td>
+      <td class="nome">${esc(l.nome)}</td>
+      <td>${esc(l.email)}</td>
+      <td>${fone ? `<a class="wa" href="https://wa.me/${fone}" target="_blank" rel="noopener">${esc(fmtFone(l.whatsapp))}</a>` : '—'}</td>
+      <td class="small">${esc(l.mensagem) || '—'}</td>
+      <td class="small">${esc(origem)}</td>
+      <td><span class="badge">Foi pro WhatsApp</span></td>
+    </tr>`;
+  }).join('');
+}
+
+async function load(){
+  const err = document.getElementById('err');
+  try{
+    const r = await fetch(API, {cache:'no-store'});
+    const j = await r.json();
+    ALL = j.leads || [];
+    GASTO = Number(j.gasto_total) || 0;
+    GASTO_EM = j.gasto_atualizado_em || '';
+    err.style.display = 'none';
+    document.getElementById('upd').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) + ' · ' + ALL.length + ' lead(s)';
+    render();
+  }catch(e){
+    err.textContent = 'Não foi possível carregar os dados agora. Tentando novamente em instantes…';
+    err.style.display = 'block';
+  }
+}
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('periodo').addEventListener('change', render);
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
