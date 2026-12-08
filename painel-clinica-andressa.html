@@ -53,9 +53,9 @@
 
   <section class="cards">
     <div class="card"><div class="label">Investimento (Google Ads)</div><div class="value gold" id="cGasto">—</div><div class="hint" id="cGastoHint">—</div></div>
-    <div class="card"><div class="label">Leads</div><div class="value" id="cLeads">—</div><div class="hint">Enviaram o formulário da página</div></div>
+    <div class="card"><div class="label">Leads</div><div class="value" id="cLeads">—</div><div class="hint" id="cLeadsHint">Enviaram o formulário da página</div></div>
     <div class="card"><div class="label">Foram pro WhatsApp</div><div class="value" id="cWhats">—</div><div class="hint" id="cWhatsHint">—</div></div>
-    <div class="card"><div class="label">Custo por lead</div><div class="value gold" id="cCpl">—</div><div class="hint">Investimento ÷ leads</div></div>
+    <div class="card"><div class="label">Custo por lead</div><div class="value gold" id="cCpl">—</div><div class="hint">Investimento total ÷ total de leads</div></div>
   </section>
 
   <div class="filters">
@@ -66,6 +66,7 @@
       <option value="7">Últimos 7 dias</option>
       <option value="30">Últimos 30 dias</option>
     </select>
+    <input type="date" id="dia" title="Filtrar por um dia específico" style="flex:0 1 190px;min-width:160px">
   </div>
 
   <div class="tablebox">
@@ -101,27 +102,38 @@ function fmtFone(p){
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 function render(){
-  const leads = ALL;
-  const foram = leads.filter(l => String(l.foi_whats).toLowerCase().startsWith('sim')).length;
+  const per = document.getElementById('periodo').value;
+  const diaVal = document.getElementById('dia').value; // yyyy-mm-dd ou ''
+  const now = new Date(); now.setHours(0,0,0,0);
+  let diaDate = null, diaLabel = '';
+  if(diaVal){
+    const p = diaVal.split('-');
+    diaDate = new Date(+p[0], +p[1]-1, +p[2]);
+    diaLabel = 'no dia ' + String(p[2]).padStart(2,'0') + '/' + String(p[1]).padStart(2,'0') + '/' + p[0];
+  }
+  const inFilter = l => {
+    const d = parseData(l.data); if(!d) return false;
+    const day = new Date(d); day.setHours(0,0,0,0);
+    if(diaDate) return day.getTime() === diaDate.getTime();
+    if(per === 'todos') return true;
+    const diff = Math.floor((now - day)/86400000);
+    if(per === 'hoje') return diff === 0;
+    if(per === '7') return diff >= 0 && diff <= 6;
+    if(per === '30') return diff >= 0 && diff <= 29;
+    return true;
+  };
+  const base = ALL.filter(inFilter);
+  const foram = base.filter(l => String(l.foi_whats).toLowerCase().startsWith('sim')).length;
+  const filtroTxt = diaLabel || (per === 'hoje' ? 'hoje' : per === '7' ? 'nos últimos 7 dias' : per === '30' ? 'nos últimos 30 dias' : 'em todo o período');
   document.getElementById('cGasto').textContent = fmtBRL(GASTO);
   document.getElementById('cGastoHint').textContent = GASTO_EM ? ('Atualizado em ' + GASTO_EM) : 'Aguardando primeira atualização';
-  document.getElementById('cLeads').textContent = leads.length;
-  document.getElementById('cWhats').textContent = foram;
-  document.getElementById('cWhatsHint').textContent = leads.length ? (Math.round(foram/leads.length*100) + '% dos leads') : '—';
-  document.getElementById('cCpl').textContent = (GASTO>0 && leads.length) ? fmtBRL(GASTO/leads.length) : '—';
+  document.getElementById('cLeads').textContent = base.length;
+  document.getElementById('cLeadsHint').textContent = 'Enviaram o formulário ' + filtroTxt;  document.getElementById('cWhats').textContent = foram;
+  document.getElementById('cWhatsHint').textContent = base.length ? (Math.round(foram/base.length*100) + '% dos leads ' + filtroTxt) : '—';
+  document.getElementById('cCpl').textContent = (GASTO>0 && ALL.length) ? fmtBRL(GASTO/ALL.length) : '—';
 
   const q = document.getElementById('q').value.trim().toLowerCase();
-  const per = document.getElementById('periodo').value;
-  const now = new Date(); now.setHours(0,0,0,0);
-  const rows = leads.filter(l => {
-    if(per !== 'todos'){
-      const d = parseData(l.data); if(!d) return false;
-      const day = new Date(d); day.setHours(0,0,0,0);
-      const diff = Math.floor((now - day)/86400000);
-      if(per === 'hoje' && diff !== 0) return false;
-      if(per === '7' && (diff < 0 || diff > 6)) return false;
-      if(per === '30' && (diff < 0 || diff > 29)) return false;
-    }
+  const rows = base.filter(l => {
     if(q){
       const hay = [l.nome,l.email,l.whatsapp,l.mensagem,l.utm_campaign,l.utm_term,l.utm_source].join(' ').toLowerCase();
       if(!hay.includes(q)) return false;
@@ -163,7 +175,8 @@ async function load(){
   }
 }
 document.getElementById('q').addEventListener('input', render);
-document.getElementById('periodo').addEventListener('change', render);
+document.getElementById('periodo').addEventListener('change', () => { document.getElementById('dia').value = ''; render(); });
+document.getElementById('dia').addEventListener('change', render);
 load();
 setInterval(load, 60000);
 </script>
