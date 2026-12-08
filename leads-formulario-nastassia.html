@@ -54,7 +54,7 @@
 <div class="wrap">
   <header>
     <h1>📋 Painel de Leads — Formulário Nastassia</h1>
-    <div class="sub">Leads capturados pelos formulários das campanhas, com campanha, conjunto e anúncio de origem. Atualizado em 07/12/2026 23:12.</div>
+    <div class="sub">Leads capturados pelos formulários das campanhas, com campanha, conjunto e anúncio de origem. Atualizado em 07/12/2026 23:15.</div>
   </header>
 
   <div class="kpis">
@@ -84,7 +84,6 @@
       <thead><tr>
         <th>Data/hora</th><th>Nome</th><th>Telefone</th><th>E-mail</th>
         <th>Campanha</th><th>Conjunto</th><th>Anúncio</th><th>Plataforma</th>
-        <th>Investimento</th><th>Prontidão</th><th>Experiência</th><th>Objetivo</th>
       </tr></thead>
       <tbody id="tbody"></tbody>
     </table>
@@ -149,8 +148,7 @@ function render() {
     var telHtml = l.tel_digits ? '<a href="https://wa.me/' + l.tel_digits + '" target="_blank" rel="noopener">' + esc(l.telefone) + '</a>' : esc(l.telefone);
     function tc(v) { return '<td class="trunc" title="' + esc(v || '') + '">' + label(v) + '</td>'; }
     return '<tr><td style="white-space:nowrap">' + esc(l.data) + '</td><td>' + label(l.nome) + '</td><td style="white-space:nowrap">' + telHtml + '</td><td>' + label(l.email) + '</td>' +
-      tc(l.campanha) + tc(l.conjunto) + tc(l.anuncio) + '<td>' + label(l.plataforma) + '</td>' +
-      tc(l.investimento) + tc(l.prontidao) + tc(l.experiencia) + tc(l.objetivo) + '</tr>';
+      tc(l.campanha) + tc(l.conjunto) + tc(l.anuncio) + '<td>' + label(l.plataforma) + '</td></tr>';
   }).join('');
   document.getElementById('cards').innerHTML = rows.map(function (l) {
     var telHtml = l.tel_digits ? '<a href="https://wa.me/' + l.tel_digits + '" target="_blank" rel="noopener">' + esc(l.telefone) + '</a>' : esc(l.telefone);
@@ -158,10 +156,9 @@ function render() {
     return '<div class="lead-card"><div class="top"><span class="nome">' + label(l.nome) + '</span><span class="data">' + esc(l.data) + '</span></div>' +
       '<div class="linha">' + telHtml + (l.email ? ' · ' + esc(l.email) : '') + '</div>' +
       ln('Campanha', l.campanha) + ln('Conjunto', l.conjunto) + ln('Anúncio', l.anuncio) +
-      ln('Investimento', l.investimento) + ln('Prontidão', l.prontidao) + ln('Experiência', l.experiencia) + ln('Objetivo', l.objetivo) +
       '</div>';
   }).join('');
-  document.getElementById('status').textContent = rows.length + ' lead(s) no filtro — base com ' + ALL.length + ' leads, atualizado em 07/12/2026 23:12.';
+  document.getElementById('status').textContent = rows.length + ' lead(s) no filtro — base com ' + ALL.length + ' leads, atualizado em 07/12/2026 23:15.';
 }
 document.querySelectorAll('[data-period]').forEach(function (b) {
   b.addEventListener('click', function () {
