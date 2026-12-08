@@ -54,19 +54,13 @@
 <div class="wrap">
   <header>
     <h1>📋 Painel de Leads — Formulário Nastassia</h1>
-    <div class="sub">Leads capturados pelos formulários das campanhas, com campanha, conjunto e anúncio de origem. Atualizado em 07/12/2026 23:15.</div>
+    <div class="sub">Leads capturados pelos formulários das campanhas, com campanha, conjunto e anúncio de origem. Atualizado em 07/12/2026 23:19.</div>
   </header>
 
   <div class="kpis">
     <div class="kpi"><div class="label">Total de leads</div><div class="value" id="kTotal">—</div></div>
     <div class="kpi"><div class="label">Leads hoje</div><div class="value" id="kHoje">—</div></div>
     <div class="kpi"><div class="label">Últimos 7 dias</div><div class="value" id="k7">—</div></div>
-  </div>
-
-  <div class="cols">
-    <div class="card"><h2>Leads por campanha</h2><div id="rankCampanha"></div></div>
-    <div class="card"><h2>Leads por conjunto</h2><div id="rankConjunto"></div></div>
-    <div class="card"><h2>Leads por anúncio</h2><div id="rankAnuncio"></div></div>
   </div>
 
   <div class="filters">
@@ -139,9 +133,6 @@ function render() {
   document.getElementById('kHoje').textContent = ALL.filter(function (l) { return l.dia === t; }).length;
   document.getElementById('k7').textContent = ALL.filter(function (l) { var b = period; period = '7'; var r = inPeriod(l); period = b; return r; }).length;
   var rows = filtered();
-  renderRanking(document.getElementById('rankCampanha'), ranking(rows, 'campanha'));
-  renderRanking(document.getElementById('rankConjunto'), ranking(rows, 'conjunto'));
-  renderRanking(document.getElementById('rankAnuncio'), ranking(rows, 'anuncio'));
   var tbody = document.getElementById('tbody');
   document.getElementById('emptyState').style.display = rows.length ? 'none' : 'block';
   tbody.innerHTML = rows.map(function (l) {
@@ -158,7 +149,7 @@ function render() {
       ln('Campanha', l.campanha) + ln('Conjunto', l.conjunto) + ln('Anúncio', l.anuncio) +
       '</div>';
   }).join('');
-  document.getElementById('status').textContent = rows.length + ' lead(s) no filtro — base com ' + ALL.length + ' leads, atualizado em 07/12/2026 23:15.';
+  document.getElementById('status').textContent = rows.length + ' lead(s) no filtro — base com ' + ALL.length + ' leads, atualizado em 07/12/2026 23:19.';
 }
 document.querySelectorAll('[data-period]').forEach(function (b) {
   b.addEventListener('click', function () {
