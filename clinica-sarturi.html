@@ -535,6 +535,23 @@ footer p{font-size:.93rem;margin-bottom:6px}
     var origem = [utm("utm_source"), utm("utm_medium"), utm("utm_campaign")].filter(Boolean).join(" / ");
     if(origem) linhas.push("Origem: " + origem);
     var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(linhas.join("\n"));
+    // Registra o lead no painel (planilha) antes de abrir o WhatsApp
+    try {
+      var dadosPainel = new URLSearchParams({
+        nome: nome,
+        whatsapp: fone,
+        procedimento: interesse || "",
+        utm_source: utm("utm_source"),
+        utm_medium: utm("utm_medium"),
+        utm_campaign: utm("utm_campaign"),
+        utm_term: utm("utm_term"),
+        utm_content: utm("utm_content"),
+        whats: "Sim"
+      });
+      var API_PAINEL = "https://script.google.com/macros/s/AKfycbylVvgMaSSwR9BLK2o2mf0crMPRFwplnenh_pFEuXSTtONAU-xV55o-DEUbhGWdoZBB/exec";
+      if (navigator.sendBeacon) { navigator.sendBeacon(API_PAINEL, dadosPainel); }
+      else { fetch(API_PAINEL, { method: "POST", body: dadosPainel, keepalive: true, mode: "no-cors" }); }
+    } catch(err) {}
     window.open(url, "_blank");
   });
 
