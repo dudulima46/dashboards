@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Dashboard — Conversa Íntima · Eliane Melo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6f2;--surface:#fff;--text:#2a2320;--dim:#8a7d74;--border:#e7ddd2;--dark:#7a1e2b;--accent:#7a1e2b;--teal:#0e7c66}
+@media(prefers-color-scheme:dark){:root{--bg:#171110;--surface:#221a18;--text:#f3ece7;--dim:#a89890;--border:#3a2d29;--dark:#5c1622;--accent:#e58a96;--teal:#3ec9a7}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+body::before{content:"";display:block;height:6px;background:var(--dark)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+.top{padding-top:26px;border-bottom:3px solid var(--text);padding-bottom:18px}
+.eyebrow{display:inline-block;font-family:Archivo,sans-serif;font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--dark);padding:7px 10px;border-radius:4px}
+h1{font-family:Archivo,sans-serif;font-size:38px;line-height:.98;font-weight:900;text-transform:uppercase;margin:14px 0 8px}
+.sub{font-size:13.5px;color:var(--dim);line-height:1.55;margin:0;font-weight:500}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:22px 0 4px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.filters label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:6px}
+.filters select,.filters input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)}
+.filters button{font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border:1px solid var(--border);border-radius:6px;background:var(--dark);color:#fff;cursor:pointer}
+.period-label{font-size:13px;color:var(--dim);font-weight:600;margin:10px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px}
+.card small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.card strong{font-family:Archivo,sans-serif;font-size:25px;font-weight:900}
+.card span{display:block;font-size:12px;color:var(--dim);margin-top:4px}
+h2{font-family:Archivo,sans-serif;font-size:20px;font-weight:900;text-transform:uppercase;margin:30px 0 12px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--border)}
+th{background:var(--dark);color:#fff;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+td:first-child,th:first-child{text-align:left}
+.bar-row{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:12.5px}
+.bar-date{width:110px;font-weight:700}
+.bar-track{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:5px}
+.bar{height:10px;border-radius:4px;margin:3px 0}
+.bar.spend{background:var(--accent)}.bar.sales{background:var(--teal)}
+.bar-val{width:210px;color:var(--dim);font-weight:600}
+.legend{font-size:12px;color:var(--dim);margin-top:6px}
+.note{margin-top:18px;border:1px solid var(--border);border-left:5px solid var(--accent);background:var(--surface);border-radius:6px;padding:14px 16px;font-size:13px;line-height:1.6}
+footer{margin-top:34px;font-size:12px;color:var(--dim)}
+.scroll{overflow-x:auto}
+a{color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="eyebrow">Meta Ads · Eliane Melo</span>
+    <h1>Conversa Íntima</h1>
+    <p class="sub">Dashboard das campanhas ativas de vendas do livro Conversa Íntima (páginas F e G), a partir de 09/12/2026. Atualizado em 09/12/2026 às 20:57 — o dia de hoje entra como parcial.</p>
+  </div>
+
+  <div class="filters">
+    <div>
+      <label for="periodo">Período</label>
+      <select id="periodo">
+        <option value="all">Desde o início (09/12)</option>
+        <option value="today">Hoje (parcial)</option>
+        <option value="7d">Últimos 7 dias</option>
+        <option value="30d">Últimos 30 dias</option>
+        <option value="day">Um dia específico →</option>
+      </select>
+    </div>
+    <div>
+      <label for="dia">Dia específico</label>
+      <input type="date" id="dia" min="2026-12-09"/>
+    </div>
+    <button id="limpar" type="button">Limpar filtro</button>
+  </div>
+  <p class="period-label" id="period-label"></p>
+
+  <div class="cards" id="cards"></div>
+
+  <h2>Gasto × vendas por dia</h2>
+  <div id="bars"></div>
+  <p class="legend">Vinho = gasto no dia · Verde = receita atribuída no dia (valores ao lado: gasto → receita).</p>
+
+  <h2>Por dia</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Dia</th><th>Gasto</th><th>Impressões</th><th>Alcance</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>CPM</th><th>Compras</th><th>Custo/compra</th><th>Receita</th><th>ROAS</th></tr></thead>
+    <tbody id="daily-body"></tbody>
+  </table></div>
+
+  <h2>Por campanha</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Campanha</th><th>Gasto</th><th>Impressões</th><th>Alcance</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>CPM</th><th>Compras</th><th>Custo/compra</th><th>Receita</th><th>ROAS</th></tr></thead>
+    <tbody id="camp-body"></tbody>
+  </table></div>
+
+  <h2>Anúncios</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Anúncio</th><th>Campanha</th><th>Gasto</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>Compras</th><th>Custo/compra</th><th>Receita</th><th>ROAS</th><th>Prévia</th></tr></thead>
+    <tbody id="ads-body"></tbody>
+  </table></div>
+  <p class="legend">Anúncios ordenados por gasto. Os valores dos anúncios são de hoje / desde o início (as campanhas começaram em 09/12).</p>
+
+  <div class="note" id="note"></div>
+  <footer>Conta: CA - Secundaria (Campanhas) — BM Secundaria - Laço & Soma (Meta Ads) · Fonte: Gerenciador de Anúncios da Meta · Dashboard gerado em 09/12/2026 às 20:57</footer>
+</div>
+<script>
+const D = {"generated_at": "2026-12-09T20:54:00-03:00", "start_date": "2026-12-09", "account": "CA - Secundaria (Campanhas) — BM Secundaria - Laço & Soma (Meta Ads)", "product": "Livro Conversa Íntima — Eliane Melo", "campaigns": [{"key": "F", "id": "120252336342810749", "name": "[LIVRO CONVERSA] [PURCHASE] [LOOKALIKE NOVOS] - Página F", "short": "Página F", "type": "Vendas — Compras · 1 conjunto (9 lookalikes) · página /livro-conversa-intima-f/", "budget_day": 200.0, "start": "2026-12-09", "status": "Ativa — Em aprendizado"}, {"key": "G", "id": "120252336414180749", "name": "[LIVRO CONVERSA] [PURCHASE] [LOOKALIKE NOVOS] — G", "short": "Página G", "type": "Vendas — Compras · 1 conjunto (9 lookalikes) · página /livro-conversa-intima-g/", "budget_day": 200.0, "start": "2026-12-09", "status": "Ativa — Em aprendizado"}], "daily_total": [{"date": "2026-12-09", "spend": 335.47, "impressions": 6056, "reach": 4837, "clicks": 124, "purchases": 5, "revenue": 485.0}], "daily_by_camp": {"F": [{"date": "2026-12-09", "spend": 160.25, "impressions": 2863, "reach": 2349, "clicks": 48, "purchases": 2, "revenue": 194.0}], "G": [{"date": "2026-12-09", "spend": 175.22, "impressions": 3193, "reach": 2781, "clicks": 76, "purchases": 3, "revenue": 291.0}]}, "ads": [{"camp": "G", "name": "LIVRO CONVERSA INTIMA JULHO 04", "spend": 155.48, "impressions": 2826, "clicks": 68, "purchases": 3, "revenue": 291.0, "preview": "https://fb.me/adspreview/facebook/2A2bHte1ATKnXZ8"}, {"camp": "F", "name": "LIVRO CONVERSA INTIMA JULHO 04", "spend": 103.23, "impressions": 1611, "clicks": 32, "purchases": 0, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/1XAbGaiNqVkhGXf"}, {"camp": "F", "name": "LIVRO CONVERSA INTIMA JULHO 06", "spend": 48.52, "impressions": 1054, "clicks": 14, "purchases": 2, "revenue": 194.0, "preview": "https://fb.me/adspreview/facebook/2HIPkqfq5w8qcZA"}, {"camp": "G", "name": "LIVRO CONVERSA INTIMA JULHO 01", "spend": 18.62, "impressions": 320, "clicks": 5, "purchases": 0, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/1SJvjl6Sv8gIUOI"}, {"camp": "F", "name": "LIVRO CONVERSA INTIMA JULHO 03", "spend": 8.08, "impressions": 179, "clicks": 2, "purchases": 0, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/22d72lO7R0sReaG"}, {"camp": "G", "name": "LIVRO CONVERSA INTIMA JULHO 06", "spend": 1.07, "impressions": 35, "clicks": 1, "purchases": 0, "revenue": 0.0, "preview": ""}, {"camp": "F", "name": "LIVRO CONVERSA INTIMA JULHO 01", "spend": 0.42, "impressions": 13, "clicks": 0, "purchases": 0, "revenue": 0.0, "preview": ""}, {"camp": "G", "name": "LIVRO CONVERSA INTIMA JULHO 03", "spend": 0.05, "impressions": 12, "clicks": 0, "purchases": 0, "revenue": 0.0, "preview": ""}], "note": "As duas campanhas começaram em 09/12/2026 — por isso o histórico tem 1 dia por enquanto e os períodos de 7 e 30 dias mostram os mesmos valores de hoje. Os dados de hoje são parciais, coletados às 20:54 (Brasília)."};
+const fmtBRL = v => v==null ? "—" : v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fmtN = v => v==null ? "—" : v.toLocaleString('pt-BR');
+const fmtX = v => v==null ? "—" : v.toFixed(2).replace('.',',');
+const fmtPct = v => v==null ? "—" : v.toFixed(2).replace('.',',')+'%';
+function agg(rows){
+  const t = rows.reduce((a,r)=>({spend:a.spend+r.spend, impressions:a.impressions+r.impressions, reach:a.reach+r.reach, clicks:a.clicks+r.clicks, purchases:a.purchases+r.purchases, revenue:a.revenue+r.revenue}), {spend:0,impressions:0,reach:0,clicks:0,purchases:0,revenue:0});
+  t.ctr = t.impressions? t.clicks/t.impressions*100 : null;
+  t.cpc = t.clicks? t.spend/t.clicks : null;
+  t.cpm = t.impressions? t.spend/t.impressions*1000 : null;
+  t.cpa = t.purchases? t.spend/t.purchases : null;
+  t.roas = t.spend? t.revenue/t.spend : null;
+  return t;
+}
+function inPeriod(dateStr){
+  const mode = document.getElementById('periodo').value;
+  const today = D.daily_total.length? D.daily_total[D.daily_total.length-1].date : null;
+  if(mode==='all') return true;
+  if(mode==='today') return dateStr===today;
+  if(mode==='day'){ const d=document.getElementById('dia').value; return d? dateStr===d : true; }
+  if(mode==='7d'||mode==='30d'){
+    const days = mode==='7d'?7:30; if(!today) return true;
+    const end = new Date(today+'T12:00:00'); const start = new Date(end); start.setDate(start.getDate()-(days-1));
+    const d = new Date(dateStr+'T12:00:00'); return d>=start && d<=end;
+  }
+  return true;
+}
+function render(){
+  const rows = D.daily_total.filter(r=>inPeriod(r.date));
+  const t = agg(rows);
+  const cards = [
+    ['Investimento', fmtBRL(t.spend), ''],
+    ['Compras', fmtN(t.purchases), ''],
+    ['Custo por compra', fmtBRL(t.cpa), ''],
+    ['Receita', fmtBRL(t.revenue), ''],
+    ['ROAS', fmtX(t.roas), ''],
+    ['Impressões', fmtN(t.impressions), ''],
+    ['Alcance', fmtN(t.reach), ''],
+    ['Cliques no link', fmtN(t.clicks), ''],
+    ['CTR (link)', fmtPct(t.ctr), ''],
+    ['CPC (link)', fmtBRL(t.cpc), ''],
+    ['CPM', fmtBRL(t.cpm), '']
+  ];
+  document.getElementById('cards').innerHTML = cards.map(c=>`<div class="card"><small>${c[0]}</small><strong>${c[1]}</strong><span>${c[2]}</span></div>`).join('');
+  const modeTxt = {'all':'Desde o início','today':'Hoje (parcial)','7d':'Últimos 7 dias','30d':'Últimos 30 dias','day':'Dia específico'}[document.getElementById('periodo').value];
+  document.getElementById('period-label').textContent = 'Período: '+modeTxt+' · '+rows.length+' dia(s) com dados';
+  const maxV = Math.max(1, ...rows.map(r=>Math.max(r.spend, r.revenue)));
+  document.getElementById('bars').innerHTML = rows.slice().reverse().map(r=>`<div class="bar-row"><div class="bar-date">${r.date.split('-').reverse().join('/')}</div><div class="bar-track"><div class="bar spend" style="width:${(r.spend/maxV*100).toFixed(1)}%"></div><div class="bar sales" style="width:${(r.revenue/maxV*100).toFixed(1)}%"></div></div><div class="bar-val">${fmtBRL(r.spend)} → ${fmtBRL(r.revenue)}</div></div>`).join('') || '<p class="legend">Sem dados no período.</p>';
+  document.getElementById('daily-body').innerHTML = rows.slice().reverse().map(r=>{ const a=agg([r]); return `<tr><td>${r.date.split('-').reverse().join('/')}</td><td>${fmtBRL(r.spend)}</td><td>${fmtN(r.impressions)}</td><td>${fmtN(r.reach)}</td><td>${fmtN(r.clicks)}</td><td>${fmtPct(a.ctr)}</td><td>${fmtBRL(a.cpc)}</td><td>${fmtBRL(a.cpm)}</td><td>${fmtN(r.purchases)}</td><td>${fmtBRL(a.cpa)}</td><td>${fmtBRL(r.revenue)}</td><td>${fmtX(a.roas)}</td></tr>`; }).join('');
+  document.getElementById('camp-body').innerHTML = D.campaigns.map(c=>{
+    const cr = (D.daily_by_camp[c.key]||[]).filter(r=>inPeriod(r.date)); const a = agg(cr);
+    return `<tr><td><strong>${c.short}</strong><br><span style="color:var(--dim);font-size:12px">${c.name}<br>${c.type}<br>Status: ${c.status}</span></td><td>${fmtBRL(a.spend)}</td><td>${fmtN(a.impressions)}</td><td>${fmtN(a.reach)}</td><td>${fmtN(a.clicks)}</td><td>${fmtPct(a.ctr)}</td><td>${fmtBRL(a.cpc)}</td><td>${fmtBRL(a.cpm)}</td><td>${fmtN(a.purchases)}</td><td>${fmtBRL(a.cpa)}</td><td>${fmtBRL(a.revenue)}</td><td>${fmtX(a.roas)}</td></tr>`;
+  }).join('');
+  document.getElementById('ads-body').innerHTML = D.ads.map(ad=>{
+    const ctr = ad.impressions? ad.clicks/ad.impressions*100 : null;
+    const cpc = ad.clicks? ad.spend/ad.clicks : null;
+    const cpa = ad.purchases? ad.spend/ad.purchases : null;
+    const roas = ad.spend? ad.revenue/ad.spend : null;
+    const campShort = (D.campaigns.find(c=>c.key===ad.camp)||{}).short || ad.camp;
+    const prev = ad.preview? `<a href="${ad.preview}" target="_blank" rel="noopener">Ver prévia</a>` : '—';
+    return `<tr><td>${ad.name}</td><td>${campShort}</td><td>${fmtBRL(ad.spend)}</td><td>${fmtN(ad.impressions)}</td><td>${fmtN(ad.clicks)}</td><td>${fmtPct(ctr)}</td><td>${fmtBRL(cpc)}</td><td>${fmtN(ad.purchases)}</td><td>${fmtBRL(cpa)}</td><td>${fmtBRL(ad.revenue)}</td><td>${fmtX(roas)}</td><td>${prev}</td></tr>`;
+  }).join('');
+  document.getElementById('note').textContent = D.note;
+}
+document.getElementById('periodo').addEventListener('change', render);
+document.getElementById('dia').addEventListener('change', ()=>{ document.getElementById('periodo').value='day'; render(); });
+document.getElementById('limpar').addEventListener('click', ()=>{ document.getElementById('periodo').value='all'; document.getElementById('dia').value=''; render(); });
+render();
+</script>
+</body>
+</html>
