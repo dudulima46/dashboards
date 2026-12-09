@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Leads — Clínica Sarturi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--laranja:#e07b39;--laranja2:#b35f14;--marrom:#4a2c14;--marrom2:#7a5a3a;--creme:#fdf8f1;--borda:#f0e2cd}
+  body{font-family:'Manrope',sans-serif;background:var(--creme);color:var(--marrom);padding:26px 16px 60px}
+  .wrap{max-width:1020px;margin:0 auto}
+  header.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  .logo-badge{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:8px 14px;font-family:'Fraunces',serif;font-weight:700;color:var(--laranja2);letter-spacing:.06em}
+  h1{font-family:'Fraunces',serif;font-size:1.7rem;color:var(--laranja2)}
+  .sub{color:var(--marrom2);font-size:.92rem;margin-bottom:22px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  .card{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(122,74,20,.07)}
+  .card .rot{font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--marrom2)}
+  .card .val{font-family:'Fraunces',serif;font-size:1.9rem;color:var(--laranja2);margin-top:4px}
+  .filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .filtros button{border:1.5px solid var(--borda);background:#fff;color:var(--marrom);font-family:inherit;font-weight:700;font-size:.88rem;padding:8px 16px;border-radius:999px;cursor:pointer}
+  .filtros button.ativo{background:var(--laranja);border-color:var(--laranja);color:#fff}
+  .filtros label{font-size:.85rem;font-weight:700;color:var(--marrom2);margin-left:6px}
+  .filtros input[type=date]{border:1.5px solid var(--borda);border-radius:10px;padding:7px 10px;font-family:inherit;font-size:.88rem;background:#fff;color:var(--marrom)}
+  .filtros .atualizar{margin-left:auto;background:var(--marrom);color:#fff;border-color:var(--marrom)}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--borda);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(122,74,20,.07)}
+  th{background:#fdeed9;text-align:left;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--marrom2);padding:12px 14px}
+  td{padding:11px 14px;border-top:1px solid var(--borda);font-size:.92rem;vertical-align:top}
+  td a{color:var(--laranja2);font-weight:700;text-decoration:none}
+  .vazio{text-align:center;color:var(--marrom2);padding:34px 10px}
+  .rodape{margin-top:14px;font-size:.8rem;color:var(--marrom2)}
+  @media(max-width:760px){.cards{grid-template-columns:1fr 1fr} th:nth-child(5),td:nth-child(5){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo-badge">CLÍNICA SARTURI</div>
+    <h1>Painel de Leads</h1>
+  </header>
+  <p class="sub">Leads da página de agendamento da Clínica Sarturi — atualiza ao vivo a cada abertura. <span id="atualizadoEm"></span></p>
+
+  <div class="cards">
+    <div class="card"><div class="rot">Investimento</div><div class="val" id="cInvest">R$ 0,00</div></div>
+    <div class="card"><div class="rot">Leads</div><div class="val" id="cLeads">0</div></div>
+    <div class="card"><div class="rot">Foram pro WhatsApp</div><div class="val" id="cWhats">0</div></div>
+    <div class="card"><div class="rot">Custo por lead</div><div class="val" id="cCpl">—</div></div>
+  </div>
+
+  <div class="filtros">
+    <button data-dias="0" class="ativo">Hoje</button>
+    <button data-dias="7">7 dias</button>
+    <button data-dias="30">30 dias</button>
+    <button data-dias="-1">Tudo</button>
+    <label for="diaEsp">Dia específico:</label>
+    <input type="date" id="diaEsp">
+    <button class="atualizar" id="btnAtualizar">↻ Atualizar</button>
+  </div>
+
+  <table>
+    <thead><tr><th>Data/Hora</th><th>Nome</th><th>WhatsApp</th><th>Procedimento</th><th>Campanha</th></tr></thead>
+    <tbody id="corpo"><tr><td colspan="5" class="vazio">Carregando leads…</td></tr></tbody>
+  </table>
+  <p class="rodape">Investimento é atualizado manualmente na planilha do painel. Custo por lead = investimento ÷ total de leads (geral, não muda com o filtro).</p>
+</div>
+
+<script>
+var API = "https://script.google.com/macros/s/AKfycbylVvgMaSSwR9BLK2o2mf0crMPRFwplnenh_pFEuXSTtONAU-xV55o-DEUbhGWdoZBB/exec";
+var TODOS = [], INVEST = 0, DIAS = 0;
+
+function fmtBRL(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function soDigitos(s){ return String(s||"").replace(/\D/g,""); }
+function mesmoDia(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
+
+function filtrados(){
+  var diaEsp = document.getElementById("diaEsp").value;
+  var agora = new Date();
+  return TODOS.filter(function(l){
+    var d = new Date(l.data);
+    if (isNaN(d)) return false;
+    if (diaEsp){
+      var partes = diaEsp.split("-");
+      var alvo = new Date(+partes[0], +partes[1]-1, +partes[2]);
+      return mesmoDia(d, alvo);
+    }
+    if (DIAS === -1) return true;
+    if (DIAS === 0) return mesmoDia(d, agora);
+    var limite = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() - (DIAS-1));
+    return d >= limite;
+  });
+}
+
+function render(){
+  var lista = filtrados().slice().sort(function(a,b){ return new Date(b.data) - new Date(a.data); });
+  document.getElementById("cInvest").textContent = fmtBRL(INVEST);
+  document.getElementById("cLeads").textContent = lista.length;
+  var whats = lista.filter(function(l){ return String(l.foi_whats||"").toLowerCase().indexOf("sim") === 0; }).length;
+  document.getElementById("cWhats").textContent = whats;
+  document.getElementById("cCpl").textContent = (INVEST > 0 && lista.length > 0) ? fmtBRL(INVEST / TODOS.length) : "—";
+  var corpo = document.getElementById("corpo");
+  if (!lista.length){ corpo.innerHTML = '<tr><td colspan="5" class="vazio">Nenhum lead neste período.</td></tr>'; return; }
+  corpo.innerHTML = lista.map(function(l){
+    var d = new Date(l.data);
+    var dataFmt = isNaN(d) ? String(l.data) : d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    var fone = soDigitos(l.whatsapp);
+    var link = fone ? '<a href="https://wa.me/55' + (fone.length>11 ? fone.slice(-11) : fone) + '" target="_blank" rel="noopener">' + l.whatsapp + '</a>' : (l.whatsapp || "—");
+    return "<tr><td>" + dataFmt + "</td><td>" + (l.nome || "—") + "</td><td>" + link + "</td><td>" + (l.procedimento || "—") + "</td><td>" + (l.utm_campaign || "—") + "</td></tr>";
+  }).join("");
+}
+
+function carregar(){
+  fetch(API).then(function(r){ return r.json(); }).then(function(j){
+    TODOS = j.leads || [];
+    INVEST = Number(j.investimento) || 0;
+    document.getElementById("atualizadoEm").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + ".";
+    render();
+  }).catch(function(){
+    document.getElementById("corpo").innerHTML = '<tr><td colspan="5" class="vazio">Não foi possível carregar agora. Toque em Atualizar.</td></tr>';
+  });
+}
+
+document.querySelectorAll(".filtros button[data-dias]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".filtros button[data-dias]").forEach(function(x){ x.classList.remove("ativo"); });
+    b.classList.add("ativo");
+    DIAS = +b.getAttribute("data-dias");
+    document.getElementById("diaEsp").value = "";
+    render();
+  });
+});
+document.getElementById("diaEsp").addEventListener("change", render);
+document.getElementById("btnAtualizar").addEventListener("click", carregar);
+carregar();
+</script>
+</body>
+</html>
