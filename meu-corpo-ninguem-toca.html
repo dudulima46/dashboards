@@ -16,7 +16,12 @@ body::before{content:"";display:block;height:6px;background:var(--dark)}
 .eyebrow{display:inline-block;font-family:Archivo,sans-serif;font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--dark);padding:7px 10px;border-radius:4px}
 h1{font-family:Archivo,sans-serif;font-size:40px;line-height:.95;font-weight:900;text-transform:uppercase;margin:14px 0 8px}
 .sub{font-size:13.5px;color:var(--dim);line-height:1.55;margin:0;font-weight:500}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:22px 0 4px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.filters label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:6px}
+.filters select,.filters input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)}
+.filters button{font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border:1px solid var(--border);border-radius:6px;background:var(--dark);color:#fff;cursor:pointer}
+.period-label{font-size:13px;color:var(--dim);font-weight:600;margin:10px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px}
 .card small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
 .card strong{font-family:Archivo,sans-serif;font-size:26px;font-weight:900}
@@ -28,11 +33,12 @@ th{background:var(--dark);color:#fff;font-size:11px;letter-spacing:.06em;text-tr
 td:first-child,th:first-child{text-align:left}
 .tag{background:var(--accent);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:3px;text-transform:uppercase}
 .bar-row{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:12.5px}
-.bar-date{width:92px;font-weight:700}
+.bar-row.dim{opacity:.35}
+.bar-date{width:110px;font-weight:700}
 .bar-track{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:5px}
 .bar{height:10px;border-radius:4px;margin:3px 0}
 .bar.spend{background:var(--accent)}.bar.sales{background:var(--teal)}
-.bar-val{width:190px;color:var(--dim);font-weight:600}
+.bar-val{width:200px;color:var(--dim);font-weight:600}
 .legend{font-size:12px;color:var(--dim);margin-top:6px}
 .note{margin-top:18px;border:1px solid var(--border);border-left:5px solid var(--accent);background:var(--surface);border-radius:6px;padding:14px 16px;font-size:13px;line-height:1.6}
 .empty{background:var(--surface);border:1px dashed var(--border);border-radius:8px;padding:22px;text-align:center;color:var(--dim);font-size:13.5px;line-height:1.6}
@@ -45,61 +51,111 @@ footer{margin-top:34px;font-size:12px;color:var(--dim)}
   <div class="top">
     <span class="eyebrow">Amazon Ads · MUCH EDITORA LTDA</span>
     <h1>Meu Corpo<br>Ninguém Toca</h1>
-    <p class="sub">Dashboard das campanhas Sponsored Products do livro, a partir de 04/12/2026. Atualizado em 09/12/2026 às 10:41 — hoje (09/12) entra como parcial.</p>
+    <p class="sub">Dashboard das campanhas Sponsored Products do livro, a partir de 04/12/2026. Atualizado em 09/12/2026 às 10:56 — o dia de hoje entra como parcial.</p>
   </div>
 
-  <div class="cards">
-    <div class="card"><small>Investimento · 04–08/12</small><strong>R$ 157,56</strong><span>32.983 impressões</span></div>
-    <div class="card"><small>Vendas · 04–08/12</small><strong>R$ 274,50</strong><span>5 compras atribuídas</span></div>
-    <div class="card"><small>ACOS · 04–08/12</small><strong>57,40%</strong><span>ROAS 1,74</span></div>
-    <div class="card"><small>Cliques · 04–08/12</small><strong>237</strong><span>CTR 0,72% · CPC R$ 0,66</span></div>
-    <div class="card"><small>Hoje · 09/12 parcial</small><strong>R$ 109,80</strong><span>R$ 18,50 gastos · 2 compras</span></div>
+  <div class="filters">
+    <div>
+      <label for="periodo">Período</label>
+      <select id="periodo">
+        <option value="all">Desde 04/12 (dias fechados)</option>
+        <option value="allplus">Desde 04/12 + hoje parcial</option>
+        <option value="day">Um dia específico →</option>
+      </select>
+    </div>
+    <div>
+      <label for="dia">Dia específico</label>
+      <input type="date" id="dia" min="2026-12-04"/>
+    </div>
+    <button id="limpar" type="button">Limpar filtro</button>
   </div>
+  <p class="period-label" id="period-label"></p>
+
+  <div class="cards" id="cards"></div>
 
   <h2>Gasto × vendas por dia</h2>
-  <div class="bar-row"><span class="bar-date">04/12</span>
-        <div class="bar-track"><div class="bar spend" style="width:13.2%"></div><div class="bar sales" style="width:0.0%"></div></div>
-        <span class="bar-val">R$ 7,35 → R$ 0,00</span></div>
-<div class="bar-row"><span class="bar-date">05/12</span>
-        <div class="bar-track"><div class="bar spend" style="width:34.5%"></div><div class="bar sales" style="width:100.0%"></div></div>
-        <span class="bar-val">R$ 19,25 → R$ 109,80</span></div>
-<div class="bar-row"><span class="bar-date">06/12</span>
-        <div class="bar-track"><div class="bar spend" style="width:54.3%"></div><div class="bar sales" style="width:50.0%"></div></div>
-        <span class="bar-val">R$ 30,34 → R$ 54,90</span></div>
-<div class="bar-row"><span class="bar-date">07/12</span>
-        <div class="bar-track"><div class="bar spend" style="width:80.2%"></div><div class="bar sales" style="width:50.0%"></div></div>
-        <span class="bar-val">R$ 44,79 → R$ 54,90</span></div>
-<div class="bar-row"><span class="bar-date">08/12</span>
-        <div class="bar-track"><div class="bar spend" style="width:100.0%"></div><div class="bar sales" style="width:50.0%"></div></div>
-        <span class="bar-val">R$ 55,83 → R$ 54,90</span></div>
-<div class="bar-row"><span class="bar-date">09/12 (parcial)</span>
-        <div class="bar-track"><div class="bar spend" style="width:33.1%"></div><div class="bar sales" style="width:100.0%"></div></div>
-        <span class="bar-val">R$ 18,50 → R$ 109,80</span></div>
+  <div id="bars"></div>
   <p class="legend">Laranja = gasto no dia · Azul = vendas atribuídas no dia (valores ao lado: gasto → vendas).</p>
 
   <h2>Por dia</h2>
   <div class="scroll"><table>
-    <tr><th>Dia</th><th>Gasto</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>Compras</th><th>Vendas</th><th>ACOS</th><th>ROAS</th></tr>
-    <tr><td>09/12/2026 <span class="tag">parcial</span></td><td>R$ 18,50</td><td>2.782</td><td>22</td><td>0,79%</td><td>R$ 0,84</td><td>2</td><td>R$ 109,80</td><td>16,85%</td><td>5,94</td></tr>
-<tr><td>08/12/2026</td><td>R$ 55,83</td><td>13.821</td><td>78</td><td>0,56%</td><td>R$ 0,72</td><td>1</td><td>R$ 54,90</td><td>101,69%</td><td>0,98</td></tr>
-<tr><td>07/12/2026</td><td>R$ 44,79</td><td>8.689</td><td>69</td><td>0,79%</td><td>R$ 0,65</td><td>1</td><td>R$ 54,90</td><td>81,58%</td><td>1,23</td></tr>
-<tr><td>06/12/2026</td><td>R$ 30,34</td><td>6.119</td><td>53</td><td>0,87%</td><td>R$ 0,57</td><td>1</td><td>R$ 54,90</td><td>55,26%</td><td>1,81</td></tr>
-<tr><td>05/12/2026</td><td>R$ 19,25</td><td>3.020</td><td>26</td><td>0,86%</td><td>R$ 0,74</td><td>2</td><td>R$ 109,80</td><td>17,53%</td><td>5,70</td></tr>
-<tr><td>04/12/2026</td><td>R$ 7,35</td><td>1.334</td><td>11</td><td>0,82%</td><td>R$ 0,67</td><td>0</td><td>R$ 0,00</td><td>—</td><td>—</td></tr>
+    <thead><tr><th>Dia</th><th>Gasto</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>Compras</th><th>Vendas</th><th>ACOS</th><th>ROAS</th></tr></thead>
+    <tbody id="daily-body"></tbody>
   </table></div>
 
-  <h2>Por campanha · 04–08/12</h2>
+  <h2>Por campanha</h2>
   <div class="scroll"><table>
-    <tr><th>Campanha</th><th>Gasto</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>Vendas</th><th>ACOS</th></tr>
-    <tr><td><strong>Venda livro meu corpo ninguem toca (surch)</strong><br><small>Sponsored Products — Segmentação manual · R$ 90,00/dia · Ativada</small></td><td>R$ 12,83</td><td>2.171</td><td>26</td><td>1,20%</td><td>R$ 0,00</td><td>—</td></tr>
-<tr><td><strong>MEU CORPO NINGUÉM TOCA</strong><br><small>Sponsored Products — Segmentação automática · R$ 100,00/dia · Ativada</small></td><td>R$ 144,73</td><td>30.812</td><td>211</td><td>0,68%</td><td>R$ 274,50</td><td>52,72%</td></tr>
+    <thead><tr><th>Campanha</th><th>Gasto</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>Vendas</th><th>ACOS</th></tr></thead>
+    <tbody id="camp-body"></tbody>
   </table></div>
-  <div class="note">Todas as vendas atribuídas do período vieram da campanha automática <strong>MEU CORPO NINGUÉM TOCA</strong>. A campanha manual <strong>(surch)</strong> teve CTR melhor (1,20%), mas ainda não registrou venda — custo acumulado de R$ 12,83 até 08/12. Compras são exibidas no total do dia: o console não abre compras por campanha.</div>
+  <div class="note" id="camp-note"></div>
 
   <h2>Compradores</h2>
   <div class="empty"><strong>Nenhum comprador carregado ainda.</strong><br>Aguardando a primeira carga de pedidos do Seller Central (MUCH EDITORA LTDA). Os pedidos da Amazon não ficam no Amazon Ads — nome, e-mail, telefone, cidade/UF, data e valor vêm da área de Pedidos/relatório de pedidos do Seller Central.<br>Quando a primeira carga entrar, aqui aparece a tabela com nome, e-mail, telefone, cidade/UF, data, valor e status de cada pedido — esta seção fica restrita a Eduardo e à editora.</div>
 
-  <footer>Fonte: Amazon Ads (MUCH EDITORA LTDA), leitura de 09/12/2026. Valores de hoje são parciais e podem mudar até o fechamento do dia.</footer>
+  <footer>Fonte: Amazon Ads (MUCH EDITORA LTDA). Valores de hoje são parciais e podem mudar até o fechamento do dia.</footer>
 </div>
+<script>
+const DATA = {"generated_at": "2026-12-09T10:39:00-03:00", "start_date": "2026-12-04", "account": "MUCH EDITORA LTDA — Anúncios patrocinados, Brasil (Amazon Ads)", "product": "Livro MEU CORPO NINGUÉM TOCA", "campaigns": [{"key": "A", "name": "Venda livro meu corpo ninguem toca (surch)", "type": "Sponsored Products — Segmentação manual", "budget_day": 90.0, "start": "2026-12-04", "status": "Ativada"}, {"key": "B", "name": "MEU CORPO NINGUÉM TOCA", "type": "Sponsored Products — Segmentação automática", "budget_day": 100.0, "start": "2025-11-25", "status": "Ativada"}], "daily_total": [{"date": "2026-12-04", "spend": 7.35, "impressions": 1334, "clicks": 11, "sales": 0.0, "purchases": 0}, {"date": "2026-12-05", "spend": 19.25, "impressions": 3020, "clicks": 26, "sales": 109.8, "purchases": 2}, {"date": "2026-12-06", "spend": 30.34, "impressions": 6119, "clicks": 53, "sales": 54.9, "purchases": 1}, {"date": "2026-12-07", "spend": 44.79, "impressions": 8689, "clicks": 69, "sales": 54.9, "purchases": 1}, {"date": "2026-12-08", "spend": 55.83, "impressions": 13821, "clicks": 78, "sales": 54.9, "purchases": 1}, {"date": "2026-12-09", "spend": 18.5, "impressions": 2782, "clicks": 22, "sales": 109.8, "purchases": 2, "partial": true}], "daily_by_campaign": [{"date": "2026-12-04", "campaign": "A", "spend": 1.93, "impressions": 145, "clicks": 2, "sales": 0.0}, {"date": "2026-12-04", "campaign": "B", "spend": 5.42, "impressions": 1189, "clicks": 9, "sales": 0.0}, {"date": "2026-12-05", "campaign": "A", "spend": 4.27, "impressions": 253, "clicks": 3, "sales": 0.0}, {"date": "2026-12-05", "campaign": "B", "spend": 14.98, "impressions": 2767, "clicks": 23, "sales": 109.8}, {"date": "2026-12-06", "campaign": "A", "spend": 2.27, "impressions": 457, "clicks": 7, "sales": 0.0}, {"date": "2026-12-06", "campaign": "B", "spend": 28.07, "impressions": 5662, "clicks": 46, "sales": 54.9}, {"date": "2026-12-07", "campaign": "A", "spend": 1.98, "impressions": 723, "clicks": 7, "sales": 0.0}, {"date": "2026-12-07", "campaign": "B", "spend": 42.81, "impressions": 7966, "clicks": 62, "sales": 54.9}, {"date": "2026-12-08", "campaign": "A", "spend": 2.38, "impressions": 593, "clicks": 7, "sales": 0.0}, {"date": "2026-12-08", "campaign": "B", "spend": 53.45, "impressions": 13228, "clicks": 71, "sales": 54.9}, {"date": "2026-12-09", "campaign": "A", "spend": 0.0, "impressions": 145, "clicks": 0, "sales": 0.0, "partial": true}, {"date": "2026-12-09", "campaign": "B", "spend": 18.5, "impressions": 2637, "clicks": 22, "sales": 109.8, "partial": true}], "buyers": [], "buyers_note": "Aguardando a primeira carga de pedidos do Seller Central (MUCH EDITORA LTDA). Os pedidos da Amazon não ficam no Amazon Ads — nome, e-mail, telefone, cidade/UF, data e valor vêm da área de Pedidos/relatório de pedidos do Seller Central."};
+const fmt = v => "R$ " + v.toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
+const num = v => v.toLocaleString("pt-BR");
+const pct = (a,b) => b ? (100*a/b).toFixed(2).replace(".", ",") + "%" : "—";
+const dstr = s => s.split("-").reverse().join("/");
+const sel = document.getElementById("periodo");
+const dia = document.getElementById("dia");
+dia.max = DATA.daily_total[DATA.daily_total.length-1].date;
+dia.value = DATA.daily_total[DATA.daily_total.length-1].date;
+
+function rowsFor(mode) {
+  if (mode === "day") return DATA.daily_total.filter(x => x.date === dia.value);
+  if (mode === "allplus") return DATA.daily_total;
+  return DATA.daily_total.filter(x => !x.partial);
+}
+function campRowsFor(mode) {
+  if (mode === "day") return DATA.daily_by_campaign.filter(x => x.date === dia.value);
+  if (mode === "allplus") return DATA.daily_by_campaign;
+  return DATA.daily_by_campaign.filter(x => !x.partial);
+}
+function render() {
+  const mode = sel.value;
+  const rows = rowsFor(mode);
+  const sum = k => rows.reduce((a,x) => a + x[k], 0);
+  const spend = sum("spend"), sales = sum("sales"), impr = sum("impressions"), clicks = sum("clicks"), purch = sum("purchases");
+  let label;
+  if (mode === "day") {
+    const r = rows[0];
+    label = r ? ("Dia " + dstr(r.date) + (r.partial ? " (parcial — dia ainda não fechou)" : "")) : "Nenhum dado nesse dia";
+  } else if (mode === "allplus") label = "Desde 04/12/2026, incluindo hoje (parcial)";
+  else label = "Desde 04/12/2026 — apenas dias fechados (hoje parcial fica fora dos totais)";
+  document.getElementById("period-label").textContent = label;
+  document.getElementById("cards").innerHTML = `
+    <div class="card"><small>Investimento</small><strong>${fmt(spend)}</strong><span>${num(impr)} impressões</span></div>
+    <div class="card"><small>Vendas</small><strong>${fmt(sales)}</strong><span>${num(purch)} compras atribuídas</span></div>
+    <div class="card"><small>ACOS</small><strong>${pct(spend, sales)}</strong><span>ROAS ${spend ? (sales/spend).toFixed(2).replace(".", ",") : "—"}</span></div>
+    <div class="card"><small>Cliques</small><strong>${num(clicks)}</strong><span>CTR ${pct(clicks, impr)} · CPC ${clicks ? fmt(spend/clicks) : "—"}</span></div>
+    <div class="card"><small>Custo por compra</small><strong>${purch ? fmt(spend/purch) : "—"}</strong><span>ticket médio ${purch ? fmt(sales/purch) : "—"}</span></div>`;
+  const maxS = Math.max(...DATA.daily_total.map(x => x.spend));
+  const maxV = Math.max(...DATA.daily_total.map(x => x.sales));
+  document.getElementById("bars").innerHTML = DATA.daily_total.map(x => {
+    const dim = (mode === "day" && x.date !== dia.value) ? " dim" : "";
+    return `<div class="bar-row${dim}"><span class="bar-date">${dstr(x.date).slice(0,5)}${x.partial ? " (parcial)" : ""}</span>
+      <div class="bar-track"><div class="bar spend" style="width:${maxS ? 100*x.spend/maxS : 0}%"></div><div class="bar sales" style="width:${maxV ? 100*x.sales/maxV : 0}%"></div></div>
+      <span class="bar-val">${fmt(x.spend)} → ${fmt(x.sales)}</span></div>`;
+  }).join("");
+  document.getElementById("daily-body").innerHTML = rows.slice().reverse().map(x => `
+    <tr><td>${dstr(x.date)}${x.partial ? ' <span class="tag">parcial</span>' : ""}</td><td>${fmt(x.spend)}</td><td>${num(x.impressions)}</td><td>${num(x.clicks)}</td><td>${pct(x.clicks, x.impressions)}</td><td>${x.clicks ? fmt(x.spend/x.clicks) : "—"}</td><td>${num(x.purchases)}</td><td>${fmt(x.sales)}</td><td>${x.sales ? pct(x.spend, x.sales) : "—"}</td><td>${x.spend && x.sales ? (x.sales/x.spend).toFixed(2).replace(".", ",") : "—"}</td></tr>`).join("") || '<tr><td colspan="10" style="text-align:left">Sem dados nesse dia.</td></tr>';
+  const crows = campRowsFor(mode);
+  document.getElementById("camp-body").innerHTML = DATA.campaigns.map(c => {
+    const rs = crows.filter(x => x.campaign === c.key);
+    const s2 = k => rs.reduce((a,x) => a + x[k], 0);
+    return `<tr><td><strong>${c.name}</strong><br><small>${c.type} · ${fmt(c.budget_day)}/dia · ${c.status}</small></td><td>${fmt(s2("spend"))}</td><td>${num(s2("impressions"))}</td><td>${num(s2("clicks"))}</td><td>${pct(s2("clicks"), s2("impressions"))}</td><td>${fmt(s2("sales"))}</td><td>${s2("sales") ? pct(s2("spend"), s2("sales")) : "—"}</td></tr>`;
+  }).join("");
+  document.getElementById("camp-note").innerHTML = "No período selecionado, as vendas atribuídas vieram da campanha automática <strong>MEU CORPO NINGUÉM TOCA</strong>. A campanha manual <strong>(surch)</strong> tem CTR melhor, mas ainda não registrou venda. Compras são exibidas no total do dia: o console não abre compras por campanha.";
+}
+sel.addEventListener("change", render);
+dia.addEventListener("change", () => { sel.value = "day"; render(); });
+document.getElementById("limpar").addEventListener("click", () => { sel.value = "all"; render(); });
+render();
+</script>
 </body>
 </html>
