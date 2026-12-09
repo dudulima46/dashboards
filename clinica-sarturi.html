@@ -133,6 +133,20 @@ section{padding:64px 0 6px}
 .prof h4{font-family:'Fraunces',serif;font-size:1.02rem;color:var(--marrom);line-height:1.2}
 .prof p{font-size:.82rem;color:#a06a2c;font-weight:700}
 
+/* ---------- lift 4d ---------- */
+.lift4d{background:linear-gradient(140deg,#8a4d16 0%,var(--laranja) 55%,#b35f14 100%);border-radius:26px;padding:40px 38px;color:#fff;box-shadow:0 22px 48px rgba(179,95,20,.35);position:relative;overflow:hidden}
+.lift4d::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#ffb066;filter:blur(80px);opacity:.45;top:-120px;right:-80px;pointer-events:none}
+.lift4d .selo{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px;position:relative;z-index:2}
+.lift4d h2{font-size:2.1rem;margin-bottom:12px;position:relative;z-index:2}
+.lift4d h2 em{font-style:italic;color:#ffe3c2}
+.lift4d>p{max-width:46rem;opacity:.96;position:relative;z-index:2}
+.lift-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0;position:relative;z-index:2}
+.lift-item{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:18px 16px;backdrop-filter:blur(4px)}
+.lift-item h4{font-family:'Fraunces',serif;font-size:1.05rem;margin-bottom:5px}
+.lift-item p{font-size:.86rem;opacity:.92}
+.lift4d .btn-lift{position:relative;z-index:2;background:#fff;color:#b35f14;border:none;font-size:1.02rem;font-weight:800;padding:15px 26px;border-radius:999px;cursor:pointer;box-shadow:0 10px 26px rgba(40,20,2,.3);transition:.25s}
+.lift4d .btn-lift:hover{transform:translateY(-2px)}
+
 /* ---------- dra. juliana ---------- */
 .juliana{background:#fff;border-radius:26px;box-shadow:var(--sombra);border:1px solid #f3e3cf;overflow:hidden;display:grid;grid-template-columns:.85fr 1.15fr;margin-top:26px}
 .juliana-foto{min-height:100%}
@@ -183,6 +197,9 @@ footer p{font-size:.93rem;margin-bottom:6px}
   .numero .num{font-size:1.7rem}
   .numero .lbl{font-size:.74rem}
   .foto-item img{width:250px;height:250px}
+  .lift-grid{grid-template-columns:1fr 1fr}
+  .lift4d{padding:30px 22px}
+  .lift4d h2{font-size:1.7rem}
   .juliana{grid-template-columns:1fr}
   .juliana-foto img{aspect-ratio:4/4.4}
   .juliana-texto{padding:26px 22px 30px}
@@ -230,7 +247,7 @@ footer p{font-size:.93rem;margin-bottom:6px}
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track" id="marqueeTrack">
-    <span>Depilação a Laser <i>✦</i> Botox <i>✦</i> Ultraformer e Lavieen <i>✦</i> Bioestimuladores <i>✦</i> Estética Facial <i>✦</i> Estética Corporal <i>✦</i> Pilates <i>✦</i> Fisioterapia <i>✦</i> SPA e Massagens <i>✦</i> Harmonização <i>✦</i></span>
+    <span>Lift 4D <i>✦</i> Depilação a Laser <i>✦</i> Botox <i>✦</i> Ultraformer e Lavieen <i>✦</i> Bioestimuladores <i>✦</i> Estética Facial <i>✦</i> Estética Corporal <i>✦</i> Pilates <i>✦</i> Fisioterapia <i>✦</i> SPA e Massagens <i>✦</i> Harmonização <i>✦</i></span>
   </div>
 </div>
 
@@ -252,6 +269,7 @@ footer p{font-size:.93rem;margin-bottom:6px}
         <select id="interesse" name="interesse">
           <option value="">Selecione um procedimento…</option>
           <optgroup label="Procedimentos Avançados">
+            <option>Lift 4D</option>
             <option>Depilação a Laser</option>
             <option>Botox</option>
             <option>Harmonização Dermatofuncional</option>
@@ -334,6 +352,21 @@ footer p{font-size:.93rem;margin-bottom:6px}
           <button type="button" data-interesse="Pilates">Tenho interesse →</button>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section id="lift4d">
+    <div class="lift4d reveal">
+      <span class="selo">Destaque da clínica</span>
+      <h2>Lift 4D — <em>rejuvenescimento facial</em> em todas as dimensões</h2>
+      <p>O Lift 4D é um protocolo de rejuvenescimento facial que combina tecnologias e técnicas de harmonização dermatofuncional para tratar a flacidez, as linhas de expressão e a perda de contorno do rosto — de forma progressiva, segura e com aparência natural, sem cirurgia. Na Clínica Sarturi, o protocolo é aplicado pela Dra. Juliana Sarturi, que tem formação específica em Lift 4D.</p>
+      <div class="lift-grid">
+        <div class="lift-item"><h4>Firmeza e contorno</h4><p>Trata a flacidez e redefine o contorno facial.</p></div>
+        <div class="lift-item"><h4>Estímulo de colágeno</h4><p>Estimula a produção natural de colágeno da pele.</p></div>
+        <div class="lift-item"><h4>Sem cirurgia</h4><p>Procedimento não cirúrgico, com retorno rápido à rotina.</p></div>
+        <div class="lift-item"><h4>Resultado natural</h4><p>Evolução progressiva, respeitando as suas características.</p></div>
+      </div>
+      <button class="btn-lift" type="button" data-interesse="Lift 4D">Quero saber mais sobre o Lift 4D →</button>
     </div>
   </section>
 
