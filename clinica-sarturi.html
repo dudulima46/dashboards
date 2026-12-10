@@ -520,6 +520,12 @@ footer p{font-size:.93rem;margin-bottom:6px}
 
   document.getElementById("leadForm").addEventListener("submit", function(e){
     e.preventDefault();
+    var form = e.target;
+    if (form.dataset.enviado === "1") return; // trava contra envio duplicado (clique duplo etc.)
+    form.dataset.enviado = "1";
+    var btnForm = form.querySelector("button[type=submit]");
+    if (btnForm) btnForm.disabled = true;
+    setTimeout(function(){ form.dataset.enviado = ""; if (btnForm) btnForm.disabled = false; }, 5000);
     var nome = document.getElementById("nome").value.trim();
     var fone = document.getElementById("fone").value.trim();
     var interesse = document.getElementById("interesse").value;
