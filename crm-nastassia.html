@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>CRM Sessão Estratégica Nastassia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+    --cream:#faf6ef; --card:#fffdf8; --ink:#2e2018; --muted:#8a7a68;
+    --gold:#b98a2f; --gold-soft:#f0e3c8; --line:#e7dcc8;
+    --green:#2e7d4f; --amber:#b97a1e; --red:#b3402e; --blue:#38618c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--cream); color:var(--ink); font-family:'Inter',system-ui,sans-serif; padding:22px 16px 60px;}
+  .wrap{max-width:1080px; margin:0 auto;}
+  header{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px; margin-bottom:6px;}
+  h1{font-family:'Playfair Display',serif; font-size:1.7rem; font-weight:700;}
+  h1 span{color:var(--gold);}
+  .sub{color:var(--muted); font-size:.85rem; margin-top:2px;}
+  .live{display:flex; align-items:center; gap:7px; font-size:.78rem; color:var(--muted);}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--green); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,125,79,.35);}70%{box-shadow:0 0 0 8px rgba(46,125,79,0);}100%{box-shadow:0 0 0 0 rgba(46,125,79,0);}}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:18px 0;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px;}
+  .card .n{font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--ink);}
+  .card .l{font-size:.78rem; color:var(--muted); margin-top:2px; text-transform:uppercase; letter-spacing:.04em;}
+  .toolbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:8px 0 16px;}
+  .toolbar input[type=search]{flex:1 1 220px; padding:11px 14px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.95rem;}
+  .toolbar select{padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.9rem;}
+  label.fdate{display:flex; align-items:center; gap:6px; font-size:.82rem; color:var(--muted); white-space:nowrap;}
+  input[type=date]{padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:.9rem; font-family:inherit; color:var(--ink);}
+  .datefilters{display:flex; flex-direction:column; gap:10px; margin:0 0 16px;}
+  .df-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px;}
+  .df-label{font-size:.85rem; font-weight:600; color:var(--ink); min-width:112px;}
+  .df-btns{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{padding:8px 13px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); font-size:.83rem; font-weight:600; font-family:inherit; cursor:pointer;}
+  .chip.active{background:var(--gold); border-color:var(--gold); color:#fff;}
+  .df-custom{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px;}
+  .df-custom[hidden]{display:none;}
+  .btn{padding:11px 16px; border-radius:10px; border:1px solid var(--gold); background:var(--gold); color:#fff; font-weight:600; font-size:.9rem; cursor:pointer;}
+  .btn.ghost{background:transparent; color:var(--gold);}
+  .lead{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px;}
+  .lead.new{border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-soft);}
+  .lead-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:baseline;}
+  .lead-name{font-weight:700; font-size:1.05rem;}
+  .lead-meta{color:var(--muted); font-size:.82rem;}
+  .badges{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;}
+  .badge{font-size:.72rem; font-weight:600; padding:4px 10px; border-radius:999px; background:var(--gold-soft); color:#7a5a14;}
+  .badge.stage3{background:#dcefe2; color:var(--green);}
+  .badge.stage2{background:#fdf0d5; color:var(--amber);}
+  .badge.st-novo{background:#e8eef5; color:var(--blue);}
+  .badge.st-contatado{background:#fdf0d5; color:var(--amber);}
+  .badge.st-agendado{background:#dcefe2; color:var(--green);}
+  .badge.st-compareceu{background:#dcefe2; color:var(--green);}
+  .badge.st-nao-compareceu{background:#f7e0da; color:var(--red);}
+  .badge.st-perdido{background:#eee; color:#777;}
+  .lead-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px 18px; font-size:.9rem; margin:6px 0 10px;}
+  .lead-grid b{color:var(--muted); font-weight:500; font-size:.78rem; display:block; text-transform:uppercase; letter-spacing:.03em;}
+  .lead-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px;}
+  .wa{display:inline-flex; align-items:center; gap:6px; background:#25d366; color:#fff; text-decoration:none; font-weight:600; font-size:.85rem; padding:9px 14px; border-radius:9px;}
+  .lead-actions select{padding:9px 10px; border:1px solid var(--line); border-radius:9px; background:#fff; font-size:.85rem;}
+  .notes{width:100%; margin-top:10px; border:1px solid var(--line); border-radius:9px; padding:9px 12px; font-family:inherit; font-size:.88rem; background:#fff; resize:vertical; min-height:38px;}
+  .del{background:none; border:none; color:var(--red); font-size:.8rem; cursor:pointer; margin-left:auto;}
+  .empty{text-align:center; color:var(--muted); padding:44px 10px; font-size:.95rem;}
+  .foot{color:var(--muted); font-size:.75rem; text-align:center; margin-top:26px;}
+  @media(max-width:560px){ h1{font-size:1.35rem;} .card .n{font-size:1.55rem;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>CRM <span>Sessão Estratégica Nastassia</span></h1>
+      <div class="sub">Leads da página de agendamento, atualizados em tempo real</div>
+    </div>
+    <div class="live"><span class="dot"></span><span id="liveTxt">ao vivo</span></div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="n" id="cToday">–</div><div class="l">Leads hoje</div></div>
+    <div class="card"><div class="n" id="cTotal">–</div><div class="l">Total de leads</div></div>
+    <div class="card"><div class="n" id="cStage1">–</div><div class="l">Só cadastro</div></div>
+    <div class="card"><div class="n" id="cStage2">–</div><div class="l">Agendamentos confirmados</div></div>
+    <div class="card"><div class="n" id="cWaiting">–</div><div class="l">Aguardando contato</div></div>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Buscar por nome, cidade, atuação...">
+    <select id="fStage">
+      <option value="">Todas as etapas</option>
+      <option value="1">Só cadastro</option>
+      <option value="2">Agendados</option>
+    </select>
+    <select id="fStatus">
+      <option value="">Todos os status</option>
+      <option value="novo">Novo</option>
+      <option value="contatado">Contatado</option>
+      <option value="agendado">Agendado</option>
+      <option value="compareceu">Compareceu</option>
+      <option value="nao_compareceu">Não compareceu</option>
+      <option value="perdido">Perdido</option>
+    </select>
+    <button class="btn ghost" id="btnClear">Limpar filtros</button>
+    <button class="btn ghost" id="btnCsv">Exportar CSV</button>
+  </div>
+
+  <div class="datefilters">
+    <div class="df-row">
+      <span class="df-label">Cadastro:</span>
+      <div class="df-btns">
+        <button type="button" class="chip active" data-filter="reg" data-preset="all">Todos</button>
+        <button type="button" class="chip" data-filter="reg" data-preset="today">Hoje</button>
+        <button type="button" class="chip" data-filter="reg" data-preset="7d">7 dias</button>
+        <button type="button" class="chip" data-filter="reg" data-preset="30d">30 dias</button>
+        <button type="button" class="chip" data-filter="reg" data-preset="custom">Personalizado</button>
+      </div>
+      <div class="df-custom" id="customReg" hidden>
+        <label class="fdate">de <input type="date" id="fRegFrom"></label>
+        <label class="fdate">até <input type="date" id="fRegTo"></label>
+      </div>
+    </div>
+    <div class="df-row">
+      <span class="df-label">Agendamento:</span>
+      <div class="df-btns">
+        <button type="button" class="chip active" data-filter="appt" data-preset="all">Todos</button>
+        <button type="button" class="chip" data-filter="appt" data-preset="today">Hoje</button>
+        <button type="button" class="chip" data-filter="appt" data-preset="7d">7 dias</button>
+        <button type="button" class="chip" data-filter="appt" data-preset="30d">30 dias</button>
+        <button type="button" class="chip" data-filter="appt" data-preset="custom">Personalizado</button>
+      </div>
+      <div class="df-custom" id="customAppt" hidden>
+        <label class="fdate">de <input type="date" id="fApptFrom"></label>
+        <label class="fdate">até <input type="date" id="fApptTo"></label>
+      </div>
+    </div>
+  </div>
+
+  <div id="list"><div class="empty">Carregando leads...</div></div>
+
+  <div class="foot">CRM Sessão Estratégica Nastassia · os dados ficam na planilha “CRM Sessão Estratégica Nastassia” do Google Sheets</div>
+</div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbwN6A8ryX6FmGyZHTDqToo1a8LtONsa2doh9OP6Ii75xVYEW38Se1f5E2LE9PancaZqCQ/exec';
+var TOKEN = 'nastassia-crm-22864596354a';
+var leads = [];
+var seenIds = {};
+var firstLoad = true;
+
+var STATUS_LABEL = { novo:'Novo', contatado:'Contatado', agendado:'Agendado', compareceu:'Compareceu', nao_compareceu:'Não compareceu', perdido:'Perdido' };
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fmtDia(s){
+  var m = String(s || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!m) return s;
+  var d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  return d.toLocaleDateString('pt-BR', { weekday: 'long' }) + ', ' + s;
+}
+function digits(s){ return String(s || '').replace(/\D/g, ''); }
+function dataISO(s){
+  s = String(s || '').trim();
+  var m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m) return m[3] + '-' + m[2].padStart(2,'0') + '-' + m[1].padStart(2,'0');
+  m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return m[1] + '-' + m[2] + '-' + m[3];
+  return null;
+}
+function todayStr(){
+  var d = new Date();
+  return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear();
+}
+
+var datePresets = { reg: 'all', appt: 'all' };
+var chipBtns = { reg: [], appt: [] };
+
+function isoDay(d){
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function presetRangeISO(preset, fromVal, toVal){
+  if (preset === 'custom') return { from: fromVal || '', to: toVal || '' };
+  if (preset === 'today'){ var t = isoDay(new Date()); return { from: t, to: t }; }
+  if (preset === '7d' || preset === '30d'){
+    var start = new Date();
+    start.setDate(start.getDate() - (preset === '7d' ? 6 : 29));
+    return { from: isoDay(start), to: isoDay(new Date()) };
+  }
+  return { from: '', to: '' };
+}
+function activeRange(which){
+  if (which === 'reg') return presetRangeISO(datePresets.reg, document.getElementById('fRegFrom').value, document.getElementById('fRegTo').value);
+  return presetRangeISO(datePresets.appt, document.getElementById('fApptFrom').value, document.getElementById('fApptTo').value);
+}
+function syncFilterUI(which){
+  var preset = datePresets[which];
+  chipBtns[which].forEach(function(b){
+    if (b.getAttribute('data-preset') === preset) b.classList.add('active'); else b.classList.remove('active');
+  });
+  document.getElementById(which === 'reg' ? 'customReg' : 'customAppt').hidden = preset !== 'custom';
+}
+function setPreset(which, preset){ datePresets[which] = preset; syncFilterUI(which); render(); }
+
+function render(){
+  var q = document.getElementById('q').value.toLowerCase();
+  var fs = document.getElementById('fStage').value;
+  var fst = document.getElementById('fStatus').value;
+  var regRange = activeRange('reg'), apRange = activeRange('appt');
+  var t = todayStr();
+  var cToday = 0, c1 = 0, c2 = 0, cWait = 0;
+  leads.forEach(function(l){
+    if (String(l.criado_em || '').indexOf(t) === 0) cToday++;
+    if (Number(l.etapa) >= 2) c2++; else c1++;
+    if ((l.status || 'novo') === 'novo') cWait++;
+  });
+  document.getElementById('cToday').textContent = cToday;
+  document.getElementById('cTotal').textContent = leads.length;
+  document.getElementById('cStage1').textContent = c1;
+  document.getElementById('cStage2').textContent = c2;
+  document.getElementById('cWaiting').textContent = cWait;
+
+  var html = '';
+  leads.slice().reverse().forEach(function(l){
+    var hay = [l.nome, l.cidade_uf, l.atuacao, l.whatsapp, l.email, l.utm_campaign, l.utm_content].join(' ').toLowerCase();
+    if (q && hay.indexOf(q) === -1) return;
+    if (fs && String(Math.min(Number(l.etapa) || 1, 2)) !== fs) return;
+    if (fst && (l.status || 'novo') !== fst) return;
+    if (regRange.from || regRange.to){
+      var rd = dataISO(l.criado_em);
+      if (!rd || (regRange.from && rd < regRange.from) || (regRange.to && rd > regRange.to)) return;
+    }
+    if (apRange.from || apRange.to){
+      var ad = dataISO(l.dia);
+      if (!ad || (apRange.from && ad < apRange.from) || (apRange.to && ad > apRange.to)) return;
+    }
+    var etapa = Number(l.etapa) || 1;
+    var stageBadge = etapa >= 2
+      ? '<span class="badge stage3">Agendado' + (l.dia ? ' · ' + esc(fmtDia(l.dia)) + (l.horario ? ' às ' + esc(l.horario) : '') : '') + '</span>'
+      : '<span class="badge">Só cadastro</span>';
+    var st = l.status || 'novo';
+    var isNew = !firstLoad && !seenIds[l.id];
+    html += '<div class="lead' + (isNew ? ' new' : '') + '" data-id="' + esc(l.id) + '">'
+      + '<div class="lead-top"><div class="lead-name">' + esc(l.nome || 'Sem nome') + '</div><div class="lead-meta">' + esc(l.criado_em || '') + '</div></div>'
+      + '<div class="badges">' + stageBadge + '<span class="badge st-' + esc(st) + '">' + esc(STATUS_LABEL[st] || st) + '</span></div>'
+      + '<div class="lead-grid">'
+      + '<div><b>WhatsApp</b>' + esc(l.whatsapp || '—') + '</div>'
+      + '<div><b>E-mail</b>' + esc(l.email || '—') + '</div>'
+      + '<div><b>Atuação</b>' + esc(l.atuacao || '—') + '</div>'
+      + '<div><b>Cidade/UF</b>' + esc(l.cidade_uf || '—') + '</div>'
+      + '<div><b>Anos de atuação</b>' + esc(l.anos_atuacao || '—') + '</div>'
+      + '<div><b>Faturamento mensal</b>' + esc(l.faturamento || '—') + '</div>'
+      + (l.desafio ? '<div><b>Maior desafio</b>' + esc(l.desafio) + '</div>' : '')
+      + (l.utm_campaign ? '<div><b>Campanha</b>' + esc(l.utm_campaign) + '</div>' : '')
+      + (l.utm_term ? '<div><b>Conjunto</b>' + esc(l.utm_term) + '</div>' : '')
+      + (l.utm_content ? '<div><b>Anúncio</b>' + esc(l.utm_content) + '</div>' : '')
+      + '</div>'
+      + '<div class="lead-actions">'
+      + (digits(l.whatsapp) ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/55' + digits(l.whatsapp).replace(/^55/, '') + '">WhatsApp</a>' : '')
+      + '<select class="statusSel">'
+      + Object.keys(STATUS_LABEL).map(function(k){ return '<option value="' + k + '"' + (k === st ? ' selected' : '') + '>' + STATUS_LABEL[k] + '</option>'; }).join('')
+      + '</select>'
+      + '<button class="del">excluir</button>'
+      + '</div>'
+      + '<textarea class="notes" placeholder="Anotações sobre este lead...">' + esc(l.anotacoes || '') + '</textarea>'
+      + '</div>';
+  });
+  document.getElementById('list').innerHTML = html || (leads.length
+    ? '<div class="empty">Nenhum lead bate com os filtros selecionados. Ajuste os filtros ou clique em “Limpar filtros”.</div>'
+    : '<div class="empty">Nenhum lead por aqui ainda. Assim que alguém se cadastrar na página, aparece aqui automaticamente.</div>');
+  leads.forEach(function(l){ seenIds[l.id] = true; });
+  firstLoad = false;
+  bindActions();
+}
+
+function post(body){
+  body.token = TOKEN;
+  return fetch(API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+}
+
+function bindActions(){
+  document.querySelectorAll('.lead').forEach(function(el){
+    var id = el.getAttribute('data-id');
+    el.querySelector('.statusSel').addEventListener('change', function(ev){
+      post({ action: 'status', id: id, status: ev.target.value }).then(function(){ setTimeout(load, 1200); });
+    });
+    var notes = el.querySelector('.notes');
+    notes.addEventListener('change', function(){ post({ action: 'notes', id: id, anotacoes: notes.value }); });
+    el.querySelector('.del').addEventListener('click', function(){
+      if (confirm('Excluir este lead?')) post({ action: 'delete', id: id }).then(function(){ setTimeout(load, 1200); });
+    });
+  });
+}
+
+function load(){
+  if (API.indexOf('COLE_AQUI') === 0){
+    document.getElementById('liveTxt').textContent = 'aguardando a URL da API';
+    document.getElementById('list').innerHTML = '<div class="empty">Painel pronto. Falta colar a URL do web app (/exec) no lugar do placeholder.</div>';
+    return;
+  }
+  fetch(API + '?token=' + encodeURIComponent(TOKEN))
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (j && j.ok) { leads = j.leads || []; render(); document.getElementById('liveTxt').textContent = 'ao vivo · atualizado agora'; }
+    })
+    .catch(function(){ document.getElementById('liveTxt').textContent = 'reconectando...'; });
+}
+
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('fStage').addEventListener('change', render);
+document.getElementById('fStatus').addEventListener('change', render);
+document.querySelectorAll('.chip').forEach(function(btn){
+  var which = btn.getAttribute('data-filter');
+  chipBtns[which].push(btn);
+  btn.addEventListener('click', function(){ setPreset(which, btn.getAttribute('data-preset')); });
+});
+[['fRegFrom','reg'],['fRegTo','reg'],['fApptFrom','appt'],['fApptTo','appt']].forEach(function(pair){
+  document.getElementById(pair[0]).addEventListener('change', function(){
+    datePresets[pair[1]] = 'custom'; syncFilterUI(pair[1]); render();
+  });
+});
+syncFilterUI('reg'); syncFilterUI('appt');
+document.getElementById('btnClear').addEventListener('click', function(){
+  document.getElementById('q').value = '';
+  document.getElementById('fStage').value = '';
+  document.getElementById('fStatus').value = '';
+  ['fRegFrom','fRegTo','fApptFrom','fApptTo'].forEach(function(id){ document.getElementById(id).value = ''; });
+  datePresets.reg = 'all'; datePresets.appt = 'all';
+  syncFilterUI('reg'); syncFilterUI('appt'); render();
+});
+document.getElementById('btnCsv').addEventListener('click', function(){
+  var head = ['criado_em','agendado_em','nome','whatsapp','email','atuacao','cidade_uf','anos_atuacao','faturamento','desafio','etapa','dia','horario','status','anotacoes','utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid'];
+  var lines = [head.join(';')];
+  leads.forEach(function(l){ lines.push(head.map(function(h){ return '"' + String(l[h] == null ? '' : l[h]).replace(/"/g, '""') + '"'; }).join(';')); });
+  var blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'leads-nastassia.csv';
+  a.click();
+});
+
+load();
+setInterval(load, 5000);
+</script>
+</body>
+</html>
