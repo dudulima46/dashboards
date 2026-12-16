@@ -414,34 +414,35 @@ applyPeriod();
    Para atualizar o Google, mexa SÓ neste bloco GOOGLE_ADS.
    Os dados do Meta (DAILY / PERIODS / ADS, no script acima) não são
    tocados por esta aba, e vice-versa.
-   Lido do Google Ads em 15/12/2026 às 10:32 (America/Sao_Paulo).
+   Lido do Google Ads em 16/12/2026 às 10:48 (America/Sao_Paulo).
    Conversões confirmadas como ação Lead Webinar. A soma diária exibida
    difere do total por arredondamento — cada valor fica no seu lugar,
    sem reconciliar arredondamentos do Google Ads.
    ===================================================================== */
 const GOOGLE_ADS = {
-  updatedAt: "15/12/2026 às 10:32",
+  updatedAt: "16/12/2026 às 10:48",
   campaign: "[Webinar Semanal] Demand Gen — Remarketing YouTube",
-  status: "Ativada · Qualificada",
+  status: "Ativada · Qualificada (limitada pelo orçamento)",
   dailyBudget: 30.00,
   startDate: "10/12/2026",
-  periodLabel: "10–15/12/2026",
-  totals: {cost:247.80, impressions:23200, clicks:367, ctr:1.58, cpc:0.68, cpm:10.68, leads:80.00, cpl:3.10},
+  periodLabel: "10–16/12/2026",
+  totals: {cost:277.81, impressions:27391, clicks:497, ctr:1.81, cpc:0.56, cpm:10.14, leads:105.00, cpl:2.65},
   daily: [
-    {date:"10/12/2026", partial:false, cost:53.74, impressions:4109, clicks:43, ctr:1.05, cpc:1.25, cpm:13.08, leads:2.00,  cpl:26.82},
-    {date:"11/12/2026", partial:false, cost:49.94, impressions:1456, clicks:36, ctr:2.47, cpc:1.39, cpm:34.30, leads:11.26, cpl:4.44},
-    {date:"12/12/2026", partial:false, cost:50.95, impressions:3251, clicks:72, ctr:2.21, cpc:0.71, cpm:15.67, leads:24.51, cpl:2.08},
-    {date:"13/12/2026", partial:false, cost:52.19, impressions:5893, clicks:95, ctr:1.61, cpc:0.55, cpm:8.86,  leads:23.31, cpl:2.24},
-    {date:"14/12/2026", partial:false, cost:30.06, impressions:6089, clicks:70, ctr:1.15, cpc:0.43, cpm:4.94,  leads:15.91, cpl:1.89},
-    {date:"15/12/2026", partial:true,  cost:10.91, impressions:2402, clicks:51, ctr:2.12, cpc:0.21, cpm:4.54,  leads:3.00,  cpl:3.64}
+    {date:"10/12/2026", partial:false, cost:53.74, impressions:4109, clicks:43,  ctr:1.05, cpc:1.25, cpm:13.08, leads:2.00,  cpl:26.82},
+    {date:"11/12/2026", partial:false, cost:49.94, impressions:1456, clicks:36,  ctr:2.47, cpc:1.39, cpm:34.30, leads:11.48, cpl:4.35},
+    {date:"12/12/2026", partial:false, cost:50.95, impressions:3251, clicks:72,  ctr:2.21, cpc:0.71, cpm:15.67, leads:28.30, cpl:1.80},
+    {date:"13/12/2026", partial:false, cost:52.19, impressions:5893, clicks:95,  ctr:1.61, cpc:0.55, cpm:8.86,  leads:24.31, cpl:2.15},
+    {date:"14/12/2026", partial:false, cost:30.06, impressions:6089, clicks:70,  ctr:1.15, cpc:0.43, cpm:4.94,  leads:16.91, cpl:1.78},
+    {date:"15/12/2026", partial:false, cost:32.17, impressions:5535, clicks:132, ctr:2.38, cpc:0.24, cpm:5.81,  leads:19.00, cpl:1.69},
+    {date:"16/12/2026", partial:true,  cost:8.75,  impressions:1058, clicks:49,  ctr:4.63, cpc:0.18, cpm:8.27,  leads:3.00,  cpl:2.92}
   ],
   // Por vídeo o Google traz impressões, TrueView, custo e leads — sem cliques/CTR.
   videos: [
-    {name:"Webinar — acesso a apostila",          impressions:3848, trueview:552, cost:37.12, leads:10.47, cpl:3.55},
-    {name:"Webinar — Separei um caderno",         impressions:5988, trueview:835, cost:65.70, leads:35.78, cpl:1.84},
-    {name:"Webinar — Me preparando",              impressions:6303, trueview:886, cost:70.48, leads:17.30, cpl:4.07},
-    {name:"Webinar — Seu horario de Aprender",    impressions:2462, trueview:247, cost:22.27, leads:4.19,  cpl:5.31},
-    {name:"Webinar — Aprender um protocolo é bom",impressions:4599, trueview:772, cost:52.23, leads:12.26, cpl:4.26}
+    {name:"Webinar — acesso a apostila",          impressions:4475, trueview:635,  cost:41.22, leads:14.45, cpl:2.85},
+    {name:"Webinar — Separei um caderno",         impressions:7557, trueview:1087, cost:77.54, leads:41.01, cpl:1.89},
+    {name:"Webinar — Me preparando",              impressions:7086, trueview:1036, cost:76.27, leads:22.08, cpl:3.45},
+    {name:"Webinar — Seu horario de Aprender",    impressions:3192, trueview:352,  cost:26.56, leads:8.19,  cpl:3.24},
+    {name:"Webinar — Aprender um protocolo é bom",impressions:5081, trueview:873,  cost:56.22, leads:19.25, cpl:2.92}
   ]
 };
 /* ===== fim dos dados do Google ===== */
@@ -466,7 +467,7 @@ const GOOGLE_ADS = {
   const completeDays = G.daily.filter(d => !d.partial && d.cpl !== null);
   const bestDay = completeDays.reduce((best, d) => d.cpl < best.cpl ? d : best, completeDays[0]);
   document.getElementById("gNote").innerHTML =
-    "<b>Campanha ativada e qualificada.</b> Começou em " + esc(G.startDate) +
+    "<b>Campanha ativada e qualificada (limitada pelo orçamento).</b> Começou em " + esc(G.startDate) +
     ", com " + leadsFmt(first.leads) + " leads a <b>" + brl(first.cpl) + "</b> por lead. " +
     "O menor custo por lead em dia completo foi em " + esc(bestDay.date) + ": " +
     leadsFmt(bestDay.leads) + " leads a <b>" + brl(bestDay.cpl) + "</b> por lead. " +
