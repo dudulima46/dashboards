@@ -2,172 +2,490 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Dashboard — Conversa Íntima · Eliane Melo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,">
+<title>Dashboard Conversa Íntima — Eliane Melo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf6f2;--surface:#fff;--text:#2a2320;--dim:#8a7d74;--border:#e7ddd2;--dark:#7a1e2b;--accent:#7a1e2b;--teal:#0e7c66}
-@media(prefers-color-scheme:dark){:root{--bg:#171110;--surface:#221a18;--text:#f3ece7;--dim:#a89890;--border:#3a2d29;--dark:#5c1622;--accent:#e58a96;--teal:#3ec9a7}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
-body::before{content:"";display:block;height:6px;background:var(--dark)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
-.top{padding-top:26px;border-bottom:3px solid var(--text);padding-bottom:18px}
-.eyebrow{display:inline-block;font-family:Archivo,sans-serif;font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--dark);padding:7px 10px;border-radius:4px}
-h1{font-family:Archivo,sans-serif;font-size:38px;line-height:.98;font-weight:900;text-transform:uppercase;margin:14px 0 8px}
-.sub{font-size:13.5px;color:var(--dim);line-height:1.55;margin:0;font-weight:500}
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:22px 0 4px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
-.filters label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:6px}
-.filters select,.filters input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)}
-.filters button{font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border:1px solid var(--border);border-radius:6px;background:var(--dark);color:#fff;cursor:pointer}
-.period-label{font-size:13px;color:var(--dim);font-weight:600;margin:10px 0 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px}
-.card small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
-.card strong{font-family:Archivo,sans-serif;font-size:25px;font-weight:900}
-.card span{display:block;font-size:12px;color:var(--dim);margin-top:4px}
-h2{font-family:Archivo,sans-serif;font-size:20px;font-weight:900;text-transform:uppercase;margin:30px 0 12px}
-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px}
-th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--border)}
-th{background:var(--dark);color:#fff;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-td:first-child,th:first-child{text-align:left}
-.bar-row{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:12.5px}
-.bar-date{width:110px;font-weight:700}
-.bar-track{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:5px}
-.bar{height:10px;border-radius:4px;margin:3px 0}
-.bar.spend{background:var(--accent)}.bar.sales{background:var(--teal)}
-.bar-val{width:210px;color:var(--dim);font-weight:600}
-.legend{font-size:12px;color:var(--dim);margin-top:6px}
-.note{margin-top:18px;border:1px solid var(--border);border-left:5px solid var(--accent);background:var(--surface);border-radius:6px;padding:14px 16px;font-size:13px;line-height:1.6}
-footer{margin-top:34px;font-size:12px;color:var(--dim)}
-.scroll{overflow-x:auto}
-a{color:var(--accent);font-weight:600}
+:root{
+  color-scheme: light dark;
+  --bg:#faf6f2; --surface:#ffffff; --surface-alt:#f3ece5; --text:#2a2320; --dim:#8a7d74; --border:#e7ddd2;
+  --accent:#7a1e2b; --accent-soft:#f7e8ea; --amber:#c77400; --teal:#0e7c66; --teal-soft:#e2f2ee; --bad:#b3261e; --bad-soft:#fbe9e7;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#171110; --surface:#221a18; --surface-alt:#2b211e; --text:#f3ece7; --dim:#a89890; --border:#3a2d29; --accent:#e58a96; --accent-soft:#38222a; --amber:#eda33c; --teal:#3ec9a7; --teal-soft:#12332b; --bad:#ff8a80; --bad-soft:#3a1f1c; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.font-display{font-family:Archivo,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 40px}
+@media(min-width:640px){.wrap{padding:0 24px 48px}}
+button,select{min-height:36px}
+a{color:var(--accent)}
+/* header */
+.top{padding-top:28px}
+.eyebrow{font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Archivo,sans-serif;font-size:36px;line-height:1;font-weight:900;letter-spacing:-.02em;margin:8px 0 6px}
+@media(min-width:640px){h1{font-size:44px}}
+.sub{font-size:14px;color:var(--dim);line-height:1.5}
+.live-dot{display:inline-flex;align-items:center;gap:6px;background:var(--teal-soft);color:var(--teal);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px}
+.live-dot i{width:8px;height:8px;background:var(--teal);border-radius:50%;display:block;box-shadow:0 0 0 4px color-mix(in srgb, var(--teal) 18%, transparent)}
+.header-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start}
+.updated{font-size:12px;color:var(--dim);margin-top:8px}
+/* alert */
+.alert{margin-top:18px;border:1px solid color-mix(in srgb, var(--amber) 30%, var(--border));background:#fff8ec;border-radius:16px;padding:14px 16px;display:flex;gap:12px}
+@media(prefers-color-scheme:dark){.alert{background:#2a2113}}
+.alert strong{font-family:Archivo,sans-serif}
+.alert p{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--dim)}
+/* filters */
+.filters{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill-group{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px}
+.pill-group button{border:0;background:transparent;font-family:Archivo,sans-serif;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--dim)}
+.pill-group button.active{background:var(--accent);color:#fff}
+@media(prefers-color-scheme:dark){.pill-group button.active{color:#171110}}
+select{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 12px;font-weight:600;font-size:13px;max-width:100%;min-width:0}
+.filters label{min-width:0;max-width:100%}
+.filters label select{flex:1 1 auto;min-width:0}
+@media(max-width:640px){.filters label{flex:1 1 100%}}
+input[type="date"]{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 12px;font-weight:600;font-size:13px;max-width:100%;min-height:36px;font-family:Inter,system-ui,sans-serif;color-scheme:light dark}
+.day-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.day-nav{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:18px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.day-nav:disabled{opacity:.35;cursor:default}
+.day-banner{margin-top:14px;border:1px solid color-mix(in srgb, var(--teal) 35%, var(--border));background:var(--teal-soft);border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.day-banner[hidden]{display:none}
+.day-banner strong{font-family:Archivo,sans-serif;font-size:14px}
+.day-banner p{margin:2px 0 0;font-size:13px;line-height:1.5;opacity:.85}
+.day-banner button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-family:Archivo,sans-serif;font-weight:700;font-size:13px;cursor:pointer}
+/* KPI */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(min-width:900px){.kpis{grid-template-columns:1.15fr 1fr 1fr 1fr}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
+.kpi.hero{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(prefers-color-scheme:dark){.kpi.hero{color:#171110}}
+.kpi label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.75;display:block}
+.kpi .value{font-family:Archivo,sans-serif;font-size:32px;font-weight:900;line-height:1;margin-top:8px;letter-spacing:-.02em}
+@media(min-width:640px){.kpi .value{font-size:36px}}
+.kpi .sub2{font-size:12px;opacity:.8;margin-top:6px;line-height:1.4}
+/* cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-top:14px}
+.card h2{font-family:Archivo,sans-serif;font-size:16px;font-weight:800;margin:0}
+.legend{display:flex;gap:14px;font-size:12px;font-weight:600}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%}
+/* period grid */
+.period-grid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:768px){.period-grid{grid-template-columns:1fr 1fr 1fr}}
+.period-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
+.badge{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.badge.down{background:var(--bad-soft);color:var(--bad)}
+.badge.up{background:var(--teal-soft);color:var(--teal)}
+.rowline{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.rowline:last-child{border:0}
+.rowline span:first-child{color:var(--dim)}
+.rowline span:last-child{font-weight:700}
+/* campaigns */
+.campaign{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-top:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;margin-top:14px}
+@media(min-width:640px){.metrics{grid-template-columns:repeat(6,1fr)}}
+.metrics div small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.metrics div strong{font-family:Archivo,sans-serif;font-size:15px}
+/* table */
+.table-wrap{margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:10px 8px;border-bottom:1px solid var(--border)}
+td{padding:10px 8px;border-bottom:1px solid var(--border)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--surface)}
+  td{border:0;padding:4px 0;display:flex;justify-content:space-between}
+  td::before{content:attr(data-label);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+}
+/* creatives */
+.creative-grid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:900px){.creative-grid{grid-template-columns:1fr 1fr 1fr}}
+.creative-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;position:relative}
+.creative-card.first{border-color:color-mix(in srgb, var(--teal) 45%, var(--border))}
+.rank{display:inline-flex;align-items:center;gap:6px;font-family:Archivo,sans-serif;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--surface-alt);color:var(--dim)}
+.rank.r1{background:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.rank.r1{color:#171110}}
+.creative-name{font-family:Archivo,sans-serif;font-size:17px;font-weight:800;line-height:1.25;margin:10px 0 2px}
+.creative-camp{font-size:12px;color:var(--dim)}
+.cpa-box{margin-top:14px;background:var(--accent-soft);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cpa-box small{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.cpa-box strong{font-family:Archivo,sans-serif;font-size:22px;font-weight:900;color:var(--accent)}
+.creative-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:14px}
+.creative-metrics div small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.creative-metrics div strong{font-family:Archivo,sans-serif;font-size:15px}
+.preview-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 16px;border-radius:999px;background:var(--accent);color:#fff;font-family:Archivo,sans-serif;font-weight:700;font-size:13px;text-decoration:none;line-height:1}
+.preview-btn:hover{opacity:.88}
+@media(prefers-color-scheme:dark){.preview-btn{color:#171110}}
+.btn-text{border:0;background:transparent;color:var(--accent);font-family:Archivo,sans-serif;font-weight:800;font-size:14px;cursor:pointer;padding:10px 0}
+footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-height:1.6;padding:0 8px}
+.chart-box{margin-top:14px}
+#chart{width:100%;height:auto;display:block}
+.tooltip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.12);font-size:12px;display:none;z-index:5;min-width:150px}
+.campaign-exact{font-size:11px;color:var(--dim);line-height:1.5;margin-top:5px;overflow-wrap:anywhere}
+.pill-group{flex-wrap:wrap}
+@media(max-width:640px){.kpis{grid-template-columns:1fr 1fr}.kpi{padding:14px}.kpi .value{font-size:26px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <span class="eyebrow">Meta Ads · Eliane Melo</span>
-    <h1>Conversa Íntima</h1>
-    <p class="sub">Dashboard das campanhas ativas de vendas do livro Conversa Íntima (páginas F e G), a partir de 09/12/2026. Atualizado em 16/12/2026 às 10:33 — o dia de hoje entra como parcial.</p>
+  <header class="top">
+    <div class="header-row">
+      <div>
+        <div class="eyebrow">Eliane Melo · Meta Ads</div>
+        <h1>Conversa Íntima</h1>
+        <p class="sub" id="headerSub"></p>
+      </div>
+      <div style="text-align:right">
+        <span class="live-dot"><i></i> Versão compartilhável para a cliente</span>
+        <p class="updated" id="headerUpdated"></p>
+      </div>
+    </div>
+    <div class="alert" role="note">
+      <div style="font-size:20px;line-height:1">📌</div>
+      <div><strong id="alertTitle"></strong><p id="alertText"></p></div>
+    </div>
+    <div class="filters">
+      <div class="pill-group" role="group" aria-label="Período">
+        <button class="active" data-range="all">Desde o início</button>
+        <button data-range="28d">28 dias</button>
+        <button data-range="7d">7 dias</button>
+        <button data-range="day">Um dia</button>
+      </div>
+      <div class="day-controls" id="dayControls">
+        <label style="font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center">Dia específico
+          <input type="date" id="dayFilter" aria-label="Filtrar por um dia específico">
+        </label>
+        <button type="button" class="day-nav" id="prevDay" aria-label="Dia anterior com dados" title="Dia anterior com dados">‹</button>
+        <button type="button" class="day-nav" id="nextDay" aria-label="Próximo dia com dados" title="Próximo dia com dados">›</button>
+      </div>
+      <label style="font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center">Campanha
+        <select id="campFilter" aria-label="Filtrar por campanha"><option value="all">Todas as ativas de 69,00</option></select>
+      </label>
+    </div>
+  </header>
+
+  <div class="day-banner" id="dayBanner" hidden>
+    <div><strong id="dayBannerTitle">Mostrando só um dia</strong><p id="dayBannerText"></p></div>
+    <button type="button" id="clearDay">Ver desde o início</button>
   </div>
 
-  <div class="filters">
-    <div>
-      <label for="periodo">Período</label>
-      <select id="periodo">
-        <option value="all">Desde o início (09/12)</option>
-        <option value="today">Hoje (parcial)</option>
-        <option value="7d">Últimos 7 dias</option>
-        <option value="30d">Últimos 30 dias</option>
-        <option value="day">Um dia específico →</option>
-      </select>
+  <section class="kpis" aria-label="Resumo">
+    <div class="kpi hero"><label id="kpiRevLabel">Receita</label><div class="value" id="kpiRevenue"></div><div class="sub2" id="kpiRoasLine"></div></div>
+    <div class="kpi"><label id="kpiPurLabel">Compras</label><div class="value" id="kpiPurchases"></div><div class="sub2" id="kpiCpa"></div></div>
+    <div class="kpi"><label>Gasto no período</label><div class="value" id="kpiSpend"></div><div class="sub2" id="kpiCpmCpc"></div></div>
+    <div class="kpi"><label>CTR no período</label><div class="value" id="kpiCtr"></div><div class="sub2" id="kpiClicks"></div></div>
+  </section>
+
+  <section class="card" aria-label="Evolução diária">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+      <h2 id="chartTitle">Gasto × receita por dia</h2>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--teal)"></i> Receita</span>
+        <span><i class="dot" style="background:var(--amber)"></i> Gasto</span>
+        <span><i class="dot" style="background:var(--accent)"></i> Compras</span>
+      </div>
     </div>
-    <div>
-      <label for="dia">Dia específico</label>
-      <input type="date" id="dia" min="2026-12-09"/>
+    <div class="chart-box" style="position:relative">
+      <svg id="chart" viewBox="0 0 900 300" role="img" aria-label="Gráfico diário de gasto e receita"></svg>
+      <div id="tip" class="tooltip"></div>
+      <p id="chartNote" style="font-size:12px;color:var(--dim);margin:8px 0 0"></p>
     </div>
-    <button id="limpar" type="button">Limpar filtro</button>
-  </div>
-  <p class="period-label" id="period-label"></p>
+  </section>
 
-  <div class="cards" id="cards"></div>
+  <section style="margin-top:22px">
+    <h2 class="font-display" style="font-size:16px;margin:0">Conversa Íntima em três janelas</h2>
+    <div class="period-grid" id="periodGrid"></div>
+    <p id="periodBest" style="font-size:13px;color:var(--dim);line-height:1.6;margin-top:12px"></p>
+    <p id="periodNote" style="font-size:12px;color:var(--dim);line-height:1.6;margin-top:6px"></p>
+  </section>
 
-  <h2>Gasto × vendas por dia</h2>
-  <div id="bars"></div>
-  <p class="legend">Vinho = gasto no dia · Verde = receita atribuída no dia (valores ao lado: gasto → receita).</p>
+  <section style="margin-top:24px" aria-label="Criativos que mais vendem">
+    <h2 class="font-display" style="font-size:16px;margin:0" id="creativeTitle">Top 3 criativos que mais vendem</h2>
+    <p style="font-size:13px;color:var(--dim);line-height:1.6;margin:8px 0 0">Ranking por número de compras de cada anúncio nas campanhas ativas de 69,00, com desempate pelo maior gasto e o custo por compra (CPA) de cada um.</p>
+    <div class="creative-grid" id="creativeGrid"></div>
+    <p id="creativeNote" style="font-size:12px;color:var(--dim);line-height:1.6;margin-top:10px"></p>
+  </section>
 
-  <h2>Por dia</h2>
-  <div class="scroll"><table>
-    <thead><tr><th>Dia</th><th>Gasto</th><th>Impressões</th><th>Alcance</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>CPM</th><th>Compras</th><th>Custo/compra</th><th>Receita</th><th>ROAS</th></tr></thead>
-    <tbody id="daily-body"></tbody>
-  </table></div>
+  <section style="margin-top:24px">
+    <h2 class="font-display" style="font-size:16px;margin:0" id="campTitle">Campanhas</h2>
+    <div id="campaignList"></div>
+  </section>
 
-  <h2>Por campanha</h2>
-  <div class="scroll"><table>
-    <thead><tr><th>Campanha</th><th>Gasto</th><th>Impressões</th><th>Alcance</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>CPM</th><th>Compras</th><th>Custo/compra</th><th>Receita</th><th>ROAS</th></tr></thead>
-    <tbody id="camp-body"></tbody>
-  </table></div>
+  <section class="card">
+    <h2 id="dailyTitle">Dia a dia</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Data</th><th class="num">Gasto</th><th class="num">Receita</th><th class="num">Compras</th><th class="num">Custo/compra</th><th class="num">ROAS</th></tr></thead>
+      <tbody id="dailyBody"></tbody>
+    </table></div>
+    <button class="btn-text" id="toggleDays"></button>
+  </section>
 
-  <h2>Anúncios</h2>
-  <div class="scroll"><table>
-    <thead><tr><th>Anúncio</th><th>Campanha</th><th>Gasto</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>Compras</th><th>Custo/compra</th><th>Receita</th><th>ROAS</th><th>Prévia</th></tr></thead>
-    <tbody id="ads-body"></tbody>
-  </table></div>
-  <p class="legend">Anúncios ordenados por gasto. Os valores dos anúncios são de hoje / desde o início (as campanhas começaram em 09/12).</p>
-
-  <div class="note" id="note"></div>
-  <footer>Conta: CA - Secundaria (Campanhas) — BM Secundaria - Laço & Soma (Meta Ads) · Fonte: Gerenciador de Anúncios da Meta · Dashboard gerado em 16/12/2026 às 10:33</footer>
+  <footer id="footer"></footer>
 </div>
 <script>
-const D = {"account": "CA - Secundaria (Campanhas) — BM Secundaria - Laço & Soma (Meta Ads)", "ads": [{"camp": "G", "clicks": 12, "impressions": 811, "name": "Vídeo novo 08 (vídeos novos 15-12)", "preview": "https://fb.me/adspreview/facebook/1XpWa7q6Ws5wr0H", "purchases": 0, "revenue": 0.0, "spend": 33.6}, {"camp": "F", "clicks": 29, "impressions": 877, "name": "Vídeo novo 09 (vídeos novos 15-12)", "preview": "https://fb.me/adspreview/facebook/25Kgkt4GDFQub3z", "purchases": 3, "revenue": 209.7, "spend": 29.92}, {"camp": "F", "clicks": 8, "impressions": 512, "name": "Vídeo novo 08 (vídeos novos 15-12)", "preview": "https://fb.me/adspreview/facebook/2nnU0v5BZRkXTKv", "purchases": 1, "revenue": 69.9, "spend": 18.27}, {"camp": "G", "clicks": 5, "impressions": 282, "name": "Vídeo novo 09 (vídeos novos 15-12)", "preview": "https://fb.me/adspreview/facebook/2fXloXX2R4wFtf6", "purchases": 1, "revenue": 69.9, "spend": 13.12}, {"camp": "F", "clicks": 3, "impressions": 243, "name": "Vídeo novo 03 (vídeos novos 15-12)", "preview": "https://fb.me/adspreview/facebook/2e5C9YP28nzepV0", "purchases": 0, "revenue": 0.0, "spend": 6.21}, {"camp": "G", "clicks": 1, "impressions": 118, "name": "Vídeo novo 03 (vídeos novos 15-12)", "preview": "https://fb.me/adspreview/facebook/2zTo1FdJmnpySxN", "purchases": 1, "revenue": 69.9, "spend": 3.98}, {"camp": "G", "clicks": 1, "impressions": 33, "name": "LIVRO CONVERSA INTIMA JULHO 01 (caixa de pergunta LOOKALIKE)", "preview": "https://fb.me/adspreview/facebook/29P61cpkXETXjyi", "purchases": 0, "revenue": 0.0, "spend": 1.25}, {"camp": "F", "clicks": 0, "impressions": 45, "name": "LIVRO CONVERSA INTIMA JULHO 06 (caixa de pergunta LOOKALIKE)", "preview": "https://fb.me/adspreview/facebook/2tvjX3Z11XnuT5t", "purchases": 0, "revenue": 0.0, "spend": 1.05}, {"camp": "F", "clicks": 0, "impressions": 31, "name": "LIVRO CONVERSA INTIMA JULHO 03 (caixa de pergunta LOOKALIKE)", "preview": "https://fb.me/adspreview/facebook/2cawBa6kse119jy", "purchases": 0, "revenue": 0.0, "spend": 0.94}, {"camp": "G", "clicks": 1, "impressions": 35, "name": "LIVRO CONVERSA INTIMA JULHO 06 (caixa de pergunta LOOKALIKE)", "preview": "https://fb.me/adspreview/facebook/26mWJ2iPsYQ154q", "purchases": 1, "revenue": 69.9, "spend": 0.73}, {"camp": "G", "clicks": 1, "impressions": 21, "name": "LIVRO CONVERSA INTIMA JULHO 04 (caixa de pergunta LOOKALIKE)", "preview": "https://fb.me/adspreview/facebook/2jIIQprc4D9PDo7", "purchases": 0, "revenue": 0.0, "spend": 0.55}, {"camp": "F", "clicks": 0, "impressions": 32, "name": "LIVRO CONVERSA INTIMA JULHO 04 (caixa de pergunta LOOKALIKE)", "preview": "https://fb.me/adspreview/facebook/29GiLNEa483fv8N", "purchases": 0, "revenue": 0.0, "spend": 0.44}, {"camp": "F", "clicks": 0, "impressions": 19, "name": "LIVRO CONVERSA INTIMA JULHO 01 (caixa de pergunta LOOKALIKE)", "preview": "https://fb.me/adspreview/facebook/2a0ZpJnENdTiLkc", "purchases": 0, "revenue": 0.0, "spend": 0.42}, {"camp": "G", "clicks": 0, "impressions": 18, "name": "LIVRO CONVERSA INTIMA JULHO 03 (caixa de pergunta LOOKALIKE)", "preview": "https://fb.me/adspreview/facebook/2cjHBFz792oNEd4", "purchases": 0, "revenue": 0.0, "spend": 0.34}, {"camp": "F", "clicks": 0, "impressions": 4, "name": "Vídeo novo 03 (caixa de pergunta BASE)", "preview": "https://fb.me/adspreview/facebook/2drsiuO2r2V085q", "purchases": 0, "revenue": 0.0, "spend": 0.13}], "campaigns": [{"budget_day": 300.0, "id": "120252336342810749, 120252467851020749, 120252474773030749, 120252474513240749", "key": "F", "name": "Página F — original + vídeos novos 15-12 + caixa de pergunta (BASE e LOOKALIKE NOVOS)", "short": "Página F", "start": "2026-12-09", "status": "Ativa (vídeos novos e caixa de pergunta BASE/LOOKALIKE, R$ 100/dia cada; original desativada, histórico mantido)", "type": "Vendas — Compras · página /livro-conversa-intima-f/ · soma das campanhas da página F"}, {"budget_day": 300.0, "id": "120252336414180749, 120252467574190749, 120252474869460749, 120252474492520749", "key": "G", "name": "Página G — original + vídeos novos 15-12 + caixa de pergunta (BASE e LOOKALIKE NOVOS)", "short": "Página G", "start": "2026-12-09", "status": "Ativa (vídeos novos e caixa de pergunta LOOKALIKE, R$ 100/dia cada; caixa BASE preparando, sem entrega; original desativada, histórico mantido)", "type": "Vendas — Compras · página /livro-conversa-intima-g/ · soma das campanhas da página G"}], "daily_by_camp": {"F": [{"clicks": 56, "date": "2026-12-09", "impressions": 3316, "purchases": 2, "reach": 2667, "revenue": 194.0, "spend": 177.53}, {"clicks": 51, "date": "2026-12-10", "impressions": 2452, "purchases": 0, "reach": 2101, "revenue": 0.0, "spend": 121.07}, {"clicks": 26, "date": "2026-12-11", "impressions": 1348, "purchases": 0, "reach": 1196, "revenue": 0.0, "spend": 76.43}, {"clicks": 19, "date": "2026-12-14", "impressions": 1631, "purchases": 1, "reach": 1462, "revenue": 69.9, "spend": 81.43}, {"clicks": 40, "date": "2026-12-16", "impressions": 1798, "purchases": 5, "reach": 1449, "revenue": 349.5, "spend": 58.23}], "G": [{"clicks": 86, "date": "2026-12-09", "impressions": 3533, "purchases": 3, "reach": 3074, "revenue": 291.0, "spend": 192.96}, {"clicks": 42, "date": "2026-12-10", "impressions": 2116, "purchases": 0, "reach": 1779, "revenue": 0.0, "spend": 89.39}, {"clicks": 43, "date": "2026-12-11", "impressions": 2312, "purchases": 1, "reach": 2123, "revenue": 97.0, "spend": 108.17}, {"clicks": 52, "date": "2026-12-12", "impressions": 2648, "purchases": 1, "reach": 2193, "revenue": 97.0, "spend": 87.43}, {"clicks": 27, "date": "2026-12-13", "impressions": 1293, "purchases": 0, "reach": 1140, "revenue": 0.0, "spend": 55.89}, {"clicks": 16, "date": "2026-12-14", "impressions": 1054, "purchases": 0, "reach": 921, "revenue": 0.0, "spend": 77.63}, {"clicks": 22, "date": "2026-12-16", "impressions": 1333, "purchases": 3, "reach": 1092, "revenue": 209.7, "spend": 54.49}]}, "daily_total": [{"clicks": 142, "date": "2026-12-09", "impressions": 6849, "purchases": 5, "reach": 5741, "revenue": 485.0, "spend": 370.49}, {"clicks": 93, "date": "2026-12-10", "impressions": 4568, "purchases": 0, "reach": 3880, "revenue": 0.0, "spend": 210.46}, {"clicks": 69, "date": "2026-12-11", "impressions": 3660, "purchases": 1, "reach": 3319, "revenue": 97.0, "spend": 184.6}, {"clicks": 52, "date": "2026-12-12", "impressions": 2648, "purchases": 1, "reach": 2193, "revenue": 97.0, "spend": 87.43}, {"clicks": 27, "date": "2026-12-13", "impressions": 1293, "purchases": 0, "reach": 1140, "revenue": 0.0, "spend": 55.89}, {"clicks": 35, "date": "2026-12-14", "impressions": 2685, "purchases": 1, "reach": 2383, "revenue": 69.9, "spend": 159.06}, {"clicks": 62, "date": "2026-12-16", "impressions": 3131, "purchases": 8, "reach": 2541, "revenue": 559.2, "spend": 112.72}], "generated_at": "2026-12-16T10:21:00-03:00", "note": "Soma por página: campanha original (desativada, histórico de 09/12 a 14/12 mantido) + vídeos novos 15-12 + caixa de pergunta (BASE e LOOKALIKE NOVOS), encontradas ativas/ligadas na conta nesta coleta. 15/12 sem entrega nas duas páginas. 16/12 parcial, tabela de campanhas lida às 10:21 de Brasília: Página F R$ 58,23, 5 compras e R$ 349,50 de receita (vídeos novos R$ 55,33/5 compras; caixa BASE R$ 0,01 e LOOKALIKE R$ 2,89, sem compras); Página G R$ 54,49, 3 compras e R$ 209,70 (vídeos novos R$ 51,64/2 compras; caixa LOOKALIKE R$ 2,85/1 compra; caixa BASE preparando, sem entrega). Total desde 09/12 pela série diária: R$ 1.180,65 investidos, 16 compras e R$ 1.308,10 de receita (ROAS 1,11). Anúncios listados são os das campanhas ativas com gasto, lidos entre 10:10 e 10:23; por ser dia parcial, podem diferir levemente da tabela de campanhas das 10:21. A conta exibia um aviso da Meta sobre anúncios que não seguiram os Padrões de Publicidade; nas campanhas do escopo nenhum anúncio aparecia rejeitado nas telas consultadas.", "product": "Livro Conversa Íntima — Eliane Melo", "start_date": "2026-12-09"};
-const fmtBRL = v => v==null ? "—" : v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const fmtN = v => v==null ? "—" : v.toLocaleString('pt-BR');
-const fmtX = v => v==null ? "—" : v.toFixed(2).replace('.',',');
-const fmtPct = v => v==null ? "—" : v.toFixed(2).replace('.',',')+'%';
+const DATA={"product": "Livro Conversa Íntima — Eliane Melo", "client": "Eliane Melo", "account": "CA - Secundaria (Campanhas) — BM Secundaria - Laço & Soma", "account_id": "1307976412907044", "filter_label": "campanhas ativas com “69,00” no nome", "start_date": "2026-12-16", "end_date": "2026-12-16", "generated_at": "2026-12-16T11:16:00-03:00", "campaigns_read_at": "16/12/2026 às 11:16 (Brasília)", "ads_read_at": "11:01–11:09 de 16/12/2026", "note": "Somente as 6 campanhas ativas com “69,00” no nome, todas iniciadas em 16/12/2026, a R$ 100,00/dia cada. Dia 16/12 parcial: totais de campanha lidos às 11:16; anúncios lidos entre 11:01 e 11:09, por isso as somas por anúncio podem diferir levemente dos totais de campanha. “—” na tela da Meta (sem valor exibido) foi preservado nos dados e fecha como 0 nos totais do rodapé do Gerenciador.", "campaigns": [{"id": "120252474869460749", "name": "[LIVRO CONVERSA] [PURCHASE] [BASE] — PÁGINA G [criativo caixa de pergunta] -69,00", "short": "Página G — BASE caixa de pergunta", "status": "Ativo", "budget_day": 100.0, "start": "2026-12-16"}, {"id": "120252474773030749", "name": "[LIVRO CONVERSA] [PURCHASE] [BASE] - PÁGINA F — [Caixa de pergunta] -69,00", "short": "Página F — BASE caixa de pergunta", "status": "Ativo", "budget_day": 100.0, "start": "2026-12-16"}, {"id": "120252474513240749", "name": "[LIVRO CONVERSA] [PURCHASE] [LOOKALIKE NOVOS] - PÁGINA F — [Caixa de pergunta] - 69,00", "short": "Página F — LOOKALIKE caixa de pergunta", "status": "Ativo", "budget_day": 100.0, "start": "2026-12-16"}, {"id": "120252474492520749", "name": "[LIVRO CONVERSA] [PURCHASE] [LOOKALIKE NOVOS] — PÁGINA G [criativo caixa de pergunta] - 69,00", "short": "Página G — LOOKALIKE caixa de pergunta", "status": "Ativo", "budget_day": 100.0, "start": "2026-12-16"}, {"id": "120252467851020749", "name": "[LIVRO CONVERSA] [PURCHASE] [LOOKALIKE NOVOS] - PÁGINA F — vídeos novos 15-12 - 69,00", "short": "Página F — vídeos novos", "status": "Ativo", "budget_day": 100.0, "start": "2026-12-16"}, {"id": "120252467574190749", "name": "[LIVRO CONVERSA] [PURCHASE] [LOOKALIKE NOVOS] — PÁGINA G — vídeos novos 15-12 - 69,00", "short": "Página G — vídeos novos", "status": "Ativo", "budget_day": 100.0, "start": "2026-12-16"}], "daily_total": [{"date": "2026-12-16", "spend": 173.71, "impressions": 4346, "reach": 3186, "clicks": 78, "purchases": 9, "revenue": 629.1}], "daily_by_camp": {"120252474869460749": [{"date": "2026-12-16", "spend": 19.35, "impressions": 373, "reach": 314, "clicks": 5, "purchases": 1, "revenue": 69.9}], "120252474773030749": [{"date": "2026-12-16", "spend": 23.59, "impressions": 399, "reach": 354, "clicks": 6, "purchases": null, "revenue": 0.0}], "120252474513240749": [{"date": "2026-12-16", "spend": 6.02, "impressions": 234, "reach": 194, "clicks": null, "purchases": null, "revenue": 0.0}], "120252474492520749": [{"date": "2026-12-16", "spend": 7.32, "impressions": 185, "reach": 159, "clicks": 4, "purchases": 1, "revenue": 69.9}], "120252467851020749": [{"date": "2026-12-16", "spend": 61.04, "impressions": 1830, "reach": 1454, "clicks": 42, "purchases": 5, "revenue": 349.5}], "120252467574190749": [{"date": "2026-12-16", "spend": 56.39, "impressions": 1325, "reach": 1073, "clicks": 21, "purchases": 2, "revenue": 139.8}]}, "ads": [{"id": "120252474869470749", "campaign_id": "120252474869460749", "name": "LIVRO CONVERSA INTIMA JULHO 01", "status": "Ligado · Em aprendizado", "spend": 5.99, "impressions": 94, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/1XwBHw2vqcCJ5kT"}, {"id": "120252474869490749", "campaign_id": "120252474869460749", "name": "LIVRO CONVERSA INTIMA JULHO 06", "status": "Ligado · Em aprendizado", "spend": 0.06, "impressions": 3, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/2YWvZcb5mueLi91"}, {"id": "120252474869480749", "campaign_id": "120252474869460749", "name": "LIVRO CONVERSA INTIMA JULHO 04", "status": "Ligado · Em aprendizado", "spend": 0.65, "impressions": 3, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/27QQQeG9WRnZo0s"}, {"id": "120252474952720749", "campaign_id": "120252474869460749", "name": "Vídeo novo 09", "status": "Ligado · Em aprendizado", "spend": 7.85, "impressions": 135, "clicks": 2, "purchases": 1, "revenue": 69.9, "preview": "https://fb.me/adspreview/facebook/2lXca31iZD9qyFT"}, {"id": "120252474952730749", "campaign_id": "120252474869460749", "name": "Vídeo novo 03", "status": "Ligado · Em aprendizado", "spend": 0.98, "impressions": 36, "clicks": 1, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/25CBIcxEdqeEs4k"}, {"id": "120252474869500749", "campaign_id": "120252474869460749", "name": "LIVRO CONVERSA INTIMA JULHO 03", "status": "Ligado · Em aprendizado", "spend": 0.09, "impressions": 1, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/qzMfqCfZKLUrPur"}, {"id": "120252474773060749", "campaign_id": "120252474773030749", "name": "LIVRO CONVERSA INTIMA JULHO 03", "status": "Ligado · Em aprendizado", "spend": 0.08, "impressions": 4, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/2kINzjgPVLgtBMI"}, {"id": "120252474773050749", "campaign_id": "120252474773030749", "name": "LIVRO CONVERSA INTIMA JULHO 06", "status": "Ligado · Em aprendizado", "spend": 0.31, "impressions": 12, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/2fasio5S2brsk3G"}, {"id": "120252474842900749", "campaign_id": "120252474773030749", "name": "Vídeo novo 08", "status": "Ligado · Em aprendizado", "spend": 2.09, "impressions": 21, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/2cSQE98Ot7sk1Kp"}, {"id": "120252474773070749", "campaign_id": "120252474773030749", "name": "LIVRO CONVERSA INTIMA JULHO 01", "status": "Ligado · Em aprendizado", "spend": 0.02, "impressions": 2, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/2eX0y7fQjMVYXt6"}, {"id": "120252474842910749", "campaign_id": "120252474773030749", "name": "Vídeo novo 09", "status": "Ligado · Em aprendizado", "spend": 0.99, "impressions": 19, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/2pz29ecoSzUGxDt"}, {"id": "120252474842920749", "campaign_id": "120252474773030749", "name": "Vídeo novo 03", "status": "Ligado · Em aprendizado", "spend": 13.52, "impressions": 232, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/26bxaFMxPDasBHt"}, {"id": "120252474773040749", "campaign_id": "120252474773030749", "name": "LIVRO CONVERSA INTIMA JULHO 04", "status": "Ligado · Em aprendizado", "spend": 4.26, "impressions": 66, "clicks": 2, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/2qpijZ6V3bvxbvZ"}, {"id": "120252474513270749", "campaign_id": "120252474513240749", "name": "LIVRO CONVERSA INTIMA JULHO 06", "status": "Ligado · Em aprendizado", "spend": 1.28, "impressions": 53, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/26cgBvjsajSPmWb"}, {"id": "120252474513260749", "campaign_id": "120252474513240749", "name": "LIVRO CONVERSA INTIMA JULHO 01", "status": "Ligado · Em aprendizado", "spend": 0.55, "impressions": 22, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/2nApfqwsAcYsuJo"}, {"id": "120252474513250749", "campaign_id": "120252474513240749", "name": "LIVRO CONVERSA INTIMA JULHO 04", "status": "Ligado · Em aprendizado", "spend": 0.5, "impressions": 37, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/27rwGO83ZZRiYtj"}, {"id": "120252474513280749", "campaign_id": "120252474513240749", "name": "LIVRO CONVERSA INTIMA JULHO 03", "status": "Ligado · Em aprendizado", "spend": 3.13, "impressions": 102, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/2bxqhFw6n0Trf4v"}, {"id": "120252474492560749", "campaign_id": "120252474492520749", "name": "LIVRO CONVERSA INTIMA JULHO 03", "status": "Ligado · Em aprendizado", "spend": 0.35, "impressions": 20, "clicks": null, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/2hHm9FVfHHdelZi"}, {"id": "120252474492550749", "campaign_id": "120252474492520749", "name": "LIVRO CONVERSA INTIMA JULHO 06", "status": "Ligado · Em aprendizado", "spend": 4.84, "impressions": 95, "clicks": 2, "purchases": 1, "revenue": 69.9, "preview": "https://fb.me/adspreview/facebook/2oqg4v72tmRO0Yu"}, {"id": "120252474492530749", "campaign_id": "120252474492520749", "name": "LIVRO CONVERSA INTIMA JULHO 01", "status": "Ligado · Em aprendizado", "spend": 1.26, "impressions": 37, "clicks": 1, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/24EyYUfHE91nR03"}, {"id": "120252474492540749", "campaign_id": "120252474492520749", "name": "LIVRO CONVERSA INTIMA JULHO 04", "status": "Ligado · Em aprendizado", "spend": 0.67, "impressions": 23, "clicks": 1, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/24lgS8YkHfY2NtL"}, {"id": "120252467880560749", "campaign_id": "120252467851020749", "name": "Vídeo novo 08", "status": "Ligado · Em aprendizado", "spend": 21.82, "impressions": 587, "clicks": 9, "purchases": 1, "revenue": 69.9, "preview": "https://fb.me/adspreview/facebook/294lbKFaa9DWinFi"}, {"id": "120252467880570749", "campaign_id": "120252467851020749", "name": "Vídeo novo 09", "status": "Ligado · Em aprendizado", "spend": 32.32, "impressions": 963, "clicks": 30, "purchases": 4, "revenue": 279.6, "preview": "https://fb.me/adspreview/facebook/2cKN8fQrzIwMVFZ"}, {"id": "120252467851050749", "campaign_id": "120252467851020749", "name": "Vídeo novo 03", "status": "Ligado · Em aprendizado", "spend": 6.65, "impressions": 267, "clicks": 3, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/24PabR2Ys7S2aar"}, {"id": "120252467638740749", "campaign_id": "120252467574190749", "name": "Vídeo novo 08", "status": "Ligado · Em aprendizado", "spend": 36.98, "impressions": 882, "clicks": 14, "purchases": null, "revenue": 0.0, "preview": "https://fb.me/adspreview/facebook/2cMGb67AzqYNodS"}, {"id": "120252467638750749", "campaign_id": "120252467574190749", "name": "Vídeo novo 09", "status": "Ligado · Em aprendizado", "spend": 13.71, "impressions": 306, "clicks": 5, "purchases": 1, "revenue": 69.9, "preview": "https://fb.me/adspreview/facebook/27New9oJ8mrqR8Q"}, {"id": "120252467574220749", "campaign_id": "120252467574190749", "name": "Vídeo novo 03", "status": "Ligado · Em aprendizado", "spend": 4.55, "impressions": 125, "clicks": 1, "purchases": 1, "revenue": 69.9, "preview": "https://fb.me/adspreview/facebook/25VyDoxr8n6l7s1"}]};
+const CAMPAIGNS=DATA.campaigns||[];
+const DAILY=DATA.daily_total||[];
+const DAILY_BY_CAMP=DATA.daily_by_camp||{};
+const ADS=DATA.ads||[];
+const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const brl0=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:2});
+const numFmt=new Intl.NumberFormat('pt-BR');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmtRoas(v){return v==null||!isFinite(v)?'—':v.toFixed(2).replace('.',',')}
+function fmtPct(v){return v==null||!isFinite(v)?'—':v.toFixed(2).replace('.',',')+'%'}
+function dObj(iso){const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d)}
+function isoOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmtDate(iso){return dObj(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
+function fmtDateFull(iso){return dObj(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})}
+function fmtDateLong(iso){return dObj(iso).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})}
+const START=DATA.start_date||(DAILY[0]&&DAILY[0].date);
+const END=DATA.end_date||(DAILY.length?DAILY[DAILY.length-1].date:START);
+const AVAILABLE_DAYS=DAILY.map(r=>r.date).slice().sort();
+let currentRange='all', currentCamp='all', showAll=false, currentDay=END;
+const rangeLabelMap={all:'desde o início','28d':'últimos 28 dias','7d':'últimos 7 dias'};
+function isDay(){return currentRange==='day'}
+function rangeLabel(){return isDay()?('em '+fmtDateFull(currentDay)):rangeLabelMap[currentRange]}
+function rowsFor(camp){return (camp==='all'?DAILY:(DAILY_BY_CAMP[camp]||[])).slice().sort((a,b)=>a.date.localeCompare(b.date))}
+function cutoff(days){const d=dObj(END);d.setDate(d.getDate()-(days-1));const c=isoOf(d);return c<START?START:c}
+function rowsInRange(camp,range){
+  let rows=rowsFor(camp);
+  if(range==='day') return rows.filter(r=>r.date===currentDay);
+  if(range==='7d') return rows.filter(r=>r.date>=cutoff(7));
+  if(range==='28d') return rows.filter(r=>r.date>=cutoff(28));
+  return rows;
+}
 function agg(rows){
-  const t = rows.reduce((a,r)=>({spend:a.spend+r.spend, impressions:a.impressions+r.impressions, reach:a.reach+r.reach, clicks:a.clicks+r.clicks, purchases:a.purchases+r.purchases, revenue:a.revenue+r.revenue}), {spend:0,impressions:0,reach:0,clicks:0,purchases:0,revenue:0});
-  t.ctr = t.impressions? t.clicks/t.impressions*100 : null;
-  t.cpc = t.clicks? t.spend/t.clicks : null;
-  t.cpm = t.impressions? t.spend/t.impressions*1000 : null;
-  t.cpa = t.purchases? t.spend/t.purchases : null;
-  t.roas = t.spend? t.revenue/t.spend : null;
-  return t;
+  const a={spend:0,revenue:0,purchases:0,impressions:0,clicks:0,reach:0,hasData:rows.length>0};
+  let clicksKnown=false;
+  rows.forEach(r=>{a.spend+=r.spend||0;a.revenue+=r.revenue||0;a.purchases+=r.purchases||0;a.impressions+=r.impressions||0;a.reach+=r.reach||0;if(r.clicks!=null){clicksKnown=true;a.clicks+=r.clicks}});
+  if(!clicksKnown) a.clicks=null;
+  a.roas=a.spend>0?a.revenue/a.spend:null; a.cpa=a.purchases>0?a.spend/a.purchases:null;
+  a.ctr=(a.clicks!=null&&a.impressions>0)?a.clicks/a.impressions*100:null;
+  a.cpc=(a.clicks!=null&&a.clicks>0)?a.spend/a.clicks:null;
+  a.cpm=a.impressions>0?a.spend/a.impressions*1000:null;
+  return a;
 }
-function inPeriod(dateStr){
-  const mode = document.getElementById('periodo').value;
-  const today = D.daily_total.length? D.daily_total[D.daily_total.length-1].date : null;
-  if(mode==='all') return true;
-  if(mode==='today') return dateStr===today;
-  if(mode==='day'){ const d=document.getElementById('dia').value; return d? dateStr===d : true; }
-  if(mode==='7d'||mode==='30d'){
-    const days = mode==='7d'?7:30; if(!today) return true;
-    const end = new Date(today+'T12:00:00'); const start = new Date(end); start.setDate(start.getDate()-(days-1));
-    const d = new Date(dateStr+'T12:00:00'); return d>=start && d<=end;
+function campName(id){const c=CAMPAIGNS.find(x=>x.id===id);return c?c.short:'Campanha'}
+
+function renderHeader(){
+  document.getElementById('headerSub').innerHTML=esc(DATA.account)+'<br>'+esc(fmtDateFull(START))+' até '+esc(fmtDateFull(END))+' · '+CAMPAIGNS.length+' '+esc(DATA.filter_label||'campanhas ativas');
+  document.getElementById('headerUpdated').innerHTML='Retrato dos dados até '+esc(fmtDate(END)+'/'+END.slice(0,4))+'<br>Gerado em '+esc(DATA.campaigns_read_at||'')+' a partir da Meta Ads';
+  const total=agg(DAILY);
+  const ranked=CAMPAIGNS.map(c=>({c,a:agg(rowsFor(c.id))})).sort((x,y)=>(y.a.purchases-x.a.purchases)||(y.a.revenue-x.a.revenue)||(y.a.spend-x.a.spend));
+  const best=ranked[0];
+  document.getElementById('alertTitle').textContent=AVAILABLE_DAYS.length<=1?'Primeiro dia das campanhas de 69,00':'Campanhas de 69,00 em veiculação';
+  document.getElementById('alertText').innerHTML='Desde o início: <b style="color:var(--text)">ROAS '+fmtRoas(total.roas)+'</b>, '+brl.format(total.revenue)+' de receita sobre '+brl.format(total.spend)+' investidos e '+numFmt.format(total.purchases)+' compras.'+(best?' Melhor em compras até aqui: <b style="color:var(--text)">'+esc(best.c.short)+'</b>, com '+numFmt.format(best.a.purchases)+' compras.':'')+' O dia '+fmtDate(END)+' ainda está parcial.';
+  document.getElementById('footer').innerHTML='Fonte: Meta Ads · conta '+esc(DATA.account)+' · somente '+esc(DATA.filter_label||'campanhas ativas')+'.<br>'+esc(DATA.note||'')+'<br>Esta é a versão compartilhável do dashboard; a atualização diária mantém este mesmo link.';
+}
+
+function renderKPIs(){
+  const a=agg(rowsInRange(currentCamp,currentRange));
+  const banner=document.getElementById('dayBanner');
+  if(isDay()){
+    banner.hidden=false;
+    document.getElementById('dayBannerTitle').textContent='Mostrando só '+fmtDateLong(currentDay);
+    document.getElementById('dayBannerText').textContent=a.hasData?`${numFmt.format(a.purchases)} compras · ROAS ${fmtRoas(a.roas)} · ${brl.format(a.spend)} de gasto no dia. Os cards, o gráfico e a tabela abaixo estão filtrados para este dia.`:`Sem veiculação registrada neste dia na série diária salva (${fmtDate(START)} a ${fmtDate(END)}/${END.slice(0,4)}). Use as setas para ir a um dia com dados.`;
+  } else banner.hidden=true;
+  document.getElementById('kpiRevenue').textContent=brl0.format(a.revenue);
+  document.getElementById('kpiRoasLine').innerHTML=`ROAS <b>${fmtRoas(a.roas)}</b> sobre ${brl0.format(a.spend)} investidos`;
+  document.getElementById('kpiPurchases').textContent=numFmt.format(a.purchases);
+  document.getElementById('kpiCpa').textContent=`Custo por compra ${a.cpa?brl.format(a.cpa):'—'}`;
+  document.getElementById('kpiSpend').textContent=brl0.format(a.spend);
+  document.getElementById('kpiCpmCpc').textContent=`CPM ${a.cpm?brl.format(a.cpm):'—'} · CPC ${a.cpc?brl.format(a.cpc):'—'}`;
+  document.getElementById('kpiCtr').textContent=fmtPct(a.ctr);
+  document.getElementById('kpiClicks').textContent=`${a.clicks==null?'—':numFmt.format(a.clicks)} cliques · ${numFmt.format(a.impressions)} impressões`;
+  document.getElementById('kpiRevLabel').textContent=isDay()?`Receita · ${fmtDateFull(currentDay)}`:(currentRange==='all'?`Receita · desde ${fmtDate(START)}/${START.slice(0,4)}`:`Receita · ${rangeLabelMap[currentRange]}`);
+  document.getElementById('kpiPurLabel').textContent=`Compras · ${rangeLabel()}`;
+  document.getElementById('campTitle').textContent=`Campanhas ativas de 69,00 · ${rangeLabel()}`;
+  const idx=AVAILABLE_DAYS.indexOf(currentDay);
+  document.getElementById('prevDay').disabled=idx<=0;
+  document.getElementById('nextDay').disabled=idx===-1?false:idx>=AVAILABLE_DAYS.length-1;
+}
+
+function renderPeriodGrid(){
+  const periods=[['all','Desde o início · '+fmtDate(START)+' a '+fmtDate(END)+'/'+END.slice(0,4)],['28d','Últimos 28 dias · '+fmtDate(cutoff(28))+' a '+fmtDate(END)+'/'+END.slice(0,4)],['7d','Últimos 7 dias · '+fmtDate(cutoff(7))+' a '+fmtDate(END)+'/'+END.slice(0,4)]];
+  const aggs={}; periods.forEach(([p])=>aggs[p]=agg(rowsInRange(currentCamp,p)));
+  const a28=aggs['28d'],a7=aggs['7d'];
+  const same=AVAILABLE_DAYS.length<=7;
+  const roasDelta=(!same&&a28.roas&&a7.roas)?((a7.roas-a28.roas)/a28.roas*100):null;
+  const cpaDelta=(!same&&a28.cpa&&a7.cpa)?((a7.cpa-a28.cpa)/a28.cpa*100):null;
+  document.getElementById('periodGrid').innerHTML=periods.map(([p,label])=>{
+    const a=aggs[p],is7=p==='7d';
+    return `<div class="period-card">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)">${esc(label)}</div>
+      <div style="font-family:Archivo,sans-serif;font-size:26px;font-weight:900;margin-top:8px">ROAS ${fmtRoas(a.roas)} ${is7&&roasDelta!=null?`<span class="badge ${roasDelta<0?'down':'up'}">${roasDelta>0?'▲':'▼'} ${Math.abs(roasDelta).toFixed(1).replace('.',',')}% vs 28d</span>`:''}</div>
+      <div style="margin-top:10px">
+        <div class="rowline"><span>Receita</span><span>${brl.format(a.revenue)}</span></div>
+        <div class="rowline"><span>Gasto</span><span>${brl.format(a.spend)}</span></div>
+        <div class="rowline"><span>Compras</span><span>${numFmt.format(a.purchases)}</span></div>
+        <div class="rowline"><span>Custo por compra</span><span>${a.cpa?brl.format(a.cpa):'—'} ${is7&&cpaDelta!=null?`<span class="badge ${cpaDelta>0?'down':'up'}">${cpaDelta>0?'▲':'▼'} ${Math.abs(cpaDelta).toFixed(1).replace('.',',')}%</span>`:''}</span></div>
+        <div class="rowline"><span>CTR</span><span>${fmtPct(a.ctr)}</span></div>
+      </div></div>`;
+  }).join('');
+  const ranked=CAMPAIGNS.map(c=>({c,a:agg(rowsFor(c.id))})).filter(x=>x.a.spend>0&&x.a.purchases>0).sort((x,y)=>(y.a.roas||0)-(x.a.roas||0));
+  document.getElementById('periodBest').innerHTML=ranked.length?`Melhor ROAS desde o início: <strong style="color:var(--text)">${esc(ranked[0].c.short)}</strong>, com ROAS ${fmtRoas(ranked[0].a.roas)} — ${brl.format(ranked[0].a.revenue)} de receita sobre ${brl.format(ranked[0].a.spend)} investidos e ${numFmt.format(ranked[0].a.purchases)} compras.`:'';
+  document.getElementById('periodNote').textContent='Como ler: as janelas são calculadas da série diária salva e incluem o dia '+fmtDate(END)+' parcial. '+(AVAILABLE_DAYS.length<=1?'Como as campanhas começaram hoje, desde o início, 28 dias e 7 dias mostram o mesmo único dia — nenhum dia anterior foi inventado.':'');
+}
+
+function renderCampaigns(){
+  const totals=CAMPAIGNS.map(c=>({c,t:agg(rowsInRange(c.id,currentRange))}));
+  const periodSpend=totals.reduce((s,x)=>s+x.t.spend,0);
+  const maxSpend=Math.max(1,...totals.map(x=>x.t.spend));
+  totals.sort((x,y)=>y.t.spend-x.t.spend);
+  document.getElementById('campaignList').innerHTML=totals.map(({c,t})=>{
+    if(!t.hasData||t.spend===0){
+      return `<article class="campaign"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 class="font-display" style="margin:0;font-size:15px">${esc(c.short)}</h3><span style="font-family:Archivo,sans-serif;font-weight:900;color:var(--dim)">Sem gasto no período</span></div><p class="campaign-exact">${esc(c.name)} · ${esc(c.status||'Ativo')} · ${brl.format(c.budget_day||0)}/dia</p></article>`;
+    }
+    return `<article class="campaign">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
+        <h3 class="font-display" style="margin:0;font-size:15px">${esc(c.short)}</h3>
+        <span style="font-family:Archivo,sans-serif;font-weight:900;color:var(--teal);font-size:18px">ROAS ${fmtRoas(t.roas)}</span>
+      </div>
+      <p class="campaign-exact">${esc(c.name)} · ${esc(c.status||'Ativo')} · ${brl.format(c.budget_day||0)}/dia · receita ${brl.format(t.revenue)}</p>
+      <div class="metrics">
+        <div><small>Gasto</small><strong>${brl0.format(t.spend)}</strong></div>
+        <div><small>Compras</small><strong>${numFmt.format(t.purchases)}</strong></div>
+        <div><small>Custo/compra</small><strong>${t.cpa?brl.format(t.cpa):'—'}</strong></div>
+        <div><small>CTR</small><strong>${fmtPct(t.ctr)}</strong></div>
+        <div><small>CPC</small><strong>${t.cpc?brl.format(t.cpc):'—'}</strong></div>
+        <div><small>CPM</small><strong>${t.cpm?brl.format(t.cpm):'—'}</strong></div>
+      </div>
+      <div style="height:6px;background:var(--surface-alt);border-radius:999px;margin-top:14px;overflow:hidden"><div style="height:100%;background:var(--accent);width:${Math.min(100,t.spend/maxSpend*100)}%"></div></div>
+      <p style="font-size:11px;color:var(--dim);margin:6px 0 0">Participação no gasto das campanhas de 69,00 (${esc(rangeLabel())}): ${periodSpend>0?(t.spend/periodSpend*100).toFixed(1).replace('.',','):'0,0'}%</p>
+    </article>`;
+  }).join('');
+}
+
+function contextRows(){return isDay()?rowsFor(currentCamp):rowsInRange(currentCamp,currentRange)}
+function renderChart(){
+  const rows=contextRows();
+  document.getElementById('chartTitle').textContent=isDay()?('Gasto × receita por dia · destaque para '+fmtDateFull(currentDay)):'Gasto × receita por dia';
+  document.getElementById('chartNote').textContent=isDay()?'O dia selecionado está destacado no gráfico. Os cards e a tabela abaixo mostram só esse dia.':(rows.length<=1?'Só há um dia de veiculação até aqui ('+fmtDate(END)+' parcial). Passe o dedo / mouse sobre o gráfico para ver o dia.':'Série diária das campanhas ativas de 69,00, com o dia '+fmtDate(END)+' parcial. Passe o dedo / mouse sobre o gráfico para ver o dia.');
+  const svg=document.getElementById('chart');
+  const W=900,H=300,padL=64,padR=16,padT=16,padB=32,innerW=W-padL-padR,innerH=H-padT-padB;
+  if(!rows.length){svg.innerHTML=`<text x="450" y="150" text-anchor="middle" font-size="14" fill="var(--dim)">Sem dados no período</text>`;return}
+  const maxVal=Math.max(10,...rows.map(r=>Math.max(r.spend||0,r.revenue||0)))*1.12;
+  const maxPurch=Math.max(1,...rows.map(r=>r.purchases||0));
+  const x=i=>padL+(rows.length<=1?innerW/2:i/(rows.length-1)*innerW);
+  const y=v=>padT+innerH-((v||0)/maxVal)*innerH;
+  const yP=v=>padT+innerH-((v||0)/maxPurch)*innerH*0.55;
+  let html='';
+  for(let g=0;g<=4;g++){const val=maxVal*g/4,yy=y(val);html+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--border)" stroke-dasharray="3 3"/><text x="${padL-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--dim)">R$${Math.round(val).toLocaleString('pt-BR')}</text>`}
+  const barW=Math.min(56,Math.max(6,innerW/rows.length*0.55));
+  rows.forEach((r,i)=>{const by=yP(r.purchases||0);html+=`<rect x="${x(i)-barW/2}" y="${by}" width="${barW}" height="${padT+innerH-by}" rx="3" fill="var(--accent)" opacity="0.18"><title>${esc(r.date)}</title></rect>`});
+  if(isDay()){const hi=rows.findIndex(r=>r.date===currentDay);if(hi>=0){const hx=x(hi);html+=`<line x1="${hx}" y1="${padT}" x2="${hx}" y2="${padT+innerH}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.75"/><text x="${hx}" y="${padT+12}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">${fmtDate(rows[hi].date)}</text>`}}
+  if(rows.length>1){
+    const area=`M ${x(0)},${y(rows[0].revenue)} `+rows.map((r,i)=>`L ${x(i)},${y(r.revenue)}`).join(' ')+` L ${x(rows.length-1)},${padT+innerH} L ${x(0)},${padT+innerH} Z`;
+    html+=`<path d="${area}" fill="var(--teal)" opacity="0.12"/><polyline points="${rows.map((r,i)=>`${x(i)},${y(r.revenue)}`).join(' ')}" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    html+=`<polyline points="${rows.map((r,i)=>`${x(i)},${y(r.spend)}`).join(' ')}" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   }
-  return true;
+  rows.forEach((r,i)=>{
+    const sel=isDay()&&r.date===currentDay;
+    html+=`<circle cx="${x(i)}" cy="${y(r.revenue)}" r="${sel||rows.length===1?7:3.5}" fill="var(--teal)" stroke="var(--surface)" stroke-width="1.5"/><circle cx="${x(i)}" cy="${y(r.spend)}" r="${sel||rows.length===1?6:3}" fill="var(--amber)" stroke="var(--surface)" stroke-width="1.2"/>`;
+    if(rows.length===1) html+=`<text x="${x(i)+14}" y="${y(r.revenue)+4}" font-size="12" font-weight="700" fill="var(--teal)">${esc(brl.format(r.revenue||0))}</text><text x="${x(i)+14}" y="${y(r.spend)+4}" font-size="12" font-weight="700" fill="var(--amber)">${esc(brl.format(r.spend||0))}</text>`;
+    if(i%Math.ceil(rows.length/6)===0||i===rows.length-1) html+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--dim)">${fmtDate(r.date)}</text>`;
+  });
+  rows.forEach((r,i)=>{const w=innerW/rows.length;html+=`<rect x="${padL+i*w}" y="${padT}" width="${w}" height="${innerH}" fill="transparent" data-hit="${i}" style="cursor:pointer"/>`});
+  svg.innerHTML=html;
+  const tip=document.getElementById('tip'),box=svg.parentElement;
+  function show(idx){const r=rows[idx];tip.style.display='block';tip.innerHTML=`<div style="font-family:Archivo,sans-serif;font-weight:800">${fmtDateFull(r.date)}</div><div style="color:var(--teal)">Receita: <b>${brl.format(r.revenue||0)}</b></div><div style="color:var(--amber)">Gasto: <b>${brl.format(r.spend||0)}</b></div><div>Compras: <b>${numFmt.format(r.purchases||0)}</b> · ROAS ${r.spend?fmtRoas((r.revenue||0)/r.spend):'—'}</div>`}
+  svg.querySelectorAll('[data-hit]').forEach(el=>{
+    el.addEventListener('mouseenter',()=>show(+el.getAttribute('data-hit')));
+    el.addEventListener('mousemove',e=>{const rect=box.getBoundingClientRect();tip.style.left=Math.min(rect.width-170,Math.max(0,e.clientX-rect.left+12))+'px';tip.style.top=Math.max(0,e.clientY-rect.top-10)+'px'});
+    el.addEventListener('mouseleave',()=>tip.style.display='none');
+    el.addEventListener('click',()=>{show(+el.getAttribute('data-hit'));tip.style.left='12px';tip.style.top='12px'});
+  });
 }
-function render(){
-  const rows = D.daily_total.filter(r=>inPeriod(r.date));
-  const t = agg(rows);
-  const cards = [
-    ['Investimento', fmtBRL(t.spend), ''],
-    ['Compras', fmtN(t.purchases), ''],
-    ['Custo por compra', fmtBRL(t.cpa), ''],
-    ['Receita', fmtBRL(t.revenue), ''],
-    ['ROAS', fmtX(t.roas), ''],
-    ['Impressões', fmtN(t.impressions), ''],
-    ['Alcance', fmtN(t.reach), ''],
-    ['Cliques no link', fmtN(t.clicks), ''],
-    ['CTR (link)', fmtPct(t.ctr), ''],
-    ['CPC (link)', fmtBRL(t.cpc), ''],
-    ['CPM', fmtBRL(t.cpm), '']
-  ];
-  document.getElementById('cards').innerHTML = cards.map(c=>`<div class="card"><small>${c[0]}</small><strong>${c[1]}</strong><span>${c[2]}</span></div>`).join('');
-  const modeTxt = {'all':'Desde o início','today':'Hoje (parcial)','7d':'Últimos 7 dias','30d':'Últimos 30 dias','day':'Dia específico'}[document.getElementById('periodo').value];
-  document.getElementById('period-label').textContent = 'Período: '+modeTxt+' · '+rows.length+' dia(s) com dados';
-  const maxV = Math.max(1, ...rows.map(r=>Math.max(r.spend, r.revenue)));
-  document.getElementById('bars').innerHTML = rows.slice().reverse().map(r=>`<div class="bar-row"><div class="bar-date">${r.date.split('-').reverse().join('/')}</div><div class="bar-track"><div class="bar spend" style="width:${(r.spend/maxV*100).toFixed(1)}%"></div><div class="bar sales" style="width:${(r.revenue/maxV*100).toFixed(1)}%"></div></div><div class="bar-val">${fmtBRL(r.spend)} → ${fmtBRL(r.revenue)}</div></div>`).join('') || '<p class="legend">Sem dados no período.</p>';
-  document.getElementById('daily-body').innerHTML = rows.slice().reverse().map(r=>{ const a=agg([r]); return `<tr><td>${r.date.split('-').reverse().join('/')}</td><td>${fmtBRL(r.spend)}</td><td>${fmtN(r.impressions)}</td><td>${fmtN(r.reach)}</td><td>${fmtN(r.clicks)}</td><td>${fmtPct(a.ctr)}</td><td>${fmtBRL(a.cpc)}</td><td>${fmtBRL(a.cpm)}</td><td>${fmtN(r.purchases)}</td><td>${fmtBRL(a.cpa)}</td><td>${fmtBRL(r.revenue)}</td><td>${fmtX(a.roas)}</td></tr>`; }).join('');
-  document.getElementById('camp-body').innerHTML = D.campaigns.map(c=>{
-    const cr = (D.daily_by_camp[c.key]||[]).filter(r=>inPeriod(r.date)); const a = agg(cr);
-    return `<tr><td><strong>${c.short}</strong><br><span style="color:var(--dim);font-size:12px">${c.name}<br>${c.type}<br>Status: ${c.status}</span></td><td>${fmtBRL(a.spend)}</td><td>${fmtN(a.impressions)}</td><td>${fmtN(a.reach)}</td><td>${fmtN(a.clicks)}</td><td>${fmtPct(a.ctr)}</td><td>${fmtBRL(a.cpc)}</td><td>${fmtBRL(a.cpm)}</td><td>${fmtN(a.purchases)}</td><td>${fmtBRL(a.cpa)}</td><td>${fmtBRL(a.revenue)}</td><td>${fmtX(a.roas)}</td></tr>`;
+
+function renderDailyTable(){
+  const rows=rowsInRange(currentCamp,currentRange).slice().reverse();
+  document.getElementById('dailyTitle').textContent=isDay()?('Dia selecionado · '+fmtDateFull(currentDay)):'Dia a dia';
+  const btn=document.getElementById('toggleDays');
+  if(!rows.length){
+    document.getElementById('dailyBody').innerHTML=`<tr><td colspan="6" style="text-align:left">Sem registro neste período na série diária salva (${fmtDate(START)} a ${fmtDate(END)}/${END.slice(0,4)}).</td></tr>`;
+    btn.style.display='none';return;
+  }
+  const show=showAll?rows:rows.slice(0,14);
+  document.getElementById('dailyBody').innerHTML=show.map(r=>{
+    const cpa=r.purchases?r.spend/r.purchases:null,roas=r.spend?(r.revenue||0)/r.spend:null;
+    return `<tr>
+      <td data-label="Data"><b>${fmtDate(r.date)}/${r.date.slice(0,4)}</b><br><span style="font-size:12px;color:var(--dim)">${fmtDateFull(r.date)}</span></td>
+      <td class="num" data-label="Gasto">${brl.format(r.spend||0)}</td>
+      <td class="num" data-label="Receita">${brl.format(r.revenue||0)}</td>
+      <td class="num" data-label="Compras">${numFmt.format(r.purchases||0)}</td>
+      <td class="num" data-label="Custo/compra">${cpa?brl.format(cpa):'—'}</td>
+      <td class="num" data-label="ROAS"><b style="color:var(--teal)">${fmtRoas(roas)}</b></td></tr>`;
   }).join('');
-  document.getElementById('ads-body').innerHTML = D.ads.map(ad=>{
-    const ctr = ad.impressions? ad.clicks/ad.impressions*100 : null;
-    const cpc = ad.clicks? ad.spend/ad.clicks : null;
-    const cpa = ad.purchases? ad.spend/ad.purchases : null;
-    const roas = ad.spend? ad.revenue/ad.spend : null;
-    const campShort = (D.campaigns.find(c=>c.key===ad.camp)||{}).short || ad.camp;
-    const prev = ad.preview? `<a href="${ad.preview}" target="_blank" rel="noopener">Ver prévia</a>` : '—';
-    return `<tr><td>${ad.name}</td><td>${campShort}</td><td>${fmtBRL(ad.spend)}</td><td>${fmtN(ad.impressions)}</td><td>${fmtN(ad.clicks)}</td><td>${fmtPct(ctr)}</td><td>${fmtBRL(cpc)}</td><td>${fmtN(ad.purchases)}</td><td>${fmtBRL(cpa)}</td><td>${fmtBRL(ad.revenue)}</td><td>${fmtX(roas)}</td><td>${prev}</td></tr>`;
-  }).join('');
-  document.getElementById('note').textContent = D.note;
+  btn.textContent=showAll?'Mostrar menos':`Ver todos os ${rows.length} dias`;
+  btn.style.display=rows.length>14?'block':'none';
 }
-document.getElementById('periodo').addEventListener('change', render);
-document.getElementById('dia').addEventListener('change', ()=>{ document.getElementById('periodo').value='day'; render(); });
-document.getElementById('limpar').addEventListener('click', ()=>{ document.getElementById('periodo').value='all'; document.getElementById('dia').value=''; render(); });
-render();
+
+function renderCreatives(){
+  let rows=ADS.filter(r=>(r.purchases||0)>0);
+  if(currentCamp!=='all') rows=rows.filter(r=>r.campaign_id===currentCamp);
+  rows.sort((a,b)=>((b.purchases||0)-(a.purchases||0))||((b.spend||0)-(a.spend||0)));
+  const top=rows.slice(0,3);
+  document.getElementById('creativeTitle').textContent='Top 3 criativos que mais vendem · desde o início'+(currentCamp!=='all'?' · '+campName(currentCamp):'');
+  const grid=document.getElementById('creativeGrid');
+  if(!top.length){
+    grid.innerHTML='<div class="creative-card"><p style="margin:0;font-size:14px;color:var(--dim)">Sem compras registradas para os criativos nesta campanha.</p></div>';
+  } else {
+    grid.innerHTML=top.map((r,i)=>{
+      const cpa=r.purchases?r.spend/r.purchases:null,roas=r.spend?(r.revenue||0)/r.spend:null;
+      const ctr=(r.clicks!=null&&r.impressions)?r.clicks/r.impressions*100:null;
+      const cpc=(r.clicks)?r.spend/r.clicks:null,cpm=r.impressions?r.spend/r.impressions*1000:null;
+      return `<article class="creative-card ${i===0?'first':''}">
+      <span class="rank ${i===0?'r1':''}">${i+1}º lugar · ${numFmt.format(r.purchases)} compras</span>
+      <div class="creative-name">“${esc(r.name)}”</div>
+      <div class="creative-camp">Campanha: ${esc(campName(r.campaign_id))}</div>
+      <div class="cpa-box"><small>CPA · custo por compra</small><strong>${cpa?brl.format(cpa):'—'}</strong></div>
+      <div class="creative-metrics">
+        <div><small>ROAS</small><strong style="color:var(--teal)">${fmtRoas(roas)}</strong></div>
+        <div><small>Gasto</small><strong>${brl0.format(r.spend||0)}</strong></div>
+        <div><small>CTR</small><strong>${fmtPct(ctr)}</strong></div>
+        <div><small>CPC</small><strong>${cpc?brl.format(cpc):'—'}</strong></div>
+        <div><small>CPM</small><strong>${cpm?brl.format(cpm):'—'}</strong></div>
+        <div><small>Impressões · cliques</small><strong>${numFmt.format(r.impressions||0)} · ${r.clicks==null?'—':numFmt.format(r.clicks)}</strong></div>
+      </div>
+      ${r.preview?`<a class="preview-btn" href="${esc(r.preview)}" target="_blank" rel="noopener noreferrer">Ver prévia do criativo</a>`:''}
+    </article>`}).join('');
+  }
+  document.getElementById('creativeNote').textContent='Ranking acumulado desde o início, no nível de anúncio. Anúncios lidos '+(DATA.ads_read_at||'')+'; como o dia está parcial, podem diferir levemente dos totais de campanha lidos '+(DATA.campaigns_read_at||'')+'.';
+}
+
+function renderAll(){renderKPIs();renderPeriodGrid();renderCreatives();renderCampaigns();renderChart();renderDailyTable()}
+renderHeader();
+const sel=document.getElementById('campFilter');
+CAMPAIGNS.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.short;sel.appendChild(o)});
+sel.addEventListener('change',e=>{currentCamp=e.target.value;renderAll()});
+function setRange(range){document.querySelectorAll('[data-range]').forEach(x=>x.classList.toggle('active',x.getAttribute('data-range')===range));currentRange=range;showAll=false;renderAll()}
+const dayInput=document.getElementById('dayFilter');
+dayInput.min=START;dayInput.max=END;dayInput.value=END;
+document.querySelectorAll('[data-range]').forEach(b=>b.addEventListener('click',()=>{
+  const r=b.getAttribute('data-range');
+  if(r==='day'){currentDay=dayInput.value||END;dayInput.value=currentDay}
+  setRange(r);
+}));
+dayInput.addEventListener('change',e=>{if(!e.target.value)return;currentDay=e.target.value;setRange('day')});
+function stepDay(dir){
+  let idx=AVAILABLE_DAYS.indexOf(currentDay);
+  if(idx===-1) idx=dir>0?-1:AVAILABLE_DAYS.length;
+  const next=idx+dir; if(next<0||next>=AVAILABLE_DAYS.length)return;
+  currentDay=AVAILABLE_DAYS[next];dayInput.value=currentDay;setRange('day');
+}
+document.getElementById('prevDay').addEventListener('click',()=>stepDay(-1));
+document.getElementById('nextDay').addEventListener('click',()=>stepDay(1));
+document.getElementById('clearDay').addEventListener('click',()=>setRange('all'));
+document.getElementById('toggleDays').addEventListener('click',()=>{showAll=!showAll;renderDailyTable()});
+renderAll();
 </script>
 </body>
 </html>
