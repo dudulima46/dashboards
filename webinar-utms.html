@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Painel de UTMs do Webinar - Jaqueline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF5EC; --cream2:#F3EBDC; --wine:#7B1E2B; --wine2:#9A2A3A; --wine-dark:#5C1420;
+  --ink:#2B2118; --muted:#7C6B5A; --card:#FFFDF8; --border:#E8DCC8; --green:#1E7A4C;
+  --amber:#E8A33D; --amber-dark:#9A6B00;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Archivo',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 48px}
+
+/* ===== Cabeçalho ===== */
+header{background:linear-gradient(135deg,var(--wine) 0%,var(--wine-dark) 100%);color:#fff;border-radius:20px;padding:32px 32px 28px;box-shadow:0 10px 30px rgba(123,30,43,.25)}
+header .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+header h1{font-size:32px;font-weight:900;line-height:1.15;margin:14px 0 8px}
+header p{opacity:.92;font-size:15px;max-width:720px}
+header .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+header .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+
+/* ===== Definições ===== */
+.defs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:18px}
+.def{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+.def .d-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.def .d-label i{width:12px;height:12px;border-radius:3px;flex:none}
+.def .d-title{font-size:18px;font-weight:800;color:var(--wine);margin-top:5px;line-height:1.25}
+.def p{font-size:14px;margin-top:6px}
+.def code{display:inline-block;background:var(--cream2);border:1px solid var(--border);border-radius:6px;padding:2px 7px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;margin-top:8px}
+.defs .arrow{align-self:center;font-size:26px;font-weight:900;color:var(--wine)}
+.warn{margin-top:14px;background:#FFF3E0;border:1px solid #F0D9A8;border-radius:14px;padding:15px 18px;font-size:14.5px}
+.warn b{color:#7A5200}
+
+/* ===== KPIs ===== */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:18px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;grid-column:span 2}
+.kpi.wide{grid-column:span 3}
+.kpi.hero{background:var(--wine);color:#fff;border-color:var(--wine)}
+.kpi .k-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpi.hero .k-label{color:rgba(255,255,255,.78)}
+.kpi .k-value{font-size:34px;font-weight:900;margin-top:4px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .k-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.kpi.hero .k-sub{color:rgba(255,255,255,.85)}
+.kpi .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{margin-top:10px;font-size:13px;color:var(--muted)}
+
+.reading{margin-top:18px;background:#FDF6E3;border:1px solid #EBD9A8;border-radius:14px;padding:16px 18px;font-size:14.5px}
+.reading b{color:var(--wine)}
+.reading ul{margin:6px 0 0 18px}
+.reading li{margin-top:4px}
+
+/* ===== Seções ===== */
+section.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;margin-top:18px}
+section.card h2{font-size:20px;font-weight:800;color:var(--wine);line-height:1.25}
+section.card .sub{font-size:14px;color:var(--muted);margin-top:3px;max-width:780px}
+
+/* ===== Tabelas ===== */
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--border);vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;padding-bottom:8px}
+tbody tr:hover td{background:#F8F1E3}
+tfoot td{font-weight:900;color:var(--wine);border-bottom:0;border-top:2px solid var(--wine);background:#FBF3E4}
+.c-name{font-weight:800;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.c-tag{display:block;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--amber-dark)}
+.num{font-weight:800;font-size:16px}
+.sess{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:1px}
+.dash{color:var(--muted)}
+.conv-cell{min-width:118px}
+.conv-val{font-weight:900;color:var(--wine);font-size:16px}
+.conv-bar{display:block;height:6px;border-radius:999px;background:var(--cream2);margin-top:6px;overflow:hidden}
+.conv-bar i{display:block;height:100%;border-radius:999px;background:var(--wine)}
+.conv-bar i.best{background:var(--green)}
+tr.partial td{background:#FBF3E4}
+.badge{display:inline-block;margin-left:7px;background:var(--wine);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:999px;vertical-align:2px;text-transform:uppercase}
+.side-note{margin-top:16px;background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:15px 18px;font-size:14.5px}
+.side-note b{color:var(--wine)}
+
+/* ===== Gráfico ===== */
+.chart-box{margin-top:16px}
+svg.chart{display:block;width:100%}
+svg.chart text{font-family:'Archivo',system-ui,sans-serif}
+.legend{display:flex;gap:18px;margin-top:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .sw-partial{background:rgba(123,30,43,.35);border:1.5px dashed var(--wine)}
+
+/* ===== Contexto ===== */
+.ctx{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.ctx-card{border:1.5px solid var(--border);border-radius:16px;padding:18px;background:#fff}
+.ctx-card .k-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ctx-card .big{font-size:28px;font-weight:900;color:var(--wine);margin-top:5px;line-height:1.1;font-variant-numeric:tabular-nums}
+.ctx-card .big small{font-size:13px;font-weight:600;color:var(--muted)}
+.ctx-card p{font-size:13.5px;color:var(--muted);margin-top:6px}
+.ctx-card code{font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.g-rows{margin-top:10px}
+.g-rows div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--border);font-size:14.5px}
+.g-rows div:last-child{border-bottom:0}
+.g-rows span{color:var(--muted)}
+.g-rows b{font-variant-numeric:tabular-nums}
+
+footer{margin-top:22px;font-size:13.5px;color:var(--muted);line-height:1.7}
+footer .access{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;color:var(--ink);font-size:14.5px}
+footer .access b{color:var(--wine)}
+footer .access code{background:var(--cream2);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+footer .fine{margin-top:16px;text-align:center}
+
+/* ===== Celular ===== */
+@media(max-width:760px){
+  .wrap{padding:16px 14px 40px}
+  header{padding:24px 20px 22px;border-radius:18px}
+  header h1{font-size:25px}
+  header p{font-size:14.5px}
+  .defs{grid-template-columns:1fr;gap:8px}
+  .defs .arrow{transform:rotate(90deg);justify-self:center;font-size:20px;line-height:1}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi,.kpi.wide{grid-column:span 1;padding:16px}
+  .kpi.hero{grid-column:span 2}
+  .kpi .k-value{font-size:28px}
+  section.card{padding:20px 16px}
+  .ctx{grid-template-columns:1fr}
+
+  /* Tabela de criativos vira cartões empilhados */
+  table.creatives thead{display:none}
+  table.creatives,table.creatives tbody,table.creatives tr,table.creatives td{display:block;width:100%}
+  table.creatives tr{border:1.5px solid var(--border);border-radius:16px;background:#fff;padding:6px 16px 10px;margin-top:12px}
+  table.creatives tbody tr:hover td{background:transparent}
+  table.creatives td{border-bottom:1px solid var(--border);padding:9px 0;text-align:right}
+  table.creatives td:last-child{border-bottom:0}
+  table.creatives td:first-child{text-align:left;padding-top:14px;padding-bottom:10px}
+  table.creatives td[data-label]{display:flex;justify-content:space-between;align-items:center;gap:18px}
+  table.creatives td[data-label]::before{
+    content:attr(data-label);text-align:left;font-size:12px;font-weight:700;
+    letter-spacing:.07em;text-transform:uppercase;color:var(--muted);flex:none;
+  }
+  table.creatives .conv-cell{min-width:0}
+  table.creatives .conv-inner{width:128px}
+  table.daily th,table.daily td{padding:10px 6px}
+  table.daily{font-size:14px}
+}
+@media(max-width:380px){
+  .kpi .k-value{font-size:25px}
+  table.creatives .conv-inner{width:104px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="tag">UTMs · GA4 + Meta</span>
+  <h1>Webinar Semanal — Jaqueline Massaro</h1>
+  <p>Quem chegou à página do Laboratório de Estética Natural pelo anúncio e quem avançou até a página de redirecionamento do grupo VIP, criativo a criativo.</p>
+  <div class="meta">
+    <span>Período: 04 a 17/12/2026 · 17/12 parcial</span>
+    <span>Leitura em 17/12/2026 às 13:24</span>
+    <span>Origem / mídia: facebook / paid</span>
+    <span>Campanha: [Webinar semanal]</span>
+    <span>Conjunto: base geral</span>
+  </div>
+</header>
+
+<div class="defs">
+  <div class="def">
+    <div class="d-label"><i style="background:#7B1E2B"></i>Passo 1</div>
+    <div class="d-title">Chegada</div>
+    <p>Visualizações da página do webinar.</p>
+    <code>/laboratorio-de-estetica-natural/</code>
+  </div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="def">
+    <div class="d-label"><i style="background:#E8A33D"></i>Passo 2</div>
+    <div class="d-title">Avanço</div>
+    <p>Visualizações da página de redirecionamento do grupo VIP.</p>
+    <code>/laboratorio-estetica-redirect-grupo-vip/</code>
+  </div>
+</div>
+
+<div class="warn">
+  <b>Avanço não prova entrada no WhatsApp.</b> Ele mostra que a página de redirecionamento foi aberta — a pessoa pode ter fechado a tela antes de confirmar a entrada no grupo.
+</div>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="k-label"><span class="dot" style="background:#7B1E2B"></span>Chegadas</div>
+    <div class="k-value" id="kpiChegadas">—</div>
+    <div class="k-sub">visualizações da página</div>
+  </div>
+  <div class="kpi">
+    <div class="k-label"><span class="dot" style="background:#E8A33D"></span>Avanços</div>
+    <div class="k-value" id="kpiAvancos">—</div>
+    <div class="k-sub">visualizações do redirect</div>
+  </div>
+  <div class="kpi hero">
+    <div class="k-label">Conversão</div>
+    <div class="k-value" id="kpiConversao">—</div>
+    <div class="k-sub">avanços ÷ chegadas, por visualizações</div>
+  </div>
+  <div class="kpi wide">
+    <div class="k-label">Sessões</div>
+    <div class="k-value">745</div>
+    <div class="k-sub">total exibido pelo GA4</div>
+  </div>
+  <div class="kpi wide">
+    <div class="k-label">Usuários</div>
+    <div class="k-value">700</div>
+    <div class="k-sub">total exibido pelo GA4</div>
+  </div>
+</div>
+<p class="note">KPIs só de <b>facebook / paid</b>. Sessões e usuários são contagens distintas do GA4 — somar as linhas da tabela pode dar um número diferente do total exibido.</p>
+
+<div class="reading">
+  <b>Leitura rápida</b>
+  <ul>
+    <li><b>acesso a apostila</b> concentra o volume: 649 das 782 chegadas, com 51,9% de conversão e CPL de R$ 1,70 na Meta.</li>
+    <li><b>Separei um caderno</b> tem a maior conversão da tabela (62,3%) e o menor CPL (R$ 0,99), ainda com base bem menor: 77 chegadas.</li>
+    <li><b>Me preparando</b> (28,1%) e <b>Aprender um protocolo é bom</b> (25,0%) avançam bem menos, sobre bases pequenas de 32 e 16 chegadas.</li>
+  </ul>
+</div>
+
+<section class="card">
+  <h2>Por criativo</h2>
+  <p class="sub">Campanha [Webinar semanal], conjunto base geral. Chegadas e avanços são visualizações do GA4, com as sessões de cada página logo abaixo; investimento, leads e CPL são da Meta, de 04 a 17/12/2026.</p>
+  <table class="creatives" id="creativeTable">
+    <thead>
+      <tr>
+        <th>Criativo</th>
+        <th>Chegadas</th>
+        <th>Avanços</th>
+        <th>Conversão</th>
+        <th>Investimento Meta</th>
+        <th>Leads Meta</th>
+        <th>CPL Meta</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <div class="side-note">
+    <b>Fora da tabela:</b> “Seu horario de Aprender” teve <b>R$ 2,16</b> de investimento, <b>1 lead</b> e CPL de <b>R$ 2,16</b> na Meta no período, mas não tem linha no GA4 com esse nome exato. Por isso esse valor não foi atribuído a “Novo anúncio de Leads”.
+  </div>
+</section>
+
+<section class="card">
+  <h2>Chegadas e avanços por dia</h2>
+  <p class="sub">facebook / paid, de 04 a 17/12/2026. O dia 17/12 é parcial — a leitura foi feita às 13:24 — e aparece esmaecido, com contorno tracejado.</p>
+  <div class="chart-box" id="chartBox">
+    <svg class="chart" id="chart" role="img" aria-label="Gráfico de barras com chegadas e avanços por dia, de 4 a 17 de dezembro de 2026. Os valores exatos estão na tabela Dia a dia, logo abaixo."></svg>
+  </div>
+  <div class="legend">
+    <span><i style="background:#7B1E2B"></i>Chegadas</span>
+    <span><i style="background:#E8A33D"></i>Avanços</span>
+    <span><i class="sw-partial"></i>17/12 parcial</span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Dia a dia</h2>
+  <p class="sub">Conversão por visualizações: avanços divididos pelas chegadas do mesmo dia.</p>
+  <table class="daily" id="dailyTable">
+    <thead>
+      <tr><th>Data</th><th>Chegadas</th><th>Avanços</th><th>Conversão</th></tr>
+    </thead>
+    <tbody></tbody>
+    <tfoot></tfoot>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Contexto: todas as origens</h2>
+  <p class="sub">O mesmo período visto sem o filtro de facebook / paid. Serve de contexto e <b>não entra</b> nos KPIs da Meta acima.</p>
+  <div class="ctx">
+    <div class="ctx-card">
+      <div class="k-label">Página principal</div>
+      <div class="big">1.478 <small>visualizações</small></div>
+      <p><code>/laboratorio-de-estetica-natural/</code><br>A variante sem a barra final somou mais <b>5</b> visualizações.</p>
+    </div>
+    <div class="ctx-card">
+      <div class="k-label">Redirect do grupo VIP</div>
+      <div class="big">573 <small>visualizações</small></div>
+      <p><code>/laboratorio-estetica-redirect-grupo-vip/</code><br>Todas as origens juntas.</p>
+    </div>
+    <div class="ctx-card">
+      <div class="k-label">Google / cpc</div>
+      <div class="g-rows">
+        <div><span>Chegadas</span><b>617</b></div>
+        <div><span>Avanços</span><b>127</b></div>
+      </div>
+      <p>Tráfego pago do Google no período, separado dos números da Meta.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="access">
+    <b>Acesso conferido:</b> o GA4 está conferido para jaquelinemassaro.com. O GTM acessível hoje é <code>GTM-MLHWX7VX</code> e ele <b>não contém a tag do GA4</b>; o <code>GTM-W2CCSHN</code> ainda não está acessível.
+  </div>
+  <p class="fine">
+    Fonte principal: GA4 <b>Jaqueline Massaro – GA4</b>, facebook / paid, dimensões de sessão · Investimento, leads e CPL: Meta Ads.<br>
+    Variantes de UTM com “+” foram somadas ao nome com espaços.<br>
+    Retrato da leitura de <b>17/12/2026 às 13:24</b> (America/Sao_Paulo), período de 04 a 17/12/2026 com 17/12 parcial — não é acompanhamento ao vivo.
+  </p>
+</footer>
+
+</div>
+
+<script>
+/* ===== Dados da leitura de 17/12/2026 às 13:24 (America/Sao_Paulo) =====
+   GA4 Jaqueline Massaro – GA4 · facebook/paid · dimensões de sessão.
+   Chegada = visualizações de /laboratorio-de-estetica-natural/
+   Avanço  = visualizações de /laboratorio-estetica-redirect-grupo-vip/ */
+
+var DIAS = [
+  { data: "04/12", chegadas: 43, avancos: 20 },
+  { data: "05/12", chegadas: 62, avancos: 34 },
+  { data: "06/12", chegadas: 89, avancos: 37 },
+  { data: "07/12", chegadas: 58, avancos: 29 },
+  { data: "08/12", chegadas: 57, avancos: 28 },
+  { data: "09/12", chegadas: 44, avancos: 21 },
+  { data: "10/12", chegadas: 79, avancos: 38 },
+  { data: "11/12", chegadas: 72, avancos: 37 },
+  { data: "12/12", chegadas: 61, avancos: 34 },
+  { data: "13/12", chegadas: 69, avancos: 41 },
+  { data: "14/12", chegadas: 34, avancos: 19 },
+  { data: "15/12", chegadas: 56, avancos: 32 },
+  { data: "16/12", chegadas: 50, avancos: 28 },
+  { data: "17/12", chegadas: 8,  avancos: 3, parcial: true }
+];
+
+var CRIATIVOS = [
+  { nome: "acesso a apostila", chegadas: 649, sessChegadas: 604, avancos: 337, sessAvancos: 295,
+    investimento: 600.08, leads: 353, cpl: 1.70 },
+  { nome: "Separei um caderno", chegadas: 77, sessChegadas: 69, avancos: 48, sessAvancos: 41,
+    investimento: 50.26, leads: 51, cpl: 0.99 },
+  { nome: "Me preparando", chegadas: 32, sessChegadas: 31, avancos: 9, sessAvancos: 9,
+    investimento: 9.86, leads: 5, cpl: 1.97 },
+  { nome: "Aprender um protocolo é bom", chegadas: 16, sessChegadas: 14, avancos: 4, sessAvancos: 4,
+    investimento: 8.95, leads: 3, cpl: 2.98 },
+  { nome: "Novo anúncio de Leads", chegadas: 7, sessChegadas: 7, avancos: 3, sessAvancos: 2,
+    investimento: null, leads: null, cpl: null, tag: "Sem correspondência exata atual na Meta" },
+  { nome: "{{ad.name}}", chegadas: 1, sessChegadas: 1, avancos: 0, sessAvancos: 0,
+    investimento: null, leads: null, cpl: null, tag: "Placeholder de UTM não substituído" }
+];
+
+var WINE = "#7B1E2B", AMBER = "#E8A33D", GRID = "#E8DCC8", MUTED = "#7C6B5A";
+
+function pct(parte, todo) {
+  if (!todo) return "—";
+  return (parte / todo * 100).toFixed(1).replace(".", ",") + "%";
+}
+function brl(v) {
+  return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/* ===== KPIs somados da série diária ===== */
+var totalChegadas = DIAS.reduce(function (s, d) { return s + d.chegadas; }, 0);
+var totalAvancos  = DIAS.reduce(function (s, d) { return s + d.avancos; }, 0);
+document.getElementById("kpiChegadas").textContent = totalChegadas;
+document.getElementById("kpiAvancos").textContent = totalAvancos;
+document.getElementById("kpiConversao").textContent = pct(totalAvancos, totalChegadas);
+
+/* ===== Tabela por criativo ===== */
+var melhor = CRIATIVOS.reduce(function (best, c) {
+  return (c.chegadas && c.avancos / c.chegadas > best) ? c.avancos / c.chegadas : best;
+}, 0);
+
+document.querySelector("#creativeTable tbody").innerHTML = CRIATIVOS.map(function (c) {
+  var taxa = c.chegadas ? c.avancos / c.chegadas : 0;
+  var dash = '<span class="dash">—</span>';
+  return "<tr>" +
+    '<td><span class="c-name">' + esc(c.nome) + "</span>" +
+      (c.tag ? '<span class="c-tag">' + esc(c.tag) + "</span>" : "") + "</td>" +
+    '<td data-label="Chegadas"><span><span class="num">' + c.chegadas + '</span>' +
+      '<span class="sess">' + c.sessChegadas + " sessões</span></span></td>" +
+    '<td data-label="Avanços"><span><span class="num">' + c.avancos + '</span>' +
+      '<span class="sess">' + c.sessAvancos + " sessões</span></span></td>" +
+    '<td class="conv-cell" data-label="Conversão"><span class="conv-inner">' +
+      '<span class="conv-val">' + pct(c.avancos, c.chegadas) + "</span>" +
+      '<span class="conv-bar"><i class="' + (taxa === melhor && taxa > 0 ? "best" : "") +
+        '" style="width:' + (taxa * 100).toFixed(1) + '%"></i></span></span></td>' +
+    '<td data-label="Investimento Meta">' + (c.investimento === null ? dash : brl(c.investimento)) + "</td>" +
+    '<td data-label="Leads Meta">' + (c.leads === null ? dash : c.leads) + "</td>" +
+    '<td data-label="CPL Meta">' + (c.cpl === null ? dash : "<b>" + brl(c.cpl) + "</b>") + "</td>" +
+  "</tr>";
+}).join("");
+
+/* ===== Tabela diária ===== */
+document.querySelector("#dailyTable tbody").innerHTML = DIAS.map(function (d) {
+  return '<tr' + (d.parcial ? ' class="partial"' : "") + ">" +
+    "<td><b>" + d.data + "</b>" + (d.parcial ? '<span class="badge">Parcial</span>' : "") + "</td>" +
+    "<td>" + d.chegadas + "</td>" +
+    "<td>" + d.avancos + "</td>" +
+    '<td><b style="color:' + WINE + '">' + pct(d.avancos, d.chegadas) + "</b></td>" +
+  "</tr>";
+}).join("");
+
+document.querySelector("#dailyTable tfoot").innerHTML =
+  "<tr><td>04 a 17/12</td><td>" + totalChegadas + "</td><td>" + totalAvancos + "</td><td>" +
+  pct(totalAvancos, totalChegadas) + "</td></tr>";
+
+/* ===== Gráfico de barras agrupadas (SVG, redesenhado na largura real) ===== */
+function desenharGrafico() {
+  var box = document.getElementById("chartBox");
+  var svg = document.getElementById("chart");
+  var W = Math.max(box.clientWidth, 260);
+  var estreito = W < 560;
+  var H = estreito ? 300 : 330;
+  var m = { top: 16, right: 6, bottom: estreito ? 54 : 40, left: 34 };
+  var plotW = W - m.left - m.right;
+  var plotH = H - m.top - m.bottom;
+  var base = m.top + plotH;
+
+  /* Domínio a partir dos dados, sempre começando em zero */
+  var maximo = DIAS.reduce(function (s, d) { return Math.max(s, d.chegadas, d.avancos); }, 0);
+  var passo = 20;
+  var topo = Math.ceil(maximo / passo) * passo;
+  function y(v) { return base - (v / topo) * plotH; }
+
+  var slot = plotW / DIAS.length;
+  var barW = Math.min(17, slot * 0.34);
+  var gap = Math.max(2, slot * 0.06);
+  var fonte = estreito ? 10.5 : 12;
+  var partes = [];
+
+  for (var t = 0; t <= topo; t += passo) {
+    partes.push('<line x1="' + m.left + '" y1="' + y(t).toFixed(1) + '" x2="' + (W - m.right) +
+      '" y2="' + y(t).toFixed(1) + '" stroke="' + GRID + '" stroke-width="1"' +
+      (t === 0 ? "" : ' stroke-dasharray="3 4"') + "/>");
+    partes.push('<text x="' + (m.left - 7) + '" y="' + (y(t) + 4).toFixed(1) +
+      '" text-anchor="end" font-size="' + fonte + '" fill="' + MUTED + '">' + t + "</text>");
+  }
+
+  DIAS.forEach(function (d, i) {
+    var centro = m.left + slot * i + slot / 2;
+    var series = [
+      { v: d.chegadas, cor: WINE,  x: centro - gap / 2 - barW },
+      { v: d.avancos,  cor: AMBER, x: centro + gap / 2 }
+    ];
+    series.forEach(function (s) {
+      var h = base - y(s.v);
+      partes.push('<rect x="' + s.x.toFixed(1) + '" y="' + y(s.v).toFixed(1) +
+        '" width="' + barW.toFixed(1) + '" height="' + Math.max(h, 0).toFixed(1) +
+        '" rx="2.5" fill="' + s.cor + '"' +
+        (d.parcial ? ' fill-opacity="0.35" stroke="' + s.cor + '" stroke-width="1.5" stroke-dasharray="3 3"' : "") +
+        "/>");
+    });
+    var rotulo = d.data + (d.parcial ? "*" : "");
+    if (estreito) {
+      partes.push('<text x="' + centro.toFixed(1) + '" y="' + (base + 14) +
+        '" text-anchor="end" font-size="' + fonte + '" font-weight="' + (d.parcial ? 800 : 600) +
+        '" fill="' + (d.parcial ? WINE : MUTED) + '" transform="rotate(-45 ' + centro.toFixed(1) +
+        " " + (base + 14) + ')">' + rotulo + "</text>");
+    } else {
+      partes.push('<text x="' + centro.toFixed(1) + '" y="' + (base + 20) +
+        '" text-anchor="middle" font-size="' + fonte + '" font-weight="' + (d.parcial ? 800 : 600) +
+        '" fill="' + (d.parcial ? WINE : MUTED) + '">' + rotulo + "</text>");
+    }
+  });
+
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+  svg.innerHTML = partes.join("");
+}
+
+desenharGrafico();
+var timer;
+window.addEventListener("resize", function () {
+  clearTimeout(timer);
+  timer = setTimeout(desenharGrafico, 120);
+});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenharGrafico);
+</script>
+</body>
+</html>
