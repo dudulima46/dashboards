@@ -60,7 +60,7 @@ input[type="date"]{border:1px solid var(--border);background:var(--surface);colo
 .day-banner button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-family:Archivo,sans-serif;font-weight:700;font-size:13px;cursor:pointer}
 /* KPI */
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-@media(min-width:900px){.kpis{grid-template-columns:1.15fr .85fr 1fr 1fr 1fr}}
+@media(min-width:900px){.kpis{grid-template-columns:1.15fr .85fr 1fr 1fr 1fr 1fr}}
 @media(max-width:899px){.kpi.hero{grid-column:1/-1}}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
 .kpi.hero{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -210,7 +210,12 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
     <div class="kpi">
       <label id="kpiPurLabel">Compras · desde o início</label>
       <div class="value" id="kpiPurchases">254</div>
-      <div class="sub2" id="kpiCpa">Custo por compra R$ 179,27</div>
+      <div class="sub2" id="kpiTicket">Ticket médio R$ 353,28</div>
+    </div>
+    <div class="kpi">
+      <label id="kpiCpaLabel">CPA · desde o início</label>
+      <div class="value" id="kpiCpaValue">R$ 179,66</div>
+      <div class="sub2">Gasto ÷ compras no filtro</div>
     </div>
     <div class="kpi">
       <label>Gasto no período</label>
@@ -329,6 +334,7 @@ function rangeLabel(){return isDay()?('em '+fmtDateFull(currentDay)):rangeLabelM
 function finishAgg(a){
   a.roas=(a.spend>0&&a.revenue!=null)?a.revenue/a.spend:null;
   a.cpa=(a.purchases>0&&a.spend!=null)?a.spend/a.purchases:null;
+  a.ticket=(a.purchases>0&&a.revenue!=null)?a.revenue/a.purchases:null;
   a.ctr=(a.impressions>0&&a.clicks!=null)?a.clicks/a.impressions*100:null;
   a.cpc=(a.clicks>0&&a.spend!=null)?a.spend/a.clicks:null;
   a.cpm=(a.impressions>0&&a.spend!=null)?a.spend/a.impressions*1000:null;
@@ -405,7 +411,8 @@ function renderKPIs(){
     document.getElementById('kpiRevenue').textContent='—';
     document.getElementById('kpiRoasLine').textContent='Sem detalhe por dia para esta campanha';
     document.getElementById('kpiPurchases').textContent='—';
-    document.getElementById('kpiCpa').textContent='Veja os totais em “Desde o início”';
+    document.getElementById('kpiTicket').textContent='Veja os totais em “Desde o início”';
+    document.getElementById('kpiCpaValue').textContent='—';
     document.getElementById('kpiSpend').textContent='—';
     document.getElementById('kpiCpmCpc').textContent='CPM — · CPC —';
     document.getElementById('kpiCtr').textContent='—';
@@ -414,14 +421,15 @@ function renderKPIs(){
     document.getElementById('kpiRevenue').textContent=fmtMoney0(agg.revenue);
     document.getElementById('kpiRoasLine').textContent=agg.spend==null?'Gasto não retornado neste filtro':`Sobre ${brl0.format(agg.spend)} investidos`; document.getElementById('kpiRoas').textContent=fmtRoas(agg.roas);
     document.getElementById('kpiPurchases').textContent=fmtCount(agg.purchases);
-    document.getElementById('kpiCpa').textContent=`Custo por compra ${agg.cpa?brl.format(agg.cpa):'—'}`;
+    document.getElementById('kpiTicket').textContent=`Ticket médio ${agg.ticket?brl.format(agg.ticket):'—'}`;
+    document.getElementById('kpiCpaValue').textContent=agg.cpa?brl.format(agg.cpa):'—';
     document.getElementById('kpiSpend').textContent=fmtMoney0(agg.spend);
     document.getElementById('kpiCpmCpc').textContent=agg.cpm!=null||agg.cpc!=null?`CPM ${agg.cpm?brl.format(agg.cpm):'—'} · CPC ${agg.cpc?brl.format(agg.cpc):'—'}`:'CPM — · CPC — (só no total de todas)';
     document.getElementById('kpiCtr').textContent=fmtPct(agg.ctr);
     document.getElementById('kpiClicks').textContent=(agg.clicks!=null&&agg.impressions!=null)?`${numFmt.format(agg.clicks)} cliques · ${numFmt.format(agg.impressions)} impressões`:'Detalhe por campanha: gasto, receita e compras';
   }
   document.getElementById('kpiRevLabel').textContent = isDay()?`Receita · ${fmtDateFull(currentDay)}`:(currentRange==='all' ? 'Receita · desde o início' : `Receita · ${rangeLabelMap[currentRange]}`);
-  document.getElementById('kpiPurLabel').textContent = `Compras · ${rangeLabel()}`; document.getElementById('kpiRoasLabel').textContent=`ROAS · ${rangeLabel()}`;
+  document.getElementById('kpiPurLabel').textContent = `Compras · ${rangeLabel()}`; document.getElementById('kpiRoasLabel').textContent=`ROAS · ${rangeLabel()}`; document.getElementById('kpiCpaLabel').textContent=`CPA · ${rangeLabel()}`;
   document.getElementById('campTitle').textContent=`Campanhas do ESF · ${rangeLabel()}`;
   // day nav state
   const idx=AVAILABLE_DAYS.indexOf(currentDay);
