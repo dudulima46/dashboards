@@ -60,7 +60,7 @@ input[type="date"]{border:1px solid var(--border);background:var(--surface);colo
 .day-banner button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-family:Archivo,sans-serif;font-weight:700;font-size:13px;cursor:pointer}
 /* KPI */
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-@media(min-width:900px){.kpis{grid-template-columns:1.15fr .85fr 1fr 1fr 1fr}}
+@media(min-width:900px){.kpis{grid-template-columns:1.15fr .85fr 1fr 1fr 1fr 1fr}}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
 .kpi.hero{background:var(--accent);border-color:var(--accent);color:#fff}
 @media(prefers-color-scheme:dark){.kpi.hero{color:#171110}}
@@ -188,7 +188,8 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
   <section class="kpis" aria-label="Resumo">
     <div class="kpi hero"><label id="kpiRevLabel">Receita</label><div class="value" id="kpiRevenue"></div><div class="sub2" id="kpiRoasLine"></div></div>
     <div class="kpi"><label>ROAS</label><div class="value" id="kpiRoas"></div><div class="sub2">receita ÷ gasto no período</div></div>
-    <div class="kpi"><label id="kpiPurLabel">Compras</label><div class="value" id="kpiPurchases"></div><div class="sub2" id="kpiCpa"></div></div>
+    <div class="kpi"><label id="kpiPurLabel">Compras</label><div class="value" id="kpiPurchases"></div><div class="sub2" id="kpiTicket"></div></div>
+    <div class="kpi"><label>CPA · custo por compra</label><div class="value" id="kpiCpaValue"></div><div class="sub2">gasto ÷ compras no período</div></div>
     <div class="kpi"><label>Gasto no período</label><div class="value" id="kpiSpend"></div><div class="sub2" id="kpiCpmCpc"></div></div>
     <div class="kpi"><label>CTR no período</label><div class="value" id="kpiCtr"></div><div class="sub2" id="kpiClicks"></div></div>
   </section>
@@ -319,7 +320,8 @@ function renderKPIs(){
   document.getElementById('kpiRoasLine').textContent=`sobre ${brl0.format(a.spend)} investidos`;
   document.getElementById('kpiRoas').textContent=fmtRoas(a.roas);
   document.getElementById('kpiPurchases').textContent=numFmt.format(a.purchases);
-  document.getElementById('kpiCpa').textContent=`Custo por compra ${a.cpa?brl.format(a.cpa):'—'}`;
+  document.getElementById('kpiTicket').textContent=`Ticket médio ${a.purchases>0?brl.format(a.revenue/a.purchases):'—'}`;
+  document.getElementById('kpiCpaValue').textContent=a.cpa?brl.format(a.cpa):'—';
   document.getElementById('kpiSpend').textContent=brl0.format(a.spend);
   document.getElementById('kpiCpmCpc').textContent=`CPM ${a.cpm?brl.format(a.cpm):'—'} · CPC ${a.cpc?brl.format(a.cpc):'—'}`;
   document.getElementById('kpiCtr').textContent=fmtPct(a.ctr);
