@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,">
+<title>Dashboard Coleção Guia Dermatológico - Cliente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#faf6f2; --surface:#ffffff; --surface-alt:#f3ece5; --text:#2a2320; --dim:#8a7d74; --border:#e7ddd2;
+  --accent:#7a1e2b; --accent-soft:#f7e8ea; --amber:#c77400; --teal:#0e7c66; --teal-soft:#e2f2ee; --bad:#b3261e; --bad-soft:#fbe9e7;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#171110; --surface:#221a18; --surface-alt:#2b211e; --text:#f3ece7; --dim:#a89890; --border:#3a2d29; --accent:#e58a96; --accent-soft:#38222a; --amber:#eda33c; --teal:#3ec9a7; --teal-soft:#12332b; --bad:#ff8a80; --bad-soft:#3a1f1c; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))}
+.font-display{font-family:Archivo,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 40px}
+@media(min-width:640px){.wrap{padding:0 24px 48px}}
+button,select{min-height:36px}
+a{color:var(--accent)}
+/* header */
+.top{padding-top:28px}
+.eyebrow{font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Archivo,sans-serif;font-size:34px;line-height:1.05;font-weight:900;letter-spacing:-.02em;margin:8px 0 6px}
+@media(min-width:640px){h1{font-size:44px}}
+.sub{font-size:14px;color:var(--dim);line-height:1.5}
+.live-dot{display:inline-flex;align-items:center;gap:6px;background:var(--teal-soft);color:var(--teal);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px}
+.live-dot i{width:8px;height:8px;background:var(--teal);border-radius:50%;display:block;box-shadow:0 0 0 4px color-mix(in srgb, var(--teal) 18%, transparent)}
+.header-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start}
+.updated{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.6}
+/* status banner */
+.status{margin-top:18px;border:1px solid color-mix(in srgb, var(--teal) 35%, var(--border));background:var(--teal-soft);border-radius:16px;padding:16px}
+.status strong{font-family:Archivo,sans-serif;font-size:15px}
+.status p{margin:4px 0 0;font-size:13px;line-height:1.55;opacity:.9}
+.checks{display:grid;gap:8px;margin-top:12px}
+@media(min-width:768px){.checks{grid-template-columns:1fr 1fr}}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45}
+.check .mark{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-top:1px}
+.check.done .mark{background:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.check.done .mark{color:#171110}}
+.check.next .mark{background:var(--surface-alt);color:var(--dim);border:1px solid var(--border)}
+.check small{display:block;color:var(--dim);font-size:12px}
+/* filters */
+.filters{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill-group{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px}
+.pill-group button{border:0;background:transparent;font-family:Archivo,sans-serif;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--dim)}
+.pill-group button.active{background:var(--accent);color:#fff}
+@media(prefers-color-scheme:dark){.pill-group button.active{color:#171110}}
+select{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 12px;font-weight:600;font-size:13px;max-width:100%;min-width:0}
+.filters label{min-width:0;max-width:100%}
+@media(max-width:640px){.filters label{flex:1 1 100%}}
+input[type="date"]{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 12px;font-weight:600;font-size:13px;max-width:100%;min-height:36px;font-family:Inter,system-ui,sans-serif;color-scheme:light dark}
+.day-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.day-nav{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:18px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.day-nav:disabled{opacity:.35;cursor:default}
+.day-banner{margin-top:14px;border:1px solid color-mix(in srgb, var(--teal) 35%, var(--border));background:var(--teal-soft);border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.day-banner[hidden]{display:none}
+.day-banner strong{font-family:Archivo,sans-serif;font-size:14px}
+.day-banner p{margin:2px 0 0;font-size:13px;line-height:1.5;opacity:.85}
+.day-banner button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-family:Archivo,sans-serif;font-weight:700;font-size:13px;cursor:pointer}
+/* KPI */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:899px){.kpi.hero{grid-column:1/-1}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
+.kpi.hero{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(prefers-color-scheme:dark){.kpi.hero{color:#171110}}
+.kpi label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.75;display:block}
+.kpi .value{font-family:Archivo,sans-serif;font-size:32px;font-weight:900;line-height:1;margin-top:8px;letter-spacing:-.02em}
+@media(min-width:640px){.kpi .value{font-size:36px}}
+.kpi .sub2{font-size:12px;opacity:.8;margin-top:6px;line-height:1.4}
+/* offer */
+.offer{display:grid;gap:0;margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+@media(min-width:768px){.offer{grid-template-columns:300px 1fr}}
+.offer img{width:100%;height:100%;object-fit:cover;display:block;min-height:220px}
+.offer-body{padding:20px}
+.offer-body h2{font-family:Archivo,sans-serif;font-size:18px;font-weight:800;margin:0}
+.offer-list{margin:14px 0 0;padding:0;list-style:none}
+.offer-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.offer-list li:last-child{border:0}
+.offer-list li span:first-child{color:var(--dim)}
+.offer-list li span:last-child{font-weight:700;text-align:right}
+.price-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-top:14px}
+.price-line .old{color:var(--dim);text-decoration:line-through;font-size:15px}
+.price-line .now{font-family:Archivo,sans-serif;font-size:30px;font-weight:900;color:var(--accent)}
+.price-line .inst{font-size:13px;color:var(--dim)}
+.offer-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--accent);color:#fff;font-family:Archivo,sans-serif;font-weight:700;font-size:13px;text-decoration:none;line-height:1;min-height:36px}
+.btn:hover{opacity:.88}
+@media(prefers-color-scheme:dark){.btn{color:#171110}}
+.btn.ghost{background:var(--surface);color:var(--accent);border:1px solid color-mix(in srgb, var(--accent) 40%, var(--border))}
+/* funnel */
+.funnel-grid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:768px){.funnel-grid{grid-template-columns:repeat(4,1fr)}}
+.funnel-step{background:var(--surface-alt);border:1px solid var(--border);border-radius:16px;padding:16px}
+.funnel-step small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.funnel-step strong{font-family:Archivo,sans-serif;font-size:30px;font-weight:900;line-height:1.1}
+.funnel-step p{font-size:13px;color:var(--dim);margin:6px 0 0;line-height:1.5}
+/* cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-top:14px}
+.card h2{font-family:Archivo,sans-serif;font-size:16px;font-weight:800;margin:0}
+.legend{display:flex;gap:14px;font-size:12px;font-weight:600}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%}
+.empty{margin-top:12px;border:1px dashed var(--border);border-radius:14px;padding:22px 16px;text-align:center;color:var(--dim);font-size:13px;line-height:1.6;background:var(--surface-alt)}
+.empty strong{display:block;font-family:Archivo,sans-serif;font-size:14px;color:var(--text);margin-bottom:4px}
+/* period grid */
+.period-grid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:768px){.period-grid{grid-template-columns:1fr 1fr 1fr}}
+.period-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
+.period-card h3{font-family:Archivo,sans-serif;font-size:14px;font-weight:800;margin:0 0 4px}
+.badge{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800;background:var(--surface-alt);color:var(--dim)}
+.rowline{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.rowline:last-child{border:0}
+.rowline span:first-child{color:var(--dim)}
+.rowline span:last-child{font-weight:700}
+/* table */
+.table-wrap{margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:10px 8px;border-bottom:1px solid var(--border)}
+td{padding:10px 8px;border-bottom:1px solid var(--border)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--surface)}
+  td{border:0;padding:4px 0;display:flex;justify-content:space-between}
+  td::before{content:attr(data-label);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+  td.empty-cell{display:block;text-align:center}
+  td.empty-cell::before{content:none}
+}
+footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-height:1.6;padding:0 8px}
+.chart-box{margin-top:14px}
+#chart{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="header-row">
+      <div>
+        <div class="eyebrow">Dra. Letícia de Chiara · Meta Ads</div>
+        <h1>Coleção Guia Dermatológico</h1>
+        <p class="sub">Lançamento Dra Leticia de Chiara · produto de R$ 89,00 vendido na Eduzz<br>Trilha 1 — Beleza Descomplicada + Trilha 2 — Pirâmide da Beleza</p>
+      </div>
+      <div style="text-align:right">
+        <span class="live-dot"><i></i> Versão compartilhável para a cliente</span>
+        <p class="updated">Painel criado em 28/12/2026<br>Aguardando o lançamento das campanhas</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="pill-group" role="group" aria-label="Período">
+        <button class="active" data-range="all">Desde o início</button>
+        <button data-range="28d">28 dias</button>
+        <button data-range="7d">7 dias</button>
+        <button data-range="day">Um dia</button>
+      </div>
+      <div class="day-controls" id="dayControls">
+        <label style="font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center">Dia específico
+          <input type="date" id="dayFilter" aria-label="Filtrar por um dia específico" min="2026-12-28" max="2026-12-28" value="2026-12-28">
+        </label>
+        <button type="button" class="day-nav" id="prevDay" aria-label="Dia anterior com dados" title="Dia anterior com dados" disabled>‹</button>
+        <button type="button" class="day-nav" id="nextDay" aria-label="Próximo dia com dados" title="Próximo dia com dados" disabled>›</button>
+      </div>
+      <label style="font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center">Campanha
+        <select id="campFilter" aria-label="Filtrar por campanha">
+          <option value="all">Todas as da coleção</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <div class="day-banner" id="dayBanner" hidden>
+    <div>
+      <strong>Mostrando só um dia</strong>
+      <p id="dayBannerText"></p>
+    </div>
+    <button type="button" id="clearDay">Ver desde o início</button>
+  </div>
+
+  <!-- KPIs -->
+  <section class="kpis" aria-label="Resumo">
+    <div class="kpi hero">
+      <label id="kpiRevLabel">Receita · desde o início</label>
+      <div class="value">R$ 0,00</div>
+      <div class="sub2">Sobre R$ 0,00 investidos · campanhas ainda não lançadas</div>
+    </div>
+    <div class="kpi">
+      <label id="kpiRoasLabel">ROAS · desde o início</label>
+      <div class="value" style="color:var(--teal)">—</div>
+      <div class="sub2">Receita ÷ gasto no filtro · aparece com as primeiras vendas</div>
+    </div>
+    <div class="kpi">
+      <label id="kpiPurLabel">Compras · desde o início</label>
+      <div class="value">0</div>
+      <div class="sub2">Preço do produto: R$ 89,00</div>
+    </div>
+    <div class="kpi">
+      <label id="kpiCpaLabel">CPA · desde o início</label>
+      <div class="value">—</div>
+      <div class="sub2">Gasto ÷ compras no filtro</div>
+    </div>
+    <div class="kpi">
+      <label>Gasto no período</label>
+      <div class="value">R$ 0,00</div>
+      <div class="sub2">CPM — · CPC —</div>
+    </div>
+    <div class="kpi">
+      <label>CTR no período</label>
+      <div class="value">—</div>
+      <div class="sub2">0 cliques · 0 impressões</div>
+    </div>
+  </section>
+
+  <!-- Funil de checkout -->
+  <section class="card" aria-label="Funil de checkout">
+    <h2>Funil de checkout</h2>
+    <div class="funnel-grid">
+      <div class="funnel-step"><small>PageView · página</small><strong>0</strong><p>Visitas à página de vendas vindas dos anúncios.</p></div>
+      <div class="funnel-step"><small>ViewContent · viu a oferta</small><strong>0</strong><p>Quem chegou ao conteúdo da Coleção.</p></div>
+      <div class="funnel-step"><small>InitiateCheckout</small><strong>0</strong><p>Cliques que abriram o checkout da Eduzz.</p></div>
+      <div class="funnel-step"><small>Purchase · compra</small><strong>0</strong><p>Vendas confirmadas, registradas também via servidor (API de Conversões).</p></div>
+    </div>
+    <p style="font-size:12px;color:var(--dim);line-height:1.6;margin:10px 0 0">O funil usa os eventos do pixel dedicado da Coleção. As taxas de conversão entre etapas aparecem assim que houver movimento.</p>
+  </section>
+
+  <!-- Chart -->
+  <section class="card" aria-label="Evolução diária">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+      <h2>Gasto × receita por dia</h2>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--teal)"></i> Receita</span>
+        <span><i class="dot" style="background:var(--amber)"></i> Gasto</span>
+        <span><i class="dot" style="background:var(--accent)"></i> Compras</span>
+      </div>
+    </div>
+    <div class="chart-box">
+      <svg id="chart" viewBox="0 0 900 300" role="img" aria-label="Gráfico diário de gasto e receita, ainda sem dados"></svg>
+      <p style="font-size:12px;color:var(--dim);margin:8px 0 0">A série diária começa no dia do lançamento das campanhas.</p>
+    </div>
+  </section>
+
+  <!-- 3 janelas -->
+  <section style="margin-top:22px">
+    <h2 class="font-display" style="font-size:16px;margin:0">A coleção em três janelas</h2>
+    <div class="period-grid">
+      <div class="period-card">
+        <h3>Últimos 7 dias</h3>
+        <span class="badge">Sem movimento ainda</span>
+        <div style="margin-top:8px">
+          <div class="rowline"><span>Investimento</span><span>R$ 0,00</span></div>
+          <div class="rowline"><span>Receita</span><span>R$ 0,00</span></div>
+          <div class="rowline"><span>Compras</span><span>0</span></div>
+          <div class="rowline"><span>ROAS</span><span>—</span></div>
+          <div class="rowline"><span>Custo por compra</span><span>—</span></div>
+        </div>
+      </div>
+      <div class="period-card">
+        <h3>Últimos 28 dias</h3>
+        <span class="badge">Sem movimento ainda</span>
+        <div style="margin-top:8px">
+          <div class="rowline"><span>Investimento</span><span>R$ 0,00</span></div>
+          <div class="rowline"><span>Receita</span><span>R$ 0,00</span></div>
+          <div class="rowline"><span>Compras</span><span>0</span></div>
+          <div class="rowline"><span>ROAS</span><span>—</span></div>
+          <div class="rowline"><span>Custo por compra</span><span>—</span></div>
+        </div>
+      </div>
+      <div class="period-card">
+        <h3>Desde o início</h3>
+        <span class="badge">Sem movimento ainda</span>
+        <div style="margin-top:8px">
+          <div class="rowline"><span>Investimento</span><span>R$ 0,00</span></div>
+          <div class="rowline"><span>Receita</span><span>R$ 0,00</span></div>
+          <div class="rowline"><span>Compras</span><span>0</span></div>
+          <div class="rowline"><span>ROAS</span><span>—</span></div>
+          <div class="rowline"><span>Custo por compra</span><span>—</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Criativos -->
+  <section style="margin-top:24px" aria-label="Criativos que mais vendem">
+    <h2 class="font-display" style="font-size:16px;margin:0">Top criativos que mais vendem</h2>
+    <p style="font-size:13px;color:var(--dim);line-height:1.6;margin:8px 0 0">Ranking por compras de cada anúncio, com custo por compra e botão de prévia — o mesmo formato dos demais painéis de vendas.</p>
+    <div class="empty"><strong>Nenhum criativo veiculando ainda</strong>Os anúncios da Coleção estão em produção. Quando entrarem no ar, os melhores aparecem aqui com a prévia de cada um.</div>
+  </section>
+
+  <!-- Campanhas -->
+  <section style="margin-top:24px">
+    <h2 class="font-display" style="font-size:16px;margin:0">Campanhas da coleção</h2>
+    <div class="empty"><strong>Nenhuma campanha lançada ainda</strong>Assim que as campanhas de vendas forem criadas na conta Lançamento Dra Leticia de Chiara, cada uma aparece aqui com investimento, compras, receita e ROAS.</div>
+  </section>
+
+  <!-- Dia a dia -->
+  <section class="card">
+    <h2>Dia a dia</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th class="num">Gasto</th><th class="num">Receita</th><th class="num">Checkouts</th><th class="num">Compras</th><th class="num">Custo/compra</th><th class="num">ROAS</th></tr></thead>
+        <tbody>
+          <tr><td class="empty-cell" colspan="7" style="color:var(--dim);padding:18px 8px">Sem dias com movimento por enquanto — a tabela passa a ser preenchida a partir do lançamento.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Fonte: Meta Ads · conta Lançamento Dra Leticia de Chiara · somente campanhas de vendas da Coleção Guia Dermatológico.<br>
+    Receita de compras retornada pela Meta, com o Purchase reforçado pela API de Conversões da Eduzz.<br>
+    Esta é a versão compartilhável do dashboard. Ele nasce com a estrutura completa e os valores zerados; para ver números mais recentes depois do lançamento, peça ao gestor uma nova sincronização, que atualiza este mesmo link.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var chart = document.getElementById('chart');
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs){
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  // Empty-state chart: axes + baseline, matching the daily chart of the other dashboards.
+  var W = 900, H = 300, padL = 56, padR = 16, padT = 18, padB = 34;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  for (var i = 0; i <= 4; i++){
+    var y = padT + plotH - (plotH * i / 4);
+    chart.appendChild(el('line', {x1: padL, y1: y, x2: W - padR, y2: y, stroke: 'var(--border)', 'stroke-width': 1, 'stroke-dasharray': i === 0 ? 'none' : '3 5'}));
+    var t = el('text', {x: padL - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--dim)'});
+    t.textContent = 'R$ 0';
+    chart.appendChild(t);
+  }
+  var msg = el('text', {x: padL + plotW / 2, y: padT + plotH / 2, 'text-anchor': 'middle', 'font-size': 15, fill: 'var(--dim)', 'font-family': 'Archivo, sans-serif', 'font-weight': 700});
+  msg.textContent = 'Sem dados ainda — a série começa no lançamento';
+  chart.appendChild(msg);
+
+  // Period filters: same behavior as the Livro Vendas dashboard.
+  var labels = {
+    all: ['Receita · desde o início', 'ROAS · desde o início', 'Compras · desde o início', 'CPA · desde o início'],
+    '28d': ['Receita · últimos 28 dias', 'ROAS · últimos 28 dias', 'Compras · últimos 28 dias', 'CPA · últimos 28 dias'],
+    '7d': ['Receita · últimos 7 dias', 'ROAS · últimos 7 dias', 'Compras · últimos 7 dias', 'CPA · últimos 7 dias'],
+    day: ['Receita · no dia', 'ROAS · no dia', 'Compras · no dia', 'CPA · no dia']
+  };
+  var ids = ['kpiRevLabel', 'kpiRoasLabel', 'kpiPurLabel', 'kpiCpaLabel'];
+  var banner = document.getElementById('dayBanner');
+  var bannerText = document.getElementById('dayBannerText');
+  var dayInput = document.getElementById('dayFilter');
+
+  function fmtDay(v){
+    if (!v) return '';
+    var p = v.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+  }
+  function setRange(range){
+    document.querySelectorAll('.pill-group button').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-range') === range);
+    });
+    var L = labels[range] || labels.all;
+    ids.forEach(function(id, i){ document.getElementById(id).textContent = L[i]; });
+    if (range === 'day'){
+      banner.hidden = false;
+      bannerText.textContent = 'Exibindo ' + fmtDay(dayInput.value) + ' — nenhum movimento registrado neste dia.';
+    } else {
+      banner.hidden = true;
+    }
+  }
+  document.querySelectorAll('.pill-group button').forEach(function(b){
+    b.addEventListener('click', function(){ setRange(b.getAttribute('data-range')); });
+  });
+  dayInput.addEventListener('change', function(){ setRange('day'); });
+  document.getElementById('clearDay').addEventListener('click', function(){ setRange('all'); });
+})();
+</script>
+</body>
+</html>
