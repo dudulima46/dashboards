@@ -135,6 +135,17 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   td.empty-cell{display:block;text-align:center}
   td.empty-cell::before{content:none}
 }
+/* creatives */
+.creatives{display:grid;gap:12px;margin-top:12px}
+@media(min-width:640px){.creatives{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.creatives{grid-template-columns:repeat(3,1fr)}}
+.creative{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.creative .thumb{aspect-ratio:16/9;background:#241a17;display:flex;align-items:center;justify-content:center;position:relative}
+.creative .thumb .play{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.creative .thumb .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.creative .thumb .vtag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:800;letter-spacing:.1em;padding:4px 8px;border-radius:999px}
+.creative-body{padding:14px 16px 16px}
+.creative-body h3{font-family:Archivo,sans-serif;font-size:15px;font-weight:800;margin:0 0 6px}
 footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-height:1.6;padding:0 8px}
 .chart-box{margin-top:14px}
 #chart{width:100%;height:auto;display:block}
@@ -147,11 +158,11 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
       <div>
         <div class="eyebrow">Dra. Letícia de Chiara · Meta Ads</div>
         <h1>Coleção Guia Dermatológico</h1>
-        <p class="sub">Lançamento Dra Leticia de Chiara · produto de R$ 89,00 vendido na Eduzz<br>Trilha 1 — Beleza Descomplicada + Trilha 2 — Pirâmide da Beleza</p>
+        <p class="sub">Conta Letícia · campanha de vendas · produto de R$ 89,00 vendido na Eduzz<br>Trilha 1 — Beleza Descomplicada + Trilha 2 — Pirâmide da Beleza</p>
       </div>
       <div style="text-align:right">
-        <span class="live-dot"><i></i> Versão compartilhável para a cliente</span>
-        <p class="updated">Painel criado em 28/12/2026<br>Aguardando o lançamento das campanhas</p>
+        <span class="live-dot"><i></i> Campanha ativa · veiculando</span>
+        <p class="updated">Atualizado em 29/12/2026 às 09:57<br>Período: 28/12/2026 a 29/12/2026</p>
       </div>
     </div>
 
@@ -164,7 +175,7 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
       </div>
       <div class="day-controls" id="dayControls">
         <label style="font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center">Dia específico
-          <input type="date" id="dayFilter" aria-label="Filtrar por um dia específico" min="2026-12-28" max="2026-12-28" value="2026-12-28">
+          <input type="date" id="dayFilter" aria-label="Filtrar por um dia específico" min="2026-12-28" max="2026-12-29" value="2026-12-29">
         </label>
         <button type="button" class="day-nav" id="prevDay" aria-label="Dia anterior com dados" title="Dia anterior com dados" disabled>‹</button>
         <button type="button" class="day-nav" id="nextDay" aria-label="Próximo dia com dados" title="Próximo dia com dados" disabled>›</button>
@@ -172,6 +183,7 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
       <label style="font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center">Campanha
         <select id="campFilter" aria-label="Filtrar por campanha">
           <option value="all">Todas as da coleção</option>
+          <option value="colecao">[COLEÇÃO GUIA DERMATOLÓGICO] — Vendas — Bases IG+Vídeo — 28-12</option>
         </select>
       </label>
     </div>
@@ -189,33 +201,33 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
   <section class="kpis" aria-label="Resumo">
     <div class="kpi hero">
       <label id="kpiRevLabel">Receita · desde o início</label>
-      <div class="value">R$ 0,00</div>
-      <div class="sub2">Sobre R$ 0,00 investidos · campanhas ainda não lançadas</div>
+      <div class="value" id="kpiRev">R$ 0,00</div>
+      <div class="sub2" id="kpiRevSub">Sobre R$ 16,91 investidos · ROAS 0,00</div>
     </div>
     <div class="kpi">
       <label id="kpiRoasLabel">ROAS · desde o início</label>
-      <div class="value" style="color:var(--teal)">—</div>
-      <div class="sub2">Receita ÷ gasto no filtro · aparece com as primeiras vendas</div>
+      <div class="value" id="kpiRoas" style="color:var(--teal)">0,00</div>
+      <div class="sub2">Receita ÷ gasto no filtro · ainda sem vendas</div>
     </div>
     <div class="kpi">
       <label id="kpiPurLabel">Compras · desde o início</label>
-      <div class="value">0</div>
+      <div class="value" id="kpiPur">0</div>
       <div class="sub2">Preço do produto: R$ 89,00</div>
     </div>
     <div class="kpi">
       <label id="kpiCpaLabel">CPA · desde o início</label>
-      <div class="value">—</div>
-      <div class="sub2">Gasto ÷ compras no filtro</div>
+      <div class="value" id="kpiCpa">—</div>
+      <div class="sub2">Gasto ÷ compras no filtro · sem compras ainda</div>
     </div>
     <div class="kpi">
       <label>Gasto no período</label>
-      <div class="value">R$ 0,00</div>
-      <div class="sub2">CPM — · CPC —</div>
+      <div class="value" id="kpiSpend">R$ 16,91</div>
+      <div class="sub2" id="kpiSpendSub">CPM R$ 65,29 · CPC R$ 1,54</div>
     </div>
     <div class="kpi">
       <label>CTR no período</label>
-      <div class="value">—</div>
-      <div class="sub2">0 cliques · 0 impressões</div>
+      <div class="value" id="kpiCtr">4,25%</div>
+      <div class="sub2" id="kpiCtrSub">11 cliques · 259 impressões · alcance 212</div>
     </div>
   </section>
 
@@ -223,12 +235,12 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
   <section class="card" aria-label="Funil de checkout">
     <h2>Funil de checkout</h2>
     <div class="funnel-grid">
-      <div class="funnel-step"><small>PageView · página</small><strong>0</strong><p>Visitas à página de vendas vindas dos anúncios.</p></div>
-      <div class="funnel-step"><small>ViewContent · viu a oferta</small><strong>0</strong><p>Quem chegou ao conteúdo da Coleção.</p></div>
-      <div class="funnel-step"><small>InitiateCheckout</small><strong>0</strong><p>Cliques que abriram o checkout da Eduzz.</p></div>
-      <div class="funnel-step"><small>Purchase · compra</small><strong>0</strong><p>Vendas confirmadas, registradas também via servidor (API de Conversões).</p></div>
+      <div class="funnel-step"><small>PageView · página</small><strong id="fnPV">2</strong><p>Visitas à página de vendas vindas dos anúncios.</p></div>
+      <div class="funnel-step"><small>ViewContent · viu a oferta</small><strong id="fnVC">0</strong><p>Quem chegou ao conteúdo da Coleção.</p></div>
+      <div class="funnel-step"><small>InitiateCheckout</small><strong id="fnIC">0</strong><p>Cliques que abriram o checkout da Eduzz.</p></div>
+      <div class="funnel-step"><small>Purchase · compra</small><strong id="fnPur">0</strong><p>Vendas confirmadas, registradas também via servidor (API de Conversões).</p></div>
     </div>
-    <p style="font-size:12px;color:var(--dim);line-height:1.6;margin:10px 0 0">O funil usa os eventos do pixel dedicado da Coleção. As taxas de conversão entre etapas aparecem assim que houver movimento.</p>
+    <p style="font-size:12px;color:var(--dim);line-height:1.6;margin:10px 0 0">O funil usa os eventos do Leticia Pixel, dedicado à Coleção. Dos 11 cliques nos anúncios, 2 chegaram à página de vendas; nenhum checkout foi iniciado ainda.</p>
   </section>
 
   <!-- Chart -->
@@ -242,8 +254,8 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
       </div>
     </div>
     <div class="chart-box">
-      <svg id="chart" viewBox="0 0 900 300" role="img" aria-label="Gráfico diário de gasto e receita, ainda sem dados"></svg>
-      <p style="font-size:12px;color:var(--dim);margin:8px 0 0">A série diária começa no dia do lançamento das campanhas.</p>
+      <svg id="chart" viewBox="0 0 900 300" role="img" aria-label="Gráfico diário de gasto e receita: 28/12 sem veiculação e 29/12 com R$ 16,91 de gasto e receita zero"></svg>
+      <p style="font-size:12px;color:var(--dim);margin:8px 0 0">A campanha foi criada em 28/12 sem veiculação; toda a entrega até aqui aconteceu em 29/12.</p>
     </div>
   </section>
 
@@ -253,34 +265,34 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
     <div class="period-grid">
       <div class="period-card">
         <h3>Últimos 7 dias</h3>
-        <span class="badge">Sem movimento ainda</span>
+        <span class="badge">1 dia com entrega</span>
         <div style="margin-top:8px">
-          <div class="rowline"><span>Investimento</span><span>R$ 0,00</span></div>
+          <div class="rowline"><span>Investimento</span><span>R$ 16,91</span></div>
           <div class="rowline"><span>Receita</span><span>R$ 0,00</span></div>
           <div class="rowline"><span>Compras</span><span>0</span></div>
-          <div class="rowline"><span>ROAS</span><span>—</span></div>
+          <div class="rowline"><span>ROAS</span><span>0,00</span></div>
           <div class="rowline"><span>Custo por compra</span><span>—</span></div>
         </div>
       </div>
       <div class="period-card">
         <h3>Últimos 28 dias</h3>
-        <span class="badge">Sem movimento ainda</span>
+        <span class="badge">1 dia com entrega</span>
         <div style="margin-top:8px">
-          <div class="rowline"><span>Investimento</span><span>R$ 0,00</span></div>
+          <div class="rowline"><span>Investimento</span><span>R$ 16,91</span></div>
           <div class="rowline"><span>Receita</span><span>R$ 0,00</span></div>
           <div class="rowline"><span>Compras</span><span>0</span></div>
-          <div class="rowline"><span>ROAS</span><span>—</span></div>
+          <div class="rowline"><span>ROAS</span><span>0,00</span></div>
           <div class="rowline"><span>Custo por compra</span><span>—</span></div>
         </div>
       </div>
       <div class="period-card">
         <h3>Desde o início</h3>
-        <span class="badge">Sem movimento ainda</span>
+        <span class="badge">Desde 28/12/2026</span>
         <div style="margin-top:8px">
-          <div class="rowline"><span>Investimento</span><span>R$ 0,00</span></div>
+          <div class="rowline"><span>Investimento</span><span>R$ 16,91</span></div>
           <div class="rowline"><span>Receita</span><span>R$ 0,00</span></div>
           <div class="rowline"><span>Compras</span><span>0</span></div>
-          <div class="rowline"><span>ROAS</span><span>—</span></div>
+          <div class="rowline"><span>ROAS</span><span>0,00</span></div>
           <div class="rowline"><span>Custo por compra</span><span>—</span></div>
         </div>
       </div>
@@ -288,16 +300,114 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
   </section>
 
   <!-- Criativos -->
-  <section style="margin-top:24px" aria-label="Criativos que mais vendem">
-    <h2 class="font-display" style="font-size:16px;margin:0">Top criativos que mais vendem</h2>
-    <p style="font-size:13px;color:var(--dim);line-height:1.6;margin:8px 0 0">Ranking por compras de cada anúncio, com custo por compra e botão de prévia — o mesmo formato dos demais painéis de vendas.</p>
-    <div class="empty"><strong>Nenhum criativo veiculando ainda</strong>Os anúncios da Coleção estão em produção. Quando entrarem no ar, os melhores aparecem aqui com a prévia de cada um.</div>
+  <section style="margin-top:24px" aria-label="Criativos em veiculação">
+    <h2 class="font-display" style="font-size:16px;margin:0">Criativos em veiculação</h2>
+    <p style="font-size:13px;color:var(--dim);line-height:1.6;margin:8px 0 0">Anúncios em vídeo da campanha, ordenados por investimento. Ainda não houve compras, então o ranking segue o gasto de cada vídeo.</p>
+    <div class="creatives">
+      <article class="creative">
+        <div class="thumb"><span class="vtag">VÍDEO</span><span class="play" aria-hidden="true"></span></div>
+        <div class="creative-body">
+          <h3>Vídeo 04 — editado</h3>
+          <div class="rowline"><span>Investimento</span><span>R$ 8,38</span></div>
+          <div class="rowline"><span>Impressões</span><span>109</span></div>
+          <div class="rowline"><span>Cliques</span><span>5</span></div>
+          <div class="rowline"><span>CTR</span><span>4,59%</span></div>
+          <div class="rowline"><span>CPC</span><span>R$ 1,68</span></div>
+          <div class="rowline"><span>CPM</span><span>R$ 76,88</span></div>
+          <div class="rowline"><span>PageView</span><span>1</span></div>
+          <div class="rowline"><span>Compras</span><span>0</span></div>
+        </div>
+      </article>
+      <article class="creative">
+        <div class="thumb"><span class="vtag">VÍDEO</span><span class="play" aria-hidden="true"></span></div>
+        <div class="creative-body">
+          <h3>Vídeo 01 — editado</h3>
+          <div class="rowline"><span>Investimento</span><span>R$ 3,35</span></div>
+          <div class="rowline"><span>Impressões</span><span>57</span></div>
+          <div class="rowline"><span>Cliques</span><span>0</span></div>
+          <div class="rowline"><span>CTR</span><span>0,00%</span></div>
+          <div class="rowline"><span>CPC</span><span>—</span></div>
+          <div class="rowline"><span>CPM</span><span>R$ 58,77</span></div>
+          <div class="rowline"><span>Compras</span><span>0</span></div>
+        </div>
+      </article>
+      <article class="creative">
+        <div class="thumb"><span class="vtag">VÍDEO</span><span class="play" aria-hidden="true"></span></div>
+        <div class="creative-body">
+          <h3>Vídeo 03 — editado</h3>
+          <div class="rowline"><span>Investimento</span><span>R$ 0,93</span></div>
+          <div class="rowline"><span>Impressões</span><span>17</span></div>
+          <div class="rowline"><span>Cliques</span><span>0</span></div>
+          <div class="rowline"><span>CTR</span><span>0,00%</span></div>
+          <div class="rowline"><span>CPC</span><span>—</span></div>
+          <div class="rowline"><span>CPM</span><span>R$ 54,71</span></div>
+          <div class="rowline"><span>Compras</span><span>0</span></div>
+        </div>
+      </article>
+      <article class="creative">
+        <div class="thumb"><span class="vtag">VÍDEO</span><span class="play" aria-hidden="true"></span></div>
+        <div class="creative-body">
+          <h3>Vídeo 05 — editado</h3>
+          <div class="rowline"><span>Investimento</span><span>R$ 0,51</span></div>
+          <div class="rowline"><span>Impressões</span><span>13</span></div>
+          <div class="rowline"><span>Cliques</span><span>0</span></div>
+          <div class="rowline"><span>CTR</span><span>0,00%</span></div>
+          <div class="rowline"><span>CPC</span><span>—</span></div>
+          <div class="rowline"><span>CPM</span><span>R$ 39,23</span></div>
+          <div class="rowline"><span>Compras</span><span>0</span></div>
+        </div>
+      </article>
+      <article class="creative">
+        <div class="thumb"><span class="vtag">VÍDEO</span><span class="play" aria-hidden="true"></span></div>
+        <div class="creative-body">
+          <h3>Vídeo 06 — editado</h3>
+          <div class="rowline"><span>Investimento</span><span>R$ 0,17</span></div>
+          <div class="rowline"><span>Impressões</span><span>2</span></div>
+          <div class="rowline"><span>Cliques</span><span>0</span></div>
+          <div class="rowline"><span>CTR</span><span>0,00%</span></div>
+          <div class="rowline"><span>CPC</span><span>—</span></div>
+          <div class="rowline"><span>CPM</span><span>R$ 85,00</span></div>
+          <div class="rowline"><span>Compras</span><span>0</span></div>
+        </div>
+      </article>
+      <article class="creative">
+        <div class="thumb"><span class="vtag">VÍDEO</span><span class="play" aria-hidden="true"></span></div>
+        <div class="creative-body">
+          <h3>Vídeo 02 — editado</h3>
+          <div class="rowline"><span>Investimento</span><span>R$ 0,01</span></div>
+          <div class="rowline"><span>Impressões</span><span>1</span></div>
+          <div class="rowline"><span>Cliques</span><span>0</span></div>
+          <div class="rowline"><span>CTR</span><span>0,00%</span></div>
+          <div class="rowline"><span>CPC</span><span>—</span></div>
+          <div class="rowline"><span>CPM</span><span>R$ 10,00</span></div>
+          <div class="rowline"><span>Compras</span><span>0</span></div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- Campanhas -->
   <section style="margin-top:24px">
     <h2 class="font-display" style="font-size:16px;margin:0">Campanhas da coleção</h2>
-    <div class="empty"><strong>Nenhuma campanha lançada ainda</strong>Assim que as campanhas de vendas forem criadas na conta Lançamento Dra Leticia de Chiara, cada uma aparece aqui com investimento, compras, receita e ROAS.</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Campanha</th><th>Status</th><th class="num">Orçamento</th><th class="num">Investimento</th><th class="num">Impressões</th><th class="num">Cliques</th><th class="num">Compras</th><th class="num">Receita</th><th class="num">ROAS</th></tr></thead>
+        <tbody>
+          <tr>
+            <td data-label="Campanha">[COLEÇÃO GUIA DERMATOLÓGICO] — Vendas — Bases IG+Vídeo — 28-12</td>
+            <td data-label="Status"><span class="badge" style="background:var(--teal-soft);color:var(--teal)">Ativa · CBO</span></td>
+            <td class="num" data-label="Orçamento">R$ 100,00/dia</td>
+            <td class="num" data-label="Investimento">R$ 16,91</td>
+            <td class="num" data-label="Impressões">259</td>
+            <td class="num" data-label="Cliques">11</td>
+            <td class="num" data-label="Compras">0</td>
+            <td class="num" data-label="Receita">R$ 0,00</td>
+            <td class="num" data-label="ROAS">0,00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--dim);line-height:1.6;margin:8px 0 0">Objetivo: vendas · conta Conta Letícia · orçamento CBO de R$ 100,00 por dia.</p>
   </section>
 
   <!-- Dia a dia -->
@@ -307,16 +417,17 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
       <table>
         <thead><tr><th>Data</th><th class="num">Gasto</th><th class="num">Receita</th><th class="num">Checkouts</th><th class="num">Compras</th><th class="num">Custo/compra</th><th class="num">ROAS</th></tr></thead>
         <tbody>
-          <tr><td class="empty-cell" colspan="7" style="color:var(--dim);padding:18px 8px">Sem dias com movimento por enquanto — a tabela passa a ser preenchida a partir do lançamento.</td></tr>
+          <tr><td data-label="Data">29/12/2026</td><td class="num" data-label="Gasto">R$ 16,91</td><td class="num" data-label="Receita">R$ 0,00</td><td class="num" data-label="Checkouts">0</td><td class="num" data-label="Compras">0</td><td class="num" data-label="Custo/compra">—</td><td class="num" data-label="ROAS">0,00</td></tr>
+          <tr><td data-label="Data">28/12/2026</td><td class="num" data-label="Gasto">R$ 0,00</td><td class="num" data-label="Receita">R$ 0,00</td><td class="num" data-label="Checkouts">0</td><td class="num" data-label="Compras">0</td><td class="num" data-label="Custo/compra">—</td><td class="num" data-label="ROAS">—</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <footer>
-    Fonte: Meta Ads · conta Lançamento Dra Leticia de Chiara · somente campanhas de vendas da Coleção Guia Dermatológico.<br>
+    Fonte: Meta Ads · Conta Letícia (4777901292234617) · somente a campanha de vendas da Coleção Guia Dermatológico.<br>
     Receita de compras retornada pela Meta, com o Purchase reforçado pela API de Conversões da Eduzz.<br>
-    Esta é a versão compartilhável do dashboard. Ele nasce com a estrutura completa e os valores zerados; para ver números mais recentes depois do lançamento, peça ao gestor uma nova sincronização, que atualiza este mesmo link.
+    Versão compartilhável do dashboard, atualizada em 29/12/2026 às 09:57. Para números mais recentes, peça ao gestor uma nova sincronização, que atualiza este mesmo link.
   </footer>
 </div>
 
@@ -329,21 +440,53 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
     for (var k in attrs) n.setAttribute(k, attrs[k]);
     return n;
   }
-  // Empty-state chart: axes + baseline, matching the daily chart of the other dashboards.
-  var W = 900, H = 300, padL = 56, padR = 16, padT = 18, padB = 34;
+  function brl(v){
+    return v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+  }
+
+  // Série diária: 28/12 sem veiculação; 29/12 concentra toda a entrega.
+  var days = [
+    {label:'28/12', gasto:0, receita:0, compras:0},
+    {label:'29/12', gasto:16.91, receita:0, compras:0}
+  ];
+  var W = 900, H = 300, padL = 56, padR = 16, padT = 28, padB = 34;
   var plotW = W - padL - padR, plotH = H - padT - padB;
+  var yMax = 20;
   for (var i = 0; i <= 4; i++){
+    var val = yMax * i / 4;
     var y = padT + plotH - (plotH * i / 4);
     chart.appendChild(el('line', {x1: padL, y1: y, x2: W - padR, y2: y, stroke: 'var(--border)', 'stroke-width': 1, 'stroke-dasharray': i === 0 ? 'none' : '3 5'}));
     var t = el('text', {x: padL - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--dim)'});
-    t.textContent = 'R$ 0';
+    t.textContent = 'R$ ' + val;
     chart.appendChild(t);
   }
-  var msg = el('text', {x: padL + plotW / 2, y: padT + plotH / 2, 'text-anchor': 'middle', 'font-size': 15, fill: 'var(--dim)', 'font-family': 'Archivo, sans-serif', 'font-weight': 700});
-  msg.textContent = 'Sem dados ainda — a série começa no lançamento';
-  chart.appendChild(msg);
+  var groupW = plotW / days.length;
+  var barW = 54;
+  days.forEach(function(d, idx){
+    var cx = padL + groupW * idx + groupW / 2;
+    [['receita', 'var(--teal)', -barW - 4], ['gasto', 'var(--amber)', 4]].forEach(function(pair){
+      var v = d[pair[0]];
+      var h = plotH * v / yMax;
+      if (v > 0){
+        chart.appendChild(el('rect', {x: cx + pair[2], y: padT + plotH - h, width: barW, height: h, rx: 5, fill: pair[1]}));
+        var vt = el('text', {x: cx + pair[2] + barW / 2, y: padT + plotH - h - 7, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: 'var(--text)', 'font-family': 'Archivo, sans-serif'});
+        vt.textContent = brl(v);
+        chart.appendChild(vt);
+      } else {
+        chart.appendChild(el('rect', {x: cx + pair[2], y: padT + plotH - 2, width: barW, height: 2, rx: 1, fill: pair[1], opacity: .45}));
+      }
+    });
+    var dl = el('text', {x: cx, y: H - 10, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--dim)'});
+    dl.textContent = d.label;
+    chart.appendChild(dl);
+  });
 
-  // Period filters: same behavior as the Livro Vendas dashboard.
+  // Filtros de período — a campanha começou em 28/12, então todas as janelas
+  // mostram os mesmos totais; o modo "um dia" separa 28/12 (zero) de 29/12.
+  var TOTAL = {rev:0, spend:16.91, roas:'0,00', pur:0, cpa:'—', spendSub:'CPM R$ 65,29 · CPC R$ 1,54', ctr:'4,25%', ctrSub:'11 cliques · 259 impressões · alcance 212', pv:2, vc:0, ic:0};
+  var ZERO = {rev:0, spend:0, roas:'—', pur:0, cpa:'—', spendSub:'CPM — · CPC —', ctr:'—', ctrSub:'0 cliques · 0 impressões · alcance 0', pv:0, vc:0, ic:0};
+  var BYDAY = {'2026-12-28': ZERO, '2026-12-29': TOTAL};
+  var DAYLIST = ['2026-12-28', '2026-12-29'];
   var labels = {
     all: ['Receita · desde o início', 'ROAS · desde o início', 'Compras · desde o início', 'CPA · desde o início'],
     '28d': ['Receita · últimos 28 dias', 'ROAS · últimos 28 dias', 'Compras · últimos 28 dias', 'CPA · últimos 28 dias'],
@@ -354,11 +497,33 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
   var banner = document.getElementById('dayBanner');
   var bannerText = document.getElementById('dayBannerText');
   var dayInput = document.getElementById('dayFilter');
+  var prevBtn = document.getElementById('prevDay');
+  var nextBtn = document.getElementById('nextDay');
 
   function fmtDay(v){
     if (!v) return '';
     var p = v.split('-');
     return p[2] + '/' + p[1] + '/' + p[0];
+  }
+  function applyData(d){
+    document.getElementById('kpiRev').textContent = brl(d.rev);
+    document.getElementById('kpiRevSub').textContent = 'Sobre ' + brl(d.spend) + ' investidos · ROAS ' + d.roas;
+    document.getElementById('kpiRoas').textContent = d.roas;
+    document.getElementById('kpiPur').textContent = d.pur;
+    document.getElementById('kpiCpa').textContent = d.cpa;
+    document.getElementById('kpiSpend').textContent = brl(d.spend);
+    document.getElementById('kpiSpendSub').textContent = d.spendSub;
+    document.getElementById('kpiCtr').textContent = d.ctr;
+    document.getElementById('kpiCtrSub').textContent = d.ctrSub;
+    document.getElementById('fnPV').textContent = d.pv;
+    document.getElementById('fnVC').textContent = d.vc;
+    document.getElementById('fnIC').textContent = d.ic;
+    document.getElementById('fnPur').textContent = d.pur;
+  }
+  function syncDayNav(){
+    var i = DAYLIST.indexOf(dayInput.value);
+    prevBtn.disabled = i <= 0;
+    nextBtn.disabled = i < 0 || i >= DAYLIST.length - 1;
   }
   function setRange(range){
     document.querySelectorAll('.pill-group button').forEach(function(b){
@@ -367,17 +532,32 @@ footer{margin-top:20px;text-align:center;font-size:12px;color:var(--dim);line-he
     var L = labels[range] || labels.all;
     ids.forEach(function(id, i){ document.getElementById(id).textContent = L[i]; });
     if (range === 'day'){
+      var d = BYDAY[dayInput.value] || ZERO;
+      applyData(d);
       banner.hidden = false;
-      bannerText.textContent = 'Exibindo ' + fmtDay(dayInput.value) + ' — nenhum movimento registrado neste dia.';
+      bannerText.textContent = dayInput.value === '2026-12-29'
+        ? 'Exibindo 29/12/2026 — R$ 16,91 investidos, 259 impressões, 11 cliques e 2 visualizações da página. Nenhuma compra ainda.'
+        : 'Exibindo ' + fmtDay(dayInput.value) + ' — nenhum movimento registrado neste dia.';
     } else {
+      applyData(TOTAL);
       banner.hidden = true;
     }
+    syncDayNav();
   }
   document.querySelectorAll('.pill-group button').forEach(function(b){
     b.addEventListener('click', function(){ setRange(b.getAttribute('data-range')); });
   });
   dayInput.addEventListener('change', function(){ setRange('day'); });
+  prevBtn.addEventListener('click', function(){
+    var i = DAYLIST.indexOf(dayInput.value);
+    if (i > 0){ dayInput.value = DAYLIST[i - 1]; setRange('day'); }
+  });
+  nextBtn.addEventListener('click', function(){
+    var i = DAYLIST.indexOf(dayInput.value);
+    if (i >= 0 && i < DAYLIST.length - 1){ dayInput.value = DAYLIST[i + 1]; setRange('day'); }
+  });
   document.getElementById('clearDay').addEventListener('click', function(){ setRange('all'); });
+  syncDayNav();
 })();
 </script>
 </body>
